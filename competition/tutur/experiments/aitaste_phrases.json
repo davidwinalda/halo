@@ -1,0 +1,583 @@
+[
+ {
+  "phrase": "berikut beberapa",
+  "ratio": 151.0,
+  "ai": 19,
+  "human": 0,
+  "topics": 17
+ },
+ {
+  "phrase": "ini beberapa",
+  "ratio": 120.0,
+  "ai": 15,
+  "human": 0,
+  "topics": 9
+ },
+ {
+  "phrase": "beberapa pilihan",
+  "ratio": 112.3,
+  "ai": 14,
+  "human": 0,
+  "topics": 10
+ },
+ {
+  "phrase": "lebih formal",
+  "ratio": 104.5,
+  "ai": 13,
+  "human": 0,
+  "topics": 10
+ },
+ {
+  "phrase": "versi yang lebih",
+  "ratio": 96.8,
+  "ai": 12,
+  "human": 0,
+  "topics": 12
+ },
+ {
+  "phrase": "versi yang",
+  "ratio": 96.8,
+  "ai": 12,
+  "human": 0,
+  "topics": 12
+ },
+ {
+  "phrase": "lebih singkat",
+  "ratio": 96.8,
+  "ai": 12,
+  "human": 0,
+  "topics": 12
+ },
+ {
+  "phrase": "opsi",
+  "ratio": 93.5,
+  "ai": 84,
+  "human": 3,
+  "topics": 21
+ },
+ {
+  "phrase": "hashtag",
+  "ratio": 89.0,
+  "ai": 11,
+  "human": 0,
+  "topics": 8
+ },
+ {
+  "phrase": "pilih yang paling",
+  "ratio": 81.3,
+  "ai": 10,
+  "human": 0,
+  "topics": 10
+ },
+ {
+  "phrase": "beberapa opsi",
+  "ratio": 81.3,
+  "ai": 10,
+  "human": 0,
+  "topics": 10
+ },
+ {
+  "phrase": "opsi singkat",
+  "ratio": 73.6,
+  "ai": 9,
+  "human": 0,
+  "topics": 8
+ },
+ {
+  "phrase": "mau aku",
+  "ratio": 73.6,
+  "ai": 9,
+  "human": 0,
+  "topics": 9
+ },
+ {
+  "phrase": "yang paling cocok",
+  "ratio": 65.8,
+  "ai": 8,
+  "human": 0,
+  "topics": 8
+ },
+ {
+  "phrase": "tips tambahan",
+  "ratio": 65.8,
+  "ai": 8,
+  "human": 0,
+  "topics": 7
+ },
+ {
+  "phrase": "paling cocok",
+  "ratio": 65.8,
+  "ai": 8,
+  "human": 0,
+  "topics": 8
+ },
+ {
+  "phrase": "dengan bangga",
+  "ratio": 65.8,
+  "ai": 8,
+  "human": 0,
+  "topics": 7
+ },
+ {
+  "phrase": "yang lebih singkat",
+  "ratio": 58.1,
+  "ai": 7,
+  "human": 0,
+  "topics": 7
+ },
+ {
+  "phrase": "pilihan caption",
+  "ratio": 58.1,
+  "ai": 7,
+  "human": 0,
+  "topics": 6
+ },
+ {
+  "phrase": "opsi lebih",
+  "ratio": 58.1,
+  "ai": 7,
+  "human": 0,
+  "topics": 6
+ },
+ {
+  "phrase": "lebih formal atau",
+  "ratio": 58.1,
+  "ai": 7,
+  "human": 0,
+  "topics": 7
+ },
+ {
+  "phrase": "formal atau",
+  "ratio": 58.1,
+  "ai": 7,
+  "human": 0,
+  "topics": 7
+ },
+ {
+  "phrase": "disesuaikan",
+  "ratio": 58.1,
+  "ai": 7,
+  "human": 0,
+  "topics": 6
+ },
+ {
+  "phrase": "caption yang bisa",
+  "ratio": 58.1,
+  "ai": 7,
+  "human": 0,
+  "topics": 7
+ },
+ {
+  "phrase": "beberapa pilihan caption",
+  "ratio": 58.1,
+  "ai": 7,
+  "human": 0,
+  "topics": 6
+ },
+ {
+  "phrase": "fokus pada",
+  "ratio": 55.5,
+  "ai": 21,
+  "human": 1,
+  "topics": 9
+ },
+ {
+  "phrase": "yang paling sesuai",
+  "ratio": 50.3,
+  "ai": 6,
+  "human": 0,
+  "topics": 6
+ },
+ {
+  "phrase": "paling sesuai dengan",
+  "ratio": 50.3,
+  "ai": 6,
+  "human": 0,
+  "topics": 6
+ },
+ {
+  "phrase": "paling sesuai",
+  "ratio": 50.3,
+  "ai": 6,
+  "human": 0,
+  "topics": 6
+ },
+ {
+  "phrase": "paling cocok sama",
+  "ratio": 50.3,
+  "ai": 6,
+  "human": 0,
+  "topics": 6
+ },
+ {
+  "phrase": "lebih detail",
+  "ratio": 50.3,
+  "ai": 6,
+  "human": 0,
+  "topics": 6
+ },
+ {
+  "phrase": "berikut beberapa opsi",
+  "ratio": 50.3,
+  "ai": 6,
+  "human": 0,
+  "topics": 6
+ },
+ {
+  "phrase": "berikut adalah",
+  "ratio": 45.2,
+  "ai": 17,
+  "human": 1,
+  "topics": 9
+ },
+ {
+  "phrase": "pilih yang",
+  "ratio": 32.3,
+  "ai": 12,
+  "human": 1,
+  "topics": 12
+ },
+ {
+  "phrase": "tentu ini",
+  "ratio": 29.7,
+  "ai": 11,
+  "human": 1,
+  "topics": 10
+ },
+ {
+  "phrase": "dengan gaya",
+  "ratio": 29.7,
+  "ai": 11,
+  "human": 1,
+  "topics": 8
+ },
+ {
+  "phrase": "nasi",
+  "ratio": 26.8,
+  "ai": 100,
+  "human": 14,
+  "topics": 6
+ },
+ {
+  "phrase": "judul",
+  "ratio": 25.4,
+  "ai": 29,
+  "human": 4,
+  "topics": 6
+ },
+ {
+  "phrase": "vibe",
+  "ratio": 21.9,
+  "ai": 8,
+  "human": 1,
+  "topics": 8
+ },
+ {
+  "phrase": "caption instagram",
+  "ratio": 21.9,
+  "ai": 8,
+  "human": 1,
+  "topics": 7
+ },
+ {
+  "phrase": "atau lebih",
+  "ratio": 21.9,
+  "ai": 8,
+  "human": 1,
+  "topics": 8
+ },
+ {
+  "phrase": "salam hangat",
+  "ratio": 19.4,
+  "ai": 7,
+  "human": 1,
+  "topics": 6
+ },
+ {
+  "phrase": "cocok sama",
+  "ratio": 19.4,
+  "ai": 7,
+  "human": 1,
+  "topics": 7
+ },
+ {
+  "phrase": "berikut",
+  "ratio": 17.7,
+  "ai": 52,
+  "human": 11,
+  "topics": 28
+ },
+ {
+  "phrase": "dukungan",
+  "ratio": 17.6,
+  "ai": 20,
+  "human": 4,
+  "topics": 6
+ },
+ {
+  "phrase": "spesifik",
+  "ratio": 17.1,
+  "ai": 15,
+  "human": 3,
+  "topics": 7
+ },
+ {
+  "phrase": "fokus",
+  "ratio": 13.5,
+  "ai": 43,
+  "human": 12,
+  "topics": 10
+ },
+ {
+  "phrase": "caption yang",
+  "ratio": 13.2,
+  "ai": 8,
+  "human": 2,
+  "topics": 7
+ },
+ {
+  "phrase": "aku bisa",
+  "ratio": 12.7,
+  "ai": 11,
+  "human": 3,
+  "topics": 9
+ },
+ {
+  "phrase": "prioritas",
+  "ratio": 12.3,
+  "ai": 17,
+  "human": 5,
+  "topics": 6
+ },
+ {
+  "phrase": "singkat",
+  "ratio": 12.1,
+  "ai": 45,
+  "human": 14,
+  "topics": 29
+ },
+ {
+  "phrase": "bilang aja",
+  "ratio": 11.6,
+  "ai": 7,
+  "human": 2,
+  "topics": 7
+ },
+ {
+  "phrase": "tugas",
+  "ratio": 11.1,
+  "ai": 47,
+  "human": 16,
+  "topics": 6
+ },
+ {
+  "phrase": "guys",
+  "ratio": 10.6,
+  "ai": 20,
+  "human": 7,
+  "topics": 8
+ },
+ {
+  "phrase": "nggak pernah",
+  "ratio": 10.5,
+  "ai": 9,
+  "human": 3,
+  "topics": 6
+ },
+ {
+  "phrase": "cocok buat",
+  "ratio": 10.5,
+  "ai": 9,
+  "human": 3,
+  "topics": 6
+ },
+ {
+  "phrase": "jadi lebih",
+  "ratio": 9.6,
+  "ai": 23,
+  "human": 9,
+  "topics": 6
+ },
+ {
+  "phrase": "formal",
+  "ratio": 8.8,
+  "ai": 21,
+  "human": 9,
+  "topics": 12
+ },
+ {
+  "phrase": "khawatir",
+  "ratio": 8.5,
+  "ai": 16,
+  "human": 7,
+  "topics": 6
+ },
+ {
+  "phrase": "gunakan",
+  "ratio": 8.5,
+  "ai": 27,
+  "human": 12,
+  "topics": 10
+ },
+ {
+  "phrase": "memandang",
+  "ratio": 8.3,
+  "ai": 7,
+  "human": 3,
+  "topics": 6
+ },
+ {
+  "phrase": "tone",
+  "ratio": 8.2,
+  "ai": 9,
+  "human": 4,
+  "topics": 8
+ },
+ {
+  "phrase": "humor",
+  "ratio": 8.1,
+  "ai": 11,
+  "human": 5,
+  "topics": 6
+ },
+ {
+  "phrase": "berharga",
+  "ratio": 8.1,
+  "ai": 11,
+  "human": 5,
+  "topics": 7
+ },
+ {
+  "phrase": "senyum",
+  "ratio": 8.0,
+  "ai": 13,
+  "human": 6,
+  "topics": 6
+ },
+ {
+  "phrase": "di mana",
+  "ratio": 7.9,
+  "ai": 19,
+  "human": 9,
+  "topics": 8
+ },
+ {
+  "phrase": "kamu yang",
+  "ratio": 7.6,
+  "ai": 22,
+  "human": 11,
+  "topics": 6
+ },
+ {
+  "phrase": "tambahan",
+  "ratio": 7.5,
+  "ai": 18,
+  "human": 9,
+  "topics": 11
+ },
+ {
+  "phrase": "sendirian",
+  "ratio": 7.4,
+  "ai": 10,
+  "human": 5,
+  "topics": 6
+ },
+ {
+  "phrase": "caption",
+  "ratio": 7.3,
+  "ai": 27,
+  "human": 14,
+  "topics": 16
+ },
+ {
+  "phrase": "emoji",
+  "ratio": 7.3,
+  "ai": 8,
+  "human": 4,
+  "topics": 6
+ },
+ {
+  "phrase": "hangat",
+  "ratio": 7.3,
+  "ai": 25,
+  "human": 13,
+  "topics": 11
+ },
+ {
+  "phrase": "pastikan",
+  "ratio": 7.2,
+  "ai": 6,
+  "human": 3,
+  "topics": 6
+ },
+ {
+  "phrase": "inspiratif",
+  "ratio": 7.2,
+  "ai": 6,
+  "human": 3,
+  "topics": 6
+ },
+ {
+  "phrase": "berbagi",
+  "ratio": 6.8,
+  "ai": 11,
+  "human": 6,
+  "topics": 6
+ },
+ {
+  "phrase": "suara",
+  "ratio": 6.8,
+  "ai": 41,
+  "human": 23,
+  "topics": 7
+ },
+ {
+  "phrase": "nggak ada",
+  "ratio": 6.8,
+  "ai": 18,
+  "human": 10,
+  "topics": 9
+ },
+ {
+  "phrase": "yang paling",
+  "ratio": 6.8,
+  "ai": 32,
+  "human": 18,
+  "topics": 22
+ },
+ {
+  "phrase": "misalnya",
+  "ratio": 6.8,
+  "ai": 37,
+  "human": 21,
+  "topics": 18
+ },
+ {
+  "phrase": "tim",
+  "ratio": 6.5,
+  "ai": 37,
+  "human": 22,
+  "topics": 8
+ },
+ {
+  "phrase": "dapur",
+  "ratio": 6.5,
+  "ai": 12,
+  "human": 7,
+  "topics": 6
+ },
+ {
+  "phrase": "kesempatan",
+  "ratio": 6.3,
+  "ai": 28,
+  "human": 17,
+  "topics": 10
+ },
+ {
+  "phrase": "detail",
+  "ratio": 6.2,
+  "ai": 18,
+  "human": 11,
+  "topics": 14
+ }
+]
