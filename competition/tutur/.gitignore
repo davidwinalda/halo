@@ -20,3 +20,8 @@ training/whitecircle/calib/rows.jsonl
 training/whitecircle/calib/scored_*.jsonl
 training/whitecircle/calib/log_*.txt
 training/whitecircle/calib/run_*.out
+data/work/
+# - TuturData pairs quote Reddit/Tokopedia text; only stats.json is shared
+data/v0/train.jsonl
+data/v0/dev.jsonl
+data/*.log

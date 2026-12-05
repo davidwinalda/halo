@@ -14,6 +14,7 @@ import random
 import re
 import ssl
 import sys
+import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -23,10 +24,20 @@ import certifi
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "r7"
+
+
+USAGE: dict = {}  # model -> [prompt tokens, completion tokens], for cost reports
+
+
+class FatalAPIError(RuntimeError):
+    """A refusal no retry can fix: no credit, bad key or no access."""
+
+
 CTX = ssl.create_default_context(cafile=certifi.where())
 ENDPOINTS = {
     "nebius": ("https://api.tokenfactory.nebius.com/v1/chat/completions", "NEBIUS_API_KEY"),
     "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY"),
+    "hf": ("https://router.huggingface.co/v1/chat/completions", "HF_TOKEN"),
 }
 
 CONTENT_TYPES = {
@@ -143,22 +154,36 @@ def load_env() -> None:
 
 
 def call(provider: str, model: str, content: str, temperature: float = 0.7, max_tokens: int = 6000,
-         json_mode: bool = False, retries: int = 2, thinking: bool = True) -> str | None:
+         json_mode: bool = False, retries: int = 2, thinking: bool = True, effort: str | None = None) -> str | None:
     url, key_name = ENDPOINTS[provider]
     body = {"model": model, "temperature": temperature, "max_tokens": max_tokens,
             "messages": [{"role": "user", "content": content}]}
     if json_mode:
         body["response_format"] = {"type": "json_object"}
+    if effort:  # caps reasoning where a provider would otherwise think past max_tokens
+        body["reasoning_effort"] = effort
     if not thinking:  # without this DeepSeek can spend the whole token budget reasoning and never answer
         body["chat_template_kwargs"] = {"thinking": False, "enable_thinking": False}
+        if provider == "hf":  # most HF providers ignore the template switch and need this instead
+            body["reasoning_effort"] = "none"
     for attempt in range(retries + 1):
         req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={
             "Authorization": f"Bearer {os.environ[key_name]}", "Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=300, context=CTX) as r:
-                text = (json.load(r)["choices"][0]["message"].get("content") or "").strip()
+                resp = json.load(r)
+            u = resp.get("usage") or {}
+            tot = USAGE.setdefault(model, [0, 0])
+            tot[0] += u.get("prompt_tokens", 0)
+            tot[1] += u.get("completion_tokens", 0)
+            text = (resp["choices"][0]["message"].get("content") or "").strip()
             if text:
                 return text
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 402, 403):
+                raise FatalAPIError(f"{provider} {model}: HTTP {e.code} {e.reason}") from e
+            if attempt == retries:
+                print(f"  ! {model}: {type(e).__name__} {str(e)[:100]}", flush=True)
         except Exception as e:  # network/overload: retry, then give up and report
             if attempt == retries:
                 print(f"  ! {model}: {type(e).__name__} {str(e)[:100]}", flush=True)

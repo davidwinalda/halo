@@ -74,17 +74,16 @@ def smoke() -> int:
     return result.returncode
 
 
-POLICIES = Path(__file__).resolve().parent / "whitecircle" / "policies.json"
-policy_image = image.add_local_file(POLICIES, "/root/tutur_policies.json")
 
 
-@app.function(image=policy_image, timeout=900)
-def whitecircle_policies(environment_id: str, region: str, dry_run: bool, api_key: str) -> str:
+@app.function(image=image, timeout=900)
+def whitecircle_policies(environment_id: str, region: str, dry_run: bool, api_key: str, policies_json: str) -> str:
     """Create (or, with dry_run, only preview) tutur's White Circle policies; returns the tool's output."""
     import os
     import subprocess
 
     os.chdir("/workspace")
+    Path("/root/tutur_policies.json").write_text(policies_json)
     cmd = ["halo", "run", "create-whitecircle-policies", "--environment-id", environment_id,
            "--policies", "/root/tutur_policies.json", "--region", region]
     if dry_run:
@@ -155,8 +154,8 @@ def calibrate(only: str = "", limit: int = 3) -> None:
 
 
 @app.local_entrypoint()
-def policies(apply: bool = False) -> None:
-    """Preview (default) or create the policies. Reads WHITECIRCLE_* from the repo-root .env."""
+def policies(apply: bool = False, file: str = "policies.json") -> None:
+    """Preview (default) or create the policies in whitecircle/<file>. Reads WHITECIRCLE_* from the repo-root .env."""
     import os
 
     env = {}
@@ -167,7 +166,8 @@ def policies(apply: bool = False) -> None:
     key, env_id = env.get("WHITECIRCLE_API_KEY", ""), env.get("WHITECIRCLE_ENVIRONMENT_ID", "")
     if not key or not env_id:
         raise SystemExit("Set WHITECIRCLE_API_KEY and WHITECIRCLE_ENVIRONMENT_ID in the repo-root .env first")
-    print(whitecircle_policies.remote(env_id, env.get("WHITECIRCLE_REGION") or "us", not apply, key))
+    spec = (Path(__file__).resolve().parent / "whitecircle" / file).read_text()
+    print(whitecircle_policies.remote(env_id, env.get("WHITECIRCLE_REGION") or "us", not apply, key, spec))
 
 
 @app.local_entrypoint()
