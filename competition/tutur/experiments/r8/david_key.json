@@ -1,0 +1,122 @@
+{
+ "1": {
+  "id": "social_post-2|deepseek-v4.1-flash",
+  "order": [
+   "kimi-k3",
+   "gemini-4-carbon",
+   "qwen3.8-27b",
+   "claude-opus-5.5",
+   "gpt-5.6-sol",
+   "glm-5.3",
+   "deepseek-v4.1-flash"
+  ]
+ },
+ "2": {
+  "id": "editorial-7|gpt-oss-120b",
+  "order": [
+   "qwen3.8-27b",
+   "claude-opus-5.5",
+   "deepseek-v4.1-flash",
+   "glm-5.3",
+   "kimi-k3",
+   "gpt-5.6-sol",
+   "gemini-4-carbon"
+  ]
+ },
+ "3": {
+  "id": "social_post-6|deepseek-v4.1-flash",
+  "order": [
+   "deepseek-v4.1-flash",
+   "kimi-k3",
+   "gpt-5.6-sol",
+   "qwen3.8-27b",
+   "claude-opus-5.5",
+   "gemini-4-carbon",
+   "glm-5.3"
+  ]
+ },
+ "4": {
+  "id": "caption-3|gpt-5.4-mini",
+  "order": [
+   "qwen3.8-27b",
+   "claude-opus-5.5",
+   "kimi-k3",
+   "gpt-5.6-sol",
+   "glm-5.3",
+   "gemini-4-carbon",
+   "deepseek-v4.1-flash"
+  ]
+ },
+ "5": {
+  "id": "dialog-2|kimi-k3",
+  "order": [
+   "kimi-k3",
+   "glm-5.3",
+   "gpt-5.6-sol",
+   "gemini-4-carbon",
+   "deepseek-v4.1-flash",
+   "claude-opus-5.5",
+   "qwen3.8-27b"
+  ]
+ },
+ "6": {
+  "id": "narration-7|glm-5.3",
+  "order": [
+   "qwen3.8-27b",
+   "glm-5.3",
+   "claude-opus-5.5",
+   "gemini-4-carbon",
+   "deepseek-v4.1-flash",
+   "kimi-k3",
+   "gpt-5.6-sol"
+  ]
+ },
+ "7": {
+  "id": "product_desc-1|glm-5.3",
+  "order": [
+   "gemini-4-carbon",
+   "qwen3.8-27b",
+   "deepseek-v4.1-flash",
+   "claude-opus-5.5",
+   "kimi-k3",
+   "gpt-5.6-sol",
+   "glm-5.3"
+  ]
+ },
+ "8": {
+  "id": "editorial-8|kimi-k3",
+  "order": [
+   "claude-opus-5.5",
+   "gemini-4-carbon",
+   "qwen3.8-27b",
+   "glm-5.3",
+   "deepseek-v4.1-flash",
+   "kimi-k3",
+   "gpt-5.6-sol"
+  ]
+ },
+ "9": {
+  "id": "professional-6|deepseek-v4.1-flash",
+  "order": [
+   "glm-5.3",
+   "deepseek-v4.1-flash",
+   "claude-opus-5.5",
+   "qwen3.8-27b",
+   "gpt-5.6-sol",
+   "gemini-4-carbon",
+   "kimi-k3"
+  ]
+ },
+ "10": {
+  "id": "narration-0|deepseek-v4.1-flash",
+  "order": [
+   "glm-5.3",
+   "qwen3.8-27b",
+   "gemini-4-carbon",
+   "gpt-5.6-sol",
+   "kimi-k3",
+   "claude-opus-5.5",
+   "deepseek-v4.1-flash"
+  ]
+ }
+}
