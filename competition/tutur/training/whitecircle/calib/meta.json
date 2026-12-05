@@ -1,0 +1,382 @@
+[
+ {
+  "set": "r5",
+  "id": "ig0",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "ig1",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "ig2",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "ig3",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "ig4",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "ig5",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "ig6",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "ig7",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "ig8",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "ig9",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "rd0",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "rd1",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "rd2",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "rd3",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "rd4",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "rd5",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "rd6",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "rd7",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "rd8",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r5",
+  "id": "rd9",
+  "labels": [
+   "human",
+   "qwen_simple",
+   "kimi_edit",
+   "ai_draft"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "casual-0|gpt-5.4-mini",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "casual-9|deepseek-v4.1-flash",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "broadcast-3|gpt-5.4-mini",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "social_post-3|glm-5.3",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "editorial-1|glm-5.3",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "narration-2|deepseek-v4.1-flash",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "caption-0|deepseek-v4.1-flash",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "broadcast-1|mistral-medium-3.5",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "ad_copy-8|mistral-medium-3.5",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "ad_copy-2|gpt-oss-120b",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "editorial-2|deepseek-v4.1-flash",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "product_desc-1|glm-5.3",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "casual-7|glm-5.3",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "social_post-8|qwen3.8-27b",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "ad_copy-7|mistral-medium-3.5",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "caption-8|kimi-k3",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "narration-7|gpt-5.4-mini",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "narration-9|kimi-k3",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "dialog-6|gpt-5.4-mini",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ },
+ {
+  "set": "r7",
+  "id": "casual-5|kimi-k3",
+  "labels": [
+   "raw_draft",
+   "qwen_simple",
+   "qwen_strong"
+  ]
+ }
+]

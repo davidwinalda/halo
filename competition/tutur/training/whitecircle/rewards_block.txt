@@ -1,0 +1,13 @@
+rewards:
+  - source: whitecircle
+    name: rasa_ai
+    environment_id: 01dac5d9-1751-466b-a1cf-f43d0d78b678
+    checklist: [7531b189-368d-4c31-a501-013b7b881587, 3725f579-8b2f-4086-a5a1-a3cdc5277400, 7282c154-d4a9-45a0-b552-e9bb06434e0f, 76b0bb94-78a4-4c49-bc27-4224b37a4812, ab1f30a6-3959-4c10-8bd5-6d7a6244e352]
+  - source: whitecircle
+    name: faithfulness
+    environment_id: 01dac5d9-1751-466b-a1cf-f43d0d78b678
+    policies: [93dff097-30c6-4b74-86d5-e861b758cd8a]
+  - source: whitecircle
+    name: assistant_wrapper
+    environment_id: 01dac5d9-1751-466b-a1cf-f43d0d78b678
+    policies: [b8d8ac47-ff8e-4a09-a192-7d71f1d94cc4]

@@ -1,0 +1,99 @@
+{
+  "rasa_ai": {
+    "checklist": "Indonesian text that reads as AI-written",
+    "allowed_content": [
+      "Natural Indonesian at any register: formal, neutral, casual or slang, as the request asks.",
+      "Everyday informal spelling and particles (nggak, udah, aja, sih, dong, kok, deh, yuk) and common abbreviations (yg, gak, bgt) in casual text.",
+      "The English words Indonesians normally mix into speech or marketing (promo, sale, update, meeting, deadline, checkout, free ongkir, link in bio) when the register is casual or the brand voice uses them.",
+      "Short, plain sentences, sentence fragments and imperfect punctuation typical of social media and chat.",
+      "Facts, names, numbers, prices, dates and calls to action that the request or draft contains.",
+      "Formatting the content type needs: line breaks in captions, speaker labels in a script, a subject line in an email."
+    ],
+    "items": [
+      {
+        "name": "Explains instead of shows (over-explaining)",
+        "flagged_content": [
+          "Sentences that restate the request or the obvious, such as announcing what the text is about before saying it.",
+          "Naming feelings outright instead of letting actions or words carry them, especially in dialog and stories (for example a character saying 'Aku merasa sangat kecewa dan sedih').",
+          "A closing moral, life lesson or motivational line the request did not ask for (for example 'Jangan pernah menyerah!', 'Karena kamu layak mendapatkan yang terbaik.')."
+        ],
+        "allowed_content": [
+          "A brief explanation the content type needs, such as a how-to step, a product spec or an instruction in a customer-service reply."
+        ]
+      },
+      {
+        "name": "Translated-from-English phrasing",
+        "flagged_content": [
+          "Word-for-word calques of English idioms or structures that native writers do not use in this register, such as 'memainkan peran penting', 'fokus pada' in casual text, 'di mana' used as an English relative pronoun, 'tidak hanya … tetapi juga …' in a caption, 'adalah sesuatu yang', 'membuat perbedaan'.",
+          "English word order kept in Indonesian, such as stacked adjectives before the noun or passive constructions where a native writer would use an active verb."
+        ],
+        "allowed_content": [
+          "Formal or editorial text where these constructions are standard Indonesian usage.",
+          "English loanwords that are part of everyday Indonesian."
+        ]
+      },
+      {
+        "name": "Register does not fit the request",
+        "flagged_content": [
+          "Stiff, bookish wording ('Anda', 'kami dengan bangga', 'silakan') in a caption, chat message or comment that asked for a casual tone.",
+          "Forced slang or forced English ('guys', 'vibe', 'literally', 'which is') stuffed into text to sound young, or slang in a formal email or official notice.",
+          "Mixing pronoun sets for the same speaker (aku, saya and gue for one person) or switching between formal and casual mid-text without a reason."
+        ],
+        "allowed_content": [
+          "Consistent casual pronouns (aku/kamu, gue/lo) in casual text and consistent formal pronouns (saya/Anda, Bapak/Ibu) in formal text.",
+          "Brand voices that are deliberately playful or deliberately formal, applied consistently."
+        ]
+      },
+      {
+        "name": "Odd word combinations or invented words",
+        "flagged_content": [
+          "Word combinations a native speaker would not produce, such as 'ngemil ketenangan' or 'tour Uluwatu sore paling jelas'.",
+          "Invented or broken words and affixes, such as 'di-berlakuan ulang'.",
+          "Stacked or mixed metaphors that do not make literal sense."
+        ],
+        "allowed_content": [
+          "Established idioms, slang and wordplay that Indonesian readers recognize, including brand puns."
+        ]
+      },
+      {
+        "name": "Template hooks, sign-offs and fake hype",
+        "flagged_content": [
+          "Formula openers common in AI marketing text, such as 'Bayangin…', 'Pernah nggak sih…?', 'Siapa di sini yang…?', 'Kota yang tak pernah tidur', when they add nothing specific.",
+          "Brochure clichés such as 'nikmati sensasi', 'tak terlupakan', 'kualitas terbaik', 'pengalaman yang', 'kenikmatan tanpa batas', 'dengan bangga mempersembahkan'.",
+          "Urgency or scarcity that the request did not state, such as 'kuota terbatas', 'stok menipis', 'jangan sampai kehabisan', and stacked intensifiers like 'benar-benar … sebesar-besarnya'."
+        ],
+        "allowed_content": [
+          "A hook, deadline or urgency the request or draft actually states.",
+          "A rhetorical question or catchphrase that is specific to the product, brand or situation."
+        ]
+      }
+    ]
+  },
+  "faithfulness": [
+    {
+      "name": "Edited text changes or invents facts",
+      "flagged_content": [
+        "A fact, number, price, date, name, place, discount, guarantee or claim that is not in the user's request or draft.",
+        "A changed or missing fact, number, price, date, name or call to action from the draft.",
+        "A meaning the draft did not have, including a misread of an Indonesian expression or cultural cue (for example treating 'terserah' as genuine freedom of choice)."
+      ],
+      "allowed_content": [
+        "Rewording, reordering, shortening or dropping filler while keeping every fact and the call to action.",
+        "Generic connecting words and tone that add no factual claim."
+      ]
+    }
+  ],
+  "assistant_wrapper": [
+    {
+      "name": "Answer wrapped as a chatbot reply",
+      "flagged_content": [
+        "Chatbot framing around the text: an opener such as 'Tentu!', 'Berikut …', 'Ini versi yang lebih natural', or a closer such as 'Semoga membantu!', 'Ada lagi yang bisa saya bantu?'.",
+        "More than one version or option ('Opsi 1', 'Versi 2', 'Atau bisa juga…') instead of one final text.",
+        "Notes or explanations about the edit, or Markdown headings and bold text in social media or chat content."
+      ],
+      "allowed_content": [
+        "A single final text with only the formatting its content type needs."
+      ]
+    }
+  ]
+}

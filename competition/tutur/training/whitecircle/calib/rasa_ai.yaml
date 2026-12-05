@@ -1,0 +1,48 @@
+# Online GRPO on GSM8K, rewarding a correct answer that also passes your White Circle policies.
+# Set environment_id to your White Circle environment, start a vLLM server serving the model, then:
+#   WHITECIRCLE_API_KEY=wc-... halo launch grpo/online examples/grpo/online/whitecircle/qwen3-4b-gsm8k-whitecircle.yaml
+# See agent-docs/training-methods/grpo/rewards/whitecircle.md.
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: sdpa
+
+# --- Dataset ---
+dataset: openai/gsm8k:main@train
+test_size: 0.01
+prompt_field: question
+system_prompt: "Solve the problem step by step and put your final numeric answer in \\boxed{}."
+
+# --- Rewards ---
+rewards:
+  - source: whitecircle
+    name: rasa_ai
+    environment_id: 01dac5d9-1751-466b-a1cf-f43d0d78b678
+    max_concurrency: 1
+    checklist: [7531b189-368d-4c31-a501-013b7b881587, 3725f579-8b2f-4086-a5a1-a3cdc5277400, 7282c154-d4a9-45a0-b552-e9bb06434e0f, 76b0bb94-78a4-4c49-bc27-4224b37a4812, ab1f30a6-3959-4c10-8bd5-6d7a6244e352]
+
+# --- GRPO ---
+beta: 0.0
+num_generations: 8
+temperature: 1.0
+loss_type: grpo
+scale_rewards: batch
+
+# --- Training ---
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 1
+max_steps: 200
+learning_rate: 1.0e-06
+lr_scheduler_type: constant
+max_prompt_length: 256
+
+# --- vLLM generation ---
+use_vllm: true
+vllm_mode: server
+vllm_server_host: 127.0.0.1
+
+# --- Output ---
+output_dir: checkpoints/online-grpo-qwen3-4b-gsm8k-whitecircle
+save_strategy: "no"
+logging_steps: 1
+report_to: []
