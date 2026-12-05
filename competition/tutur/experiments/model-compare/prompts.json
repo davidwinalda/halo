@@ -1,0 +1,22 @@
+[
+  {"id": "A1", "capability": "social_media", "prompt": "Buatin caption Instagram buat foto kopi susu gula aren di kafe kecil di Bandung. Santai, jangan lebay."},
+  {"id": "A2", "capability": "social_media", "prompt": "Tulis thread Threads 4 bagian tentang pengalaman pertama kerja remote dari kampung."},
+  {"id": "A3", "capability": "social_media", "prompt": "Bikin caption TikTok lucu buat video kucing yang ngambek nggak dikasih makan."},
+  {"id": "A4", "capability": "social_media", "prompt": "Tulis post LinkedIn singkat: aku baru lulus bootcamp data analyst dan dapet kerja pertama."},
+  {"id": "B5", "capability": "story_script", "prompt": "Tulis adegan microdrama 6 baris: istri nemu struk belanja mencurigakan di saku suami."},
+  {"id": "B6", "capability": "story_script", "prompt": "Tulis cerita pendek 150 kata tentang mudik naik kereta ekonomi malam takbiran."},
+  {"id": "B7", "capability": "story_script", "prompt": "Bikin naskah iklan YouTube 30 detik untuk aplikasi ojek online, gaya komedi keluarga."},
+  {"id": "B8", "capability": "story_script", "prompt": "Tulis dialog dua sahabat SMA yang ketemu lagi setelah 10 tahun di kondangan."},
+  {"id": "C9", "capability": "ad_copy", "prompt": "Tulis 3 opsi headline promo 12.12 untuk toko batik online."},
+  {"id": "C10", "capability": "ad_copy", "prompt": "Buat deskripsi produk sambal bawang rumahan untuk Tokopedia, maksimal 80 kata."},
+  {"id": "C11", "capability": "ad_copy", "prompt": "Tulis teks broadcast WhatsApp untuk promo laundry kiloan dekat kampus."},
+  {"id": "C12", "capability": "ad_copy", "prompt": "Bikin tagline untuk warung nasi Padang yang buka 24 jam."},
+  {"id": "D13", "capability": "casual_codeswitch", "prompt": "Gue lagi bokek parah, gajian masih seminggu lagi. Ada tips survive nggak?"},
+  {"id": "D14", "capability": "casual_codeswitch", "prompt": "Temen gue bilang \"terserah\" pas ditanya mau makan di mana. Itu artinya apa sih?"},
+  {"id": "D15", "capability": "casual_codeswitch", "prompt": "Btw, gimana cara ngomong ke bos kalau workload gue udah overload banget?"},
+  {"id": "D16", "capability": "casual_codeswitch", "prompt": "Jelasin apa itu inflasi tapi kayak lagi ngobrol sama temen di tongkrongan."},
+  {"id": "E17", "capability": "editorial", "prompt": "Tulis paragraf pembuka berita tentang banjir di Jakarta Utara pagi ini (fiktif)."},
+  {"id": "E18", "capability": "editorial", "prompt": "Tulis siaran pers singkat peluncuran program beasiswa coding untuk perempuan (fiktif)."},
+  {"id": "E19", "capability": "editorial", "prompt": "Ubah kalimat ini jadi formal untuk email ke klien: \"Sori telat, file-nya baru kelar nih.\""},
+  {"id": "E20", "capability": "editorial", "prompt": "Tulis 3 judul artikel untuk portal hiburan tentang konser band indie lokal yang sold out."}
+]

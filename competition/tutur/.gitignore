@@ -1,0 +1,22 @@
+# Kept local, never published:
+# - copyrighted study corpus (verbatim brand/media text) and scraped articles
+# - the Instagram caption dataset (research / non-commercial licence) and every file that quotes it
+# - judge sheets that quote the study corpus
+__pycache__/
+experiments/datasets/
+experiments/style-corpus/raw/
+experiments/style-corpus/examples*.jsonl
+experiments/research/pages/
+experiments/r3_aiify.jsonl
+experiments/r5_items.json
+experiments/r5_qwen.jsonl
+experiments/r5_judge.json
+experiments/r6_sheet.md
+experiments/r6_judges.json
+experiments/r7/human_control.json
+experiments/r7/check_sheet.md
+experiments/r7/check_key.json
+training/whitecircle/calib/rows.jsonl
+training/whitecircle/calib/scored_*.jsonl
+training/whitecircle/calib/log_*.txt
+training/whitecircle/calib/run_*.out

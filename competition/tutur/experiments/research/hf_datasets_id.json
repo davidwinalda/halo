@@ -1,0 +1,948 @@
+{
+ "jakartaresearch/poem-tweets": {
+  "license": [
+   "cc-by-4.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 29,
+  "term": "tweet"
+ },
+ "arndri/rohingya-tweet-id": {
+  "license": [
+   "cc-by-sa-4.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 14,
+  "term": "tweet"
+ },
+ "KidzRizal/twitter-sentiment-analysis": {
+  "license": [
+   "cc-by-nc-sa-4.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 114,
+  "term": "twitter"
+ },
+ "haipradana/indonesian-twitter-hate-speech-cleaned": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 111,
+  "term": "twitter"
+ },
+ "egdrga/indonesian-twitter-hate-speech-cleaned": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 23,
+  "term": "twitter"
+ },
+ "raiswir/twitter-sentiment-analysis": {
+  "license": [
+   "cc-by-nc-sa-4.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 8,
+  "term": "twitter"
+ },
+ "sil-ai/bloom-captioning": {
+  "license": [
+   "cc-by-nc-4.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 114,
+  "term": "caption"
+ },
+ "indrad123/flickr30k-transformed-captions-indonesia": {
+  "license": [
+   "afl-3.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 43,
+  "term": "caption"
+ },
+ "jaeyong2/LAION-art-EN-improved-captions-translate": {
+  "license": [
+   "cc-by-4.0"
+  ],
+  "size": [
+   "100K<n<1M"
+  ],
+  "downloads": 35,
+  "term": "caption"
+ },
+ "blancsw/oasst2_top1_chat_format": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 75,
+  "term": "chat"
+ },
+ "NickyNicky/oasst2_chatml": {
+  "license": [],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 41,
+  "term": "chat"
+ },
+ "RajChat/Chatgpt": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 87,
+  "term": "chat"
+ },
+ "psetialana/multi_session_chat-informal_indonesian": {
+  "license": [
+   "gpl-3.0"
+  ],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 30,
+  "term": "informal"
+ },
+ "psetialana/multi_session_chat-informal_indonesian-transformed": {
+  "license": [
+   "gpl-3.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 19,
+  "term": "informal"
+ },
+ "psetialana/persona_chat-informal_indonesian": {
+  "license": [],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 19,
+  "term": "informal"
+ },
+ "aisingapore/MultiTurn-Chat-MT-Bench": {
+  "license": [
+   "cc-by-4.0",
+   "apache-2.0"
+  ],
+  "size": [
+   "n<1K"
+  ],
+  "downloads": 258,
+  "term": "chat"
+ },
+ "Mattimax/DATA-AI_Chat": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 39,
+  "term": "chat"
+ },
+ "seniya/pengetahuan_umum_chatml": {
+  "license": [
+   "odc-by"
+  ],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 23,
+  "term": "chat"
+ },
+ "bhismaperkasa/chat_seru": {
+  "license": [
+   "mit"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 29,
+  "term": "chat"
+ },
+ "agentlans/multilingual-chat-refusal": {
+  "license": [
+   "cc-by-4.0"
+  ],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 62,
+  "term": "chat"
+ },
+ "agentlans/chat-annotated": {
+  "license": [
+   "cc-by-4.0"
+  ],
+  "size": [
+   "100K<n<1M"
+  ],
+  "downloads": 120,
+  "term": "chat"
+ },
+ "riynkk/openai-chat-ind-sharegpt": {
+  "license": [],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 20,
+  "term": "chat"
+ },
+ "riynkk/openai-chat-id-evol-instruct": {
+  "license": [],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 17,
+  "term": "chat"
+ },
+ "daruokta/t5gemma2-indonesia-chat-formatted": {
+  "license": [
+   "mit"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 338,
+  "term": "chat"
+ },
+ "tegar1kemang/indonesian-chat": {
+  "license": [
+   "mit"
+  ],
+  "size": [
+   "n<1K"
+  ],
+  "downloads": 18,
+  "term": "chat"
+ },
+ "zabr946/Chatbot-Url": {
+  "license": [
+   "cc-by-sa-3.0",
+   "gfdl"
+  ],
+  "size": [
+   "10M<n<100M"
+  ],
+  "downloads": 288,
+  "term": "chat"
+ },
+ "Daffaadityp/smkn26-chat-sft-id-en": {
+  "license": [
+   "cc-by-4.0"
+  ],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 33,
+  "term": "chat"
+ },
+ "Qrzysztof/ecommerce-chat-tool-calling": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 82,
+  "term": "chat"
+ },
+ "taellinglin/ling-lang-chat-sft": {
+  "license": [
+   "mit"
+  ],
+  "size": [
+   "n<1K"
+  ],
+  "downloads": 77,
+  "term": "chat"
+ },
+ "fundusnap/fundusnap-fundustalk-v1-chatsft-11k": {
+  "license": [
+   "cc-by-nc-4.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 224,
+  "term": "chat"
+ },
+ "fairleap-ai/fairleap-driver-chat-sft-43k": {
+  "license": [
+   "mit"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 163,
+  "term": "chat"
+ },
+ "adisyonist/adisyonist-chat": {
+  "license": [
+   "unknown"
+  ],
+  "size": [
+   "100K<n<1M"
+  ],
+  "downloads": 220,
+  "term": "chat"
+ },
+ "Rex2wzh/chatlabel-cn-id-shipping-classification": {
+  "license": [],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 69,
+  "term": "chat"
+ },
+ "abdasis/chatterbox-denas-id-dataset": {
+  "license": [
+   "other"
+  ],
+  "size": [],
+  "downloads": 24,
+  "term": "chat"
+ },
+ "m-ric/Open_Assistant_Conversation_Chains": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 87,
+  "term": "conversation"
+ },
+ "anggiatm/botanisquare-tenant-conversation": {
+  "license": [],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 34,
+  "term": "conversation"
+ },
+ "DatoricAI/audio-video-conversation-4000h": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "n<1K"
+  ],
+  "downloads": 70,
+  "term": "conversation"
+ },
+ "DatoricAI/tts-conversational-voice-20000h": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1M<n<10M"
+  ],
+  "downloads": 64,
+  "term": "conversation"
+ },
+ "Datoric/audio-video-conversation-4000h": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "100K<n<1M"
+  ],
+  "downloads": 121,
+  "term": "conversation"
+ },
+ "Datoric/tts-conversational-voice-20000h": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "100K<n<1M"
+  ],
+  "downloads": 319,
+  "term": "conversation"
+ },
+ "wahyurejeki/dapurmu-conversational-commerce-10k": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 43,
+  "term": "conversation"
+ },
+ "Indospeech/sundanese-spontaneous-conversation-sample": {
+  "license": [
+   "cc-by-nc-4.0"
+  ],
+  "size": [
+   "n<1K"
+  ],
+  "downloads": 250,
+  "term": "conversation"
+ },
+ "SpeechDataAI/indonesian-conversational-speech": {
+  "license": [
+   "other"
+  ],
+  "size": [],
+  "downloads": 47,
+  "term": "conversation"
+ },
+ "useKled/customer-support-conversations": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 26,
+  "term": "conversation"
+ },
+ "useKled/record-a-conversation-with-someone": {
+  "license": [
+   "other"
+  ],
+  "size": [],
+  "downloads": 29,
+  "term": "conversation"
+ },
+ "datahiveai/indonesian-conversations-sample": {
+  "license": [
+   "cc-by-4.0"
+  ],
+  "size": [
+   "n<1K"
+  ],
+  "downloads": 282,
+  "term": "conversation"
+ },
+ "golden-eaglet/oasst1-multilingual-conversations": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 148,
+  "term": "conversation"
+ },
+ "hanzceo/TanyaAMBA-Conversations": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "100K<n<1M"
+  ],
+  "downloads": 169,
+  "term": "conversation"
+ },
+ "haznitrama/conversation-mt-eval-checklist": {
+  "license": [
+   "cc-by-nc-4.0"
+  ],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 13,
+  "term": "conversation"
+ },
+ "jonathanjordan21/reddit-id-sarcasm-enriched": {
+  "license": [
+   "cc-by-4.0"
+  ],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 61,
+  "term": "reddit"
+ },
+ "Sahron/kamus-slang-katabaku": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 102,
+  "term": "slang"
+ },
+ "LorthGyu/indonesian-slang-lexicon": {
+  "license": [
+   "mit"
+  ],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 87,
+  "term": "slang"
+ },
+ "e17do/id-slang-synthetic-nlp": {
+  "license": [
+   "mit"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 18,
+  "term": "slang"
+ },
+ "lesserfield/indo-informal": {
+  "license": [
+   "mit"
+  ],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 50,
+  "term": "informal"
+ },
+ "jakartaresearch/google-play-review": {
+  "license": [
+   "cc-by-4.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 114,
+  "term": "review"
+ },
+ "jakartaresearch/id-review-gen": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "100K<n<1M"
+  ],
+  "downloads": 76,
+  "term": "review"
+ },
+ "dipawidia/ecommerce-product-reviews-sentiment": {
+  "license": [],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 394,
+  "term": "review"
+ },
+ "fahrendrakhoirul/ecommerce-reviews-multilabel-dataset": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 24,
+  "term": "review"
+ },
+ "fahrendrakhoirul/ecommerce-reviews-dataset": {
+  "license": [
+   "mit"
+  ],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 25,
+  "term": "review"
+ },
+ "siRendy/dataset-analisis-sentimen-review-produk": {
+  "license": [
+   "mit"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 22,
+  "term": "review"
+ },
+ "farhamu/tokopedia-product-reviews-2019": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 171,
+  "term": "review"
+ },
+ "ermandmand/indonesian-user-review-dataset": {
+  "license": [
+   "mit"
+  ],
+  "size": [],
+  "downloads": 6,
+  "term": "review"
+ },
+ "Cutrenatha/scifind-scifi-reviews-id": {
+  "license": [
+   "mit"
+  ],
+  "size": [
+   "n<1K"
+  ],
+  "downloads": 14,
+  "term": "review"
+ },
+ "Hadisawara/indonesian-coffee-sentiment-reviews": {
+  "license": [
+   "mit"
+  ],
+  "size": [],
+  "downloads": 27,
+  "term": "review"
+ },
+ "LorthGyu/indonesian-product-reviews": {
+  "license": [
+   "mit"
+  ],
+  "size": [
+   "n<1K"
+  ],
+  "downloads": 51,
+  "term": "review"
+ },
+ "useKled/reviews-you-have-written": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 20,
+  "term": "review"
+ },
+ "rustika/dataset-analisis-sentimen-review-produk": {
+  "license": [
+   "mit"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 24,
+  "term": "review"
+ },
+ "sekarmulyani/ulasan-beauty-products": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 146,
+  "term": "ulasan"
+ },
+ "sekarmulyani/ulasan-beauty-products-qa": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 39,
+  "term": "ulasan"
+ },
+ "sekarmulyani/ulasan-ecommerce-classification": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "100K<n<1M"
+  ],
+  "downloads": 71,
+  "term": "ulasan"
+ },
+ "reifalhs/ulasan-ecommerce-classification": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "100K<n<1M"
+  ],
+  "downloads": 19,
+  "term": "ulasan"
+ },
+ "vihirhfi/ulasan-beauty-products": {
+  "license": [
+   "apache-2.0"
+  ],
+  "size": [
+   "10K<n<100K"
+  ],
+  "downloads": 29,
+  "term": "ulasan"
+ },
+ "kensvin/film_comments": {
+  "license": [
+   "mit"
+  ],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 22,
+  "term": "comment"
+ },
+ "defryhamdhana/genuine-and-bot-comment": {
+  "license": [
+   "cc-by-sa-4.0"
+  ],
+  "size": [
+   "n<1K"
+  ],
+  "downloads": 10,
+  "term": "comment"
+ },
+ "Horizon-Labs/civil-comments-multilingual": {
+  "license": [
+   "cc0-1.0"
+  ],
+  "size": [
+   "100K<n<1M"
+  ],
+  "downloads": 110,
+  "term": "comment"
+ },
+ "Octoparse/tiktok-brand-monitoring-beauty-sample": {
+  "license": [
+   "cc-by-nc-4.0"
+  ],
+  "size": [
+   "1K<n<10K"
+  ],
+  "downloads": 158,
+  "term": "tiktok"
+ },
+ "dams2005/tiktok-videos-4b": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 314,
+  "term": "tiktok"
+ },
+ "0xd4t4/tiktok-videos-4b": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 112,
+  "term": "tiktok"
+ },
+ "alex12223322/tiktok-videos-4b": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 240,
+  "term": "tiktok"
+ },
+ "kkndlee/tiktok-videos-4b": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 120,
+  "term": "tiktok"
+ },
+ "Suthans/tiktok": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 395,
+  "term": "tiktok"
+ },
+ "hojj/tiktok-videos-4b": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 569,
+  "term": "tiktok"
+ },
+ "grimboy/tiktok-videos-4b": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 427,
+  "term": "tiktok"
+ },
+ "kunalmiind/tiktok-videos-4b": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 480,
+  "term": "tiktok"
+ },
+ "ansulev/tiktok-videos-4b": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 871,
+  "term": "tiktok"
+ },
+ "mrfakename/tiktok-videos-4b": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 732,
+  "term": "tiktok"
+ },
+ "seanphan/tiktok-videos-4b": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 1331,
+  "term": "tiktok"
+ },
+ "khursanirevo/tiktok-videos-sea": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "10M<n<100M"
+  ],
+  "downloads": 88,
+  "term": "tiktok"
+ },
+ "abdellatifinformation/tiktok-videos-4b": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 160,
+  "term": "tiktok"
+ },
+ "merway/tiktok-videos-4b": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 851,
+  "term": "tiktok"
+ },
+ "blaccastro/tiktok-videos-4b": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 598,
+  "term": "tiktok"
+ },
+ "kwakuobeng/tiktok-videos-4b": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 294,
+  "term": "tiktok"
+ },
+ "KOM-00/tiktok-videos-4b": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 785,
+  "term": "tiktok"
+ },
+ "utopiar/tiktok-videos-4b": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 751,
+  "term": "tiktok"
+ },
+ "0xSojalSec/tiktok-videos-4b-dataset": {
+  "license": [
+   "other"
+  ],
+  "size": [
+   "1B<n<10B"
+  ],
+  "downloads": 324,
+  "term": "tiktok"
+ },
+ "malaysia-ai/indonesian-youtube": {
+  "license": [
+   "cc-by-nc-4.0"
+  ],
+  "size": [],
+  "downloads": 40,
+  "term": "youtube"
+ },
+ "sushan98/youtube-creative-commons-1m-videos": {
+  "license": [
+   "cc-by-4.0"
+  ],
+  "size": [
+   "1M<n<10M"
+  ],
+  "downloads": 220,
+  "term": "youtube"
+ }
+}

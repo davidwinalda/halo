@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tutur. — progress (Sat Dec 5, 2026)</title>
+<style>
+  :root {
+    --bg: #faf8f4; --card: #ffffff; --ink: #1d1b18; --muted: #6b665e; --line: #e7e2d9;
+    --accent: #c2410c; --accent-soft: #fde8dc; --good: #15803d; --good-soft: #dcfce7;
+    --warn: #b45309; --warn-soft: #fef3c7; --bad: #b91c1c; --bad-soft: #fee2e2; --blue: #1d4ed8; --blue-soft: #dbeafe;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; background: var(--bg); color: var(--ink); }
+  header { padding: 48px 24px 28px; max-width: 1080px; margin: 0 auto; }
+  header h1 { font-size: 44px; margin: 0; letter-spacing: -1px; }
+  header h1 span { color: var(--accent); }
+  header p { color: var(--muted); margin: 6px 0 0; font-size: 17px; }
+  nav { position: sticky; top: 0; z-index: 5; background: rgba(250,248,244,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  nav div { max-width: 1080px; margin: 0 auto; padding: 10px 24px; display: flex; gap: 18px; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  nav a:hover { color: var(--accent); }
+  main { max-width: 1080px; margin: 0 auto; padding: 8px 24px 80px; }
+  section { margin-top: 44px; }
+  h2 { font-size: 24px; margin: 0 0 6px; letter-spacing: -.3px; }
+  h2 + .sub { color: var(--muted); margin: 0 0 18px; }
+  h3 { font-size: 16px; margin: 0 0 8px; }
+  .grid { display: grid; gap: 14px; }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .kpi .n { font-size: 34px; font-weight: 700; letter-spacing: -1px; }
+  .kpi .l { color: var(--muted); font-size: 13px; }
+  .pill { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px; font-weight: 600; }
+  .done { background: var(--good-soft); color: var(--good); }
+  .now { background: var(--blue-soft); color: var(--blue); }
+  .todo { background: #f1efea; color: var(--muted); }
+  .warn { background: var(--warn-soft); color: var(--warn); }
+  .bad { background: var(--bad-soft); color: var(--bad); }
+  .plain { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  .plain b { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { height: 12px; border-radius: 6px; background: var(--accent); display: inline-block; vertical-align: middle; }
+  .bar.g { background: var(--good); } .bar.b { background: var(--blue); } .bar.m { background: #b8b1a5; }
+  .barrow { display: grid; grid-template-columns: 170px 1fr 56px; align-items: center; gap: 10px; margin: 6px 0; font-size: 14px; }
+  .barrow .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .track { background: #f1efea; border-radius: 6px; height: 12px; }
+  /* timeline */
+  .tl { position: relative; padding-left: 26px; }
+  .tl::before { content: ""; position: absolute; left: 8px; top: 4px; bottom: 4px; width: 2px; background: var(--line); }
+  .ev { position: relative; margin-bottom: 16px; }
+  .ev::before { content: ""; position: absolute; left: -23px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--good); border: 2px solid var(--bg); }
+  .ev.now::before { background: var(--blue); } .ev.todo::before { background: #cfc8bc; }
+  .ev .d { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
+  .ev .t { font-weight: 600; }
+  .ev .x { color: var(--muted); font-size: 14px; }
+  /* pipeline */
+  .pipe { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; }
+  .step { flex: 1 1 140px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; position: relative; }
+  .step .k { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .5px; }
+  .step.d { border-color: #bbf7d0; background: #f6fef8; } .step.n { border-color: #bfdbfe; background: #f5f9ff; }
+  .legend { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .quote { font-family: Georgia, serif; font-size: 15px; color: #3f3a33; border-left: 3px solid var(--line); padding-left: 10px; margin: 6px 0; }
+  .small { font-size: 13px; color: var(--muted); }
+  details { margin-top: 10px; } summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  footer { max-width: 1080px; margin: 0 auto; padding: 24px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>tutur<span>.</span> — progress report</h1>
+  <p>Halo Competition · Post-training track (ft-hf) · as of <b>Saturday Dec 5, 2026, 18:10 WIB</b> · deadline Dec 13 (our target: Fri Dec 12, 20:00 WIB)</p>
+</header>
+
+<nav><div>
+  <a href="#summary">Summary</a><a href="#idea">The idea</a><a href="#journey">Journey</a><a href="#experiments">Experiments</a>
+  <a href="#habits">AI habits</a><a href="#contest">Writer contest</a><a href="#bench">Exam</a><a href="#infra">Training setup</a>
+  <a href="#credits">Credits</a><a href="#next">What's next</a><a href="#you">Waiting for you</a>
+</div></nav>
+
+<main>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <h2>Where we are</h2>
+  <p class="sub">Day 4 of the competition. Research phase is done, the exam is locked, the training machine works. Next: build the textbook (training data).</p>
+  <div class="grid g4">
+    <div class="card kpi"><div class="n">8</div><div class="l">experiments run (R1–R8)</div></div>
+    <div class="card kpi"><div class="n">276</div><div class="l">exam items, frozen (TuturBench v0)</div></div>
+    <div class="card kpi"><div class="n">2,314</div><div class="l">real Indonesian writing examples studied</div></div>
+    <div class="card kpi"><div class="n">~$25</div><div class="l">spent so far, of ~$1,600 in credits</div></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Overall plan progress</h3>
+    <div class="barrow"><span>Research &amp; setup</span><div class="track"><span class="bar g" style="width:100%"></span></div><span class="v">100%</span></div>
+    <div class="barrow"><span>Exam (TuturBench)</span><div class="track"><span class="bar g" style="width:90%"></span></div><span class="v">90%</span></div>
+    <div class="barrow"><span>Textbook (TuturData)</span><div class="track"><span class="bar b" style="width:15%"></span></div><span class="v">15%</span></div>
+    <div class="barrow"><span>Training (SFT, RL)</span><div class="track"><span class="bar b" style="width:10%"></span></div><span class="v">10%</span></div>
+    <div class="barrow"><span>Demo, writeup, post</span><div class="track"><span class="bar m" style="width:0%"></span></div><span class="v">0%</span></div>
+    <p class="small">Exam is 90%: the native-speaker rating part comes after training. Training is 10%: the pipeline is tested (smoke test), real runs start Monday.</p>
+  </div>
+</section>
+
+<!-- IDEA -->
+<section id="idea">
+  <h2>The idea in one picture</h2>
+  <p class="sub">TuturLM is a small editor (Qwen3-4B, runs on a laptop) that sits <i>after</i> any AI and makes its Indonesian sound like a real Indonesian wrote it, without changing the facts.</p>
+  <div class="grid g2">
+    <div class="card">
+      <span class="pill bad">Before — any AI chatbot</span>
+      <div class="quote">"Tentu! Berikut caption untuk menu baru Anda: <b>✨ Nikmati Sensasi Baru di Kedai Kami! ✨</b> … perpaduan sempurna … pengalaman yang tak terlupakan!"</div>
+    </div>
+    <div class="card">
+      <span class="pill done">After — tutur.</span>
+      <div class="quote">"Es kopi, tapi ada wangi pandan yang bikin inget kue nenek. Menu baru, mulai hari ini di kedai. Udah coba belum? 🌿"</div>
+      <p class="small">Illustrative target, not a model output yet.</p>
+    </div>
+  </div>
+  <div class="plain"><b>In plain terms:</b> big AI models can write Indonesian, but it tastes "like AI". tutur. is the grandmother who re-seasons the dish so it tastes home-made — and never changes the ingredients (facts).</div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <h2>The journey so far</h2>
+  <p class="sub">What happened each day, and the decisions that shaped the project.</p>
+  <div class="card tl">
+    <div class="ev"><div class="d">Dec 2 (Wed)</div><div class="t">Accepted to Halo</div><div class="x">Read the rules, claimed credits, shared on X and LinkedIn.</div></div>
+    <div class="ev"><div class="d">Dec 3 (Thu)</div><div class="t">Setup + first data</div><div class="x">Repos (public fork + private <code>halo-private</code>), plan file, first study crawl (670 examples), model comparison pilot (80 answers from 4 small models).</div></div>
+    <div class="ev"><div class="d">Dec 4 (Fri)</div><div class="t">Deadline moved to Dec 13 · first experiments</div><div class="x">R1–R5: can a small model edit well? which judge can we trust?</div></div>
+    <div class="ev"><div class="d">Dec 5, 00:00–04:00</div><div class="t">Big decision: "Tutur Penyunting" (the editor)</div><div class="x">You chose concept A. Acknowledgment + track recorded (ft-hf, Qwen3-4B). R6 judge calibration with your 20 blind labels. Bigger crawl → 2,314 examples. CONCEPT.md updated, paper goal added.</div></div>
+    <div class="ev"><div class="d">Dec 5, 11:00–13:00</div><div class="t">R7: the "rasa AI" audit</div><div class="x">100 tasks × 8 AI models → 792 drafts, 1,584 edits, 2,676 tagged texts. Found which habits survive a good prompt, and 3 new habits.</div></div>
+    <div class="ev"><div class="d">Dec 5, 13:00–15:00</div><div class="t">Training machine works · White Circle set up</div><div class="x">Halo smoke test passed on Modal H100. HF Jobs works for online RL. 7 White Circle rules created; hit their rate limit → you posted a request in Discord.</div></div>
+    <div class="ev"><div class="d">Dec 5, 15:00–17:00</div><div class="t">Research: how companies build data</div><div class="x">Read your references + papers (Replit, Shopify, DoorDash, distil labs, Tulu 3, Antislop…). Found a serious hole (fact invention) and fixed the plan.</div></div>
+    <div class="ev"><div class="d">Dec 5, 17:00–18:10</div><div class="t">R8 writer contest · exam locked</div><div class="x">7 models competed to write answer keys. Chose GLM-5.3 + Kimi-K3 (Claude won, but its terms forbid training use). TuturBench v0 frozen: 276 items.</div></div>
+    <div class="ev now"><div class="d">Next — Sun Dec 6</div><div class="t">Build the textbook</div><div class="x">~2,500 training examples with jury check + fact gate.</div></div>
+  </div>
+
+  <h3 style="margin-top:22px">Key decisions</h3>
+  <div class="card">
+    <table>
+      <tr><th>Decision</th><th>Why</th><th>When</th></tr>
+      <tr><td><b>An editor, not a writer</b></td><td>Every AI writes stiff Indonesian; a small specialist that fixes it works after any model (like Vercel's v0 "fixer")</td><td>Dec 5</td></tr>
+      <tr><td><b>Qwen3-4B, track ft-hf</b></td><td>Small, runs locally; Halo has a ready LoRA recipe</td><td>Dec 5</td></tr>
+      <tr><td><b>Main score = blind native-speaker preference</b></td><td>AI judges only partly match a native speaker (~63–69%)</td><td>Dec 5</td></tr>
+      <tr><td><b>Learn from <i>good</i> human writing, not any human writing</b></td><td>You preferred the AI edit in 8/20 pairs where the human text was careless</td><td>Dec 5</td></tr>
+      <tr><td><b>White Circle is central</b> (online RL on HF Jobs)</td><td>Best-use-of-White-Circle prize has &lt;1% competition; HF credits pay for 2×H200</td><td>Dec 5</td></tr>
+      <tr><td><b>Exam first, in 3 parts</b></td><td>Avoid "studying the exam"; test familiar and never-seen AI models separately</td><td>Dec 5</td></tr>
+      <tr><td><b>Answer keys by GLM-5.3 + Kimi-K3</b></td><td>Top open models in the contest; Claude/Gemini/GPT terms restrict training use</td><td>Dec 5</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- EXPERIMENTS -->
+<section id="experiments">
+  <h2>Experiments and what each one taught us</h2>
+  <p class="sub">Every experiment is saved with its script and raw outputs in <code>tutur/experiments/</code> — ready for the paper.</p>
+  <div class="grid g3">
+    <div class="card"><span class="pill done">Pilot</span><h3 style="margin-top:8px">How do small models write?</h3>
+      <p class="small">80 answers from 4 small models</p>
+      <div class="barrow"><span>Markdown in a caption</span><div class="track"><span class="bar" style="width:74%"></span></div><span class="v">74%</span></div>
+      <div class="barrow"><span>"Berikut…" openers</span><div class="track"><span class="bar" style="width:46%"></span></div><span class="v">46%</span></div>
+      <div class="barrow"><span>Brochure clichés</span><div class="track"><span class="bar" style="width:28%"></span></div><span class="v">28%</span></div>
+      <p class="small">Median 112 words for short content (real caption: 8).</p></div>
+
+    <div class="card"><span class="pill done">R1–R5</span><h3 style="margin-top:8px">Can a prompt fix it?</h3>
+      <p class="small">Base Qwen3-4B told to edit</p>
+      <div class="barrow"><span>AI-isme: raw draft</span><div class="track"><span class="bar" style="width:78%"></span></div><span class="v">0.39</span></div>
+      <div class="barrow"><span>AI-isme: after prompt</span><div class="track"><span class="bar g" style="width:18%"></span></div><span class="v">0.09</span></div>
+      <p class="small">Surface habits mostly gone — but odd phrases ("ngemil ketenangan"), invented words and clichés (23%) remain.</p></div>
+
+    <div class="card"><span class="pill done">R6</span><h3 style="margin-top:8px">Which judge can we trust?</h3>
+      <p class="small">Picks the real human text, out of 20</p>
+      <div class="barrow"><span>gpt-oss "natural?"</span><div class="track"><span class="bar" style="width:5%;background:var(--bad)"></span></div><span class="v">1</span></div>
+      <div class="barrow"><span>Kimi "who's human?"</span><div class="track"><span class="bar g" style="width:90%"></span></div><span class="v">18</span></div>
+      <div class="barrow"><span>DeepSeek "who's human?"</span><div class="track"><span class="bar g" style="width:90%"></span></div><span class="v">18</span></div>
+      <p class="small">The question's wording matters hugely. You (native) preferred human text 12/20.</p></div>
+  </div>
+</section>
+
+<!-- HABITS -->
+<section id="habits">
+  <h2>R7 — The "rasa AI" audit: TuturLM's real job</h2>
+  <p class="sub">100 tasks × 8 AI models (incl. GPT-5.4-mini, Gemini, Mistral) → 792 drafts → each edited by Qwen3-4B with a simple and a strong prompt → tagged by judges. Compared against 200 real human texts.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Habits left after the <i>strong</i> prompt — gap vs real human writing</h3>
+      <div class="barrow"><span>T5 Over-explaining</span><div class="track"><span class="bar" style="width:100%"></span></div><span class="v">+65</span></div>
+      <div class="barrow"><span>T3 Format in wrong place</span><div class="track"><span class="bar" style="width:57%"></span></div><span class="v">+37</span></div>
+      <div class="barrow"><span>T6 Translated rhythm</span><div class="track"><span class="bar" style="width:55%"></span></div><span class="v">+36</span></div>
+      <div class="barrow"><span>T10 Meaning / invented facts</span><div class="track"><span class="bar" style="width:55%"></span></div><span class="v">+36</span></div>
+      <div class="barrow"><span>T7 Register mismatch</span><div class="track"><span class="bar" style="width:52%"></span></div><span class="v">+34</span></div>
+      <div class="barrow"><span>T8 Odd phrases</span><div class="track"><span class="bar" style="width:37%"></span></div><span class="v">+24</span></div>
+      <div class="barrow"><span>T9 Too long</span><div class="track"><span class="bar" style="width:11%"></span></div><span class="v">+7</span></div>
+      <div class="barrow"><span>T4 Brochure clichés</span><div class="track"><span class="bar g" style="width:3%"></span></div><span class="v">−8</span></div>
+      <p class="small">Percentage points. Big bars = what TuturLM must learn. Clichés: the strong prompt already fixes them.</p>
+    </div>
+    <div class="card">
+      <h3>The prompt helps, but doesn't finish the job</h3>
+      <table>
+        <tr><th>Stage</th><th class="num">Median words</th><th class="num">AI-isme</th><th class="num">Native score</th></tr>
+        <tr><td>Raw drafts (8 models)</td><td class="num">215</td><td class="num">0.26</td><td class="num">1.72 / 5</td></tr>
+        <tr><td>Qwen3-4B + simple prompt</td><td class="num">99</td><td class="num">0.10</td><td class="num">2.17 / 5</td></tr>
+        <tr><td>Qwen3-4B + strong prompt</td><td class="num">67</td><td class="num">0.04</td><td class="num">2.38 / 5</td></tr>
+        <tr><td><b>Real human text</b></td><td class="num">—</td><td class="num">—</td><td class="num"><b>2.73 / 5</b></td></tr>
+      </table>
+      <h3 style="margin-top:16px">New habits discovered</h3>
+      <table>
+        <tr><td><span class="pill now">T11</span> Template hooks &amp; sign-offs</td><td class="small">"Bayangin aja bangun pagi di Ubud…"</td></tr>
+        <tr><td><span class="pill now">T12</span> Fake urgency / hype</td><td class="small">"Kuota terbatas" — not in the brief</td></tr>
+        <tr><td><span class="pill now">T13</span> Unnatural scripts</td><td class="small">husband &amp; wife saying the CTA in chorus</td></tr>
+        <tr><td><span class="pill bad">✗</span> "Forced rhyme"</td><td class="small">rejected — copied from my own example (priming bias)</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="plain"><b>In plain terms:</b> a good recipe card removes the obvious mistakes (too much salt, wrong plate). But the cook still explains the dish instead of letting you taste it, uses translated words, and speaks too formally to friends. Those deep habits are what we train.</div>
+  <p class="small">Honest caveat: the AI judges flag real human writing too (e.g. "translated" in 53% of human texts), so we report the <i>gap</i>, not raw percentages. Your 30-item check will show which habits are real.</p>
+</section>
+
+<!-- CONTEST -->
+<section id="contest">
+  <h2>R8 — Writer contest: who writes the answer keys?</h2>
+  <p class="sub">7 models rewrote the same 20 drafts. Judges (Kimi, DeepSeek) ranked them blind; a judge never ranks its own text.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Average place (0 = always best, 1 = always worst)</h3>
+      <div class="barrow"><span>Claude Opus 5.5 🔒</span><div class="track"><span class="bar m" style="width:81%"></span></div><span class="v">0.19</span></div>
+      <div class="barrow"><span><b>GLM-5.3 ✅</b></span><div class="track"><span class="bar g" style="width:66%"></span></div><span class="v">0.34</span></div>
+      <div class="barrow"><span><b>Kimi-K3 ✅</b></span><div class="track"><span class="bar g" style="width:61%"></span></div><span class="v">0.39</span></div>
+      <div class="barrow"><span>Gemini-4-carbon 🔒</span><div class="track"><span class="bar m" style="width:61%"></span></div><span class="v">0.39</span></div>
+      <div class="barrow"><span>DeepSeek-V4.1</span><div class="track"><span class="bar m" style="width:38%"></span></div><span class="v">0.62</span></div>
+      <div class="barrow"><span>GPT-5.6-sol 🔒</span><div class="track"><span class="bar m" style="width:29%"></span></div><span class="v">0.71</span></div>
+      <div class="barrow"><span>Qwen3.8-27B</span><div class="track"><span class="bar m" style="width:13%"></span></div><span class="v">0.87</span></div>
+      <p class="small">Longer bar = better. 🔒 = terms restrict using outputs to train models. ✅ = chosen.</p>
+    </div>
+    <div class="card">
+      <h3>Why GLM + Kimi</h3>
+      <p>Claude won clearly — but Anthropic's Usage Policy lists "use outputs to train an AI model … without prior authorization" as not allowed. Google and OpenAI have similar terms. GLM and Kimi are the best <b>open</b> models: safe to publish, and two different families give variety.</p>
+      <p><b>Surprise:</b> the newest OpenAI model was 6th of 7 — famous ≠ best at natural Indonesian.</p>
+      <p class="small">Claude can still appear in the exam as a comparison: "4B model on a laptop vs Claude Opus".</p>
+    </div>
+  </div>
+</section>
+
+<!-- BENCH -->
+<section id="bench">
+  <h2>TuturBench v0 — the locked exam</h2>
+  <p class="sub">Built before any training data, sealed with a fingerprint (sha256 <code>72ab5a9a…</code>).</p>
+  <div class="grid g3">
+    <div class="card kpi"><div class="n">140</div><div class="l"><b>Familiar roads</b> — drafts from 7 models also used in training (incl. GPT &amp; Gemini), new tasks</div></div>
+    <div class="card kpi"><div class="n">100</div><div class="l"><b>New roads</b> — drafts from Mistral &amp; Llama-4, never used in training</div></div>
+    <div class="card kpi"><div class="n">36</div><div class="l"><b>Don't touch</b> — good real human texts (only 36 of 440 passed the quality bar)</div></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Coverage</h3>
+    <p>10 content types × 10 industries · 24 tasks per type · registers: 83 casual, 77 neutral, 80 formal.</p>
+    <p class="small">Content types: caption · social post · ad copy · product description · WhatsApp/email promo · dialog/script · video narration · editorial · professional email/CS · casual chat. Industries: F&amp;B · fashion &amp; beauty · e-commerce · tech &amp; fintech · travel · health · education · media · banking · public service.</p>
+    <p class="small">Fixed along the way: 30% of generated tasks were in the wrong "box" (e.g. a social-post task asking for a press release) → re-checked and re-labelled.</p>
+  </div>
+</section>
+
+<!-- INFRA -->
+<section id="infra">
+  <h2>Training setup</h2>
+  <p class="sub">Which machine does which job.</p>
+  <div class="pipe">
+    <div class="step d"><div class="k">STEP 1 · MODAL H100</div><b>SFT</b><br><span class="small">learn from the textbook. Smoke test ✅: loss 1.20 → 0.30, 30 steps in 23 s</span></div>
+    <div class="step n"><div class="k">STEP 2 · HF JOBS 2×H200</div><b>Online RL (GRPO)</b><br><span class="small">White Circle grades live. HF Jobs tested ✅ ($10/h)</span></div>
+    <div class="step"><div class="k">BACKUP · MODAL</div><b>Offline RL</b><br><span class="small">"homework grading" if live grading is blocked</span></div>
+    <div class="step"><div class="k">REWARD BACKUP</div><b>Kimi + DeepSeek judges</b><br><span class="small">if White Circle limits stay low</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>White Circle status <span class="pill warn">waiting</span></h3>
+      <p>7 rules ("rasa AI" checklist with 5 habits, faithfulness, chatbot wrapper) created in your account. Problem: promo limit of <b>5 events/second</b> and a monthly quota (~29k checks). Early test also looked <b>too lenient</b>. You posted a raise request in <code>#support-whitecircle</code>.</p></div>
+    <div class="card"><h3>Research that shaped the data plan</h3>
+      <p class="small">Replit (real errors as inputs) · Shopify (judges must agree) · DoorDash (LLM juries) · distil labs (small gold seed) · Tulu 3 (decontamination) · Antislop (avoid AI phrases; DPO risk) · LAMP (AI-writing taxonomy). Notes: <code>experiments/research/data_methods.md</code>.</p></div>
+  </div>
+</section>
+
+<!-- CREDITS -->
+<section id="credits">
+  <h2>Credits and spending</h2>
+  <p class="sub">Approximate — exact usage is on each dashboard.</p>
+  <div class="card">
+    <table>
+      <tr><th>Platform</th><th>Credit</th><th>Used for</th><th class="num">Spent (approx.)</th><th>Status</th></tr>
+      <tr><td>White Circle</td><td>$500</td><td>RL grading rules</td><td class="num">&lt; $1</td><td><span class="pill warn">rate-limited</span></td></tr>
+      <tr><td>Modal</td><td>$200</td><td>Qwen edits, Halo SFT</td><td class="num">~ $2</td><td><span class="pill done">active</span></td></tr>
+      <tr><td>Hugging Face</td><td>150 credits</td><td>online RL (later), hosting</td><td class="num">~ $0</td><td><span class="pill done">Jobs tested</span></td></tr>
+      <tr><td>Nebius Token Factory</td><td>$150</td><td>drafts, judges, writers</td><td class="num">~ $12–18</td><td><span class="pill done">main engine</span></td></tr>
+      <tr><td>OpenRouter</td><td>$15</td><td>GPT/Gemini/Mistral/Llama/Claude</td><td class="num">~ $6–9</td><td><span class="pill warn">watch budget</span></td></tr>
+      <tr><td>Firecrawl</td><td>10,000</td><td>study crawl, papers</td><td class="num">~ 1,700 credits</td><td><span class="pill done">active</span></td></tr>
+      <tr><td>Baseten</td><td>$200</td><td>(not used yet)</td><td class="num">$0</td><td><span class="pill todo">available</span></td></tr>
+      <tr><td>Mistral</td><td>$100</td><td>(no key in .env yet)</td><td class="num">$0</td><td><span class="pill todo">available</span></td></tr>
+      <tr><td>OpenAI</td><td>$100</td><td>(key in .env is empty)</td><td class="num">$0</td><td><span class="pill todo">available</span></td></tr>
+      <tr><td>Lovable</td><td>100 credits</td><td>Tutur Studio demo (later)</td><td class="num">0</td><td><span class="pill todo">later</span></td></tr>
+      <tr><td>Tavily</td><td>50,000</td><td>(not needed so far)</td><td class="num">0</td><td><span class="pill todo">available</span></td></tr>
+      <tr><td>NVIDIA Brev</td><td>$100</td><td>—</td><td class="num">—</td><td><span class="pill bad">code not received</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section id="next">
+  <h2>What's next</h2>
+  <p class="sub">Plan to Friday Dec 12, 20:00 WIB.</p>
+  <div class="card tl">
+    <div class="ev now"><div class="d">Sun Dec 6</div><div class="t">Build the textbook (~2,500 examples)</div><div class="x">Exercises = real AI drafts · answer keys by GLM + Kimi · real human text with fact gate · jury check (judges must agree) · "don't touch" pairs · your gold set (~150) · no exam leaks.</div></div>
+    <div class="ev todo"><div class="d">Mon Dec 7</div><div class="t">SFT on Modal + first exam score</div><div class="x">Compare TuturLM vs base Qwen3-4B with the strong prompt.</div></div>
+    <div class="ev todo"><div class="d">Tue Dec 8</div><div class="t">RL with White Circle (or backup judges)</div><div class="x">Online GRPO on HF Jobs, 2×H200.</div></div>
+    <div class="ev todo"><div class="d">Wed Dec 9</div><div class="t">Final exam × 3 seeds + native raters</div><div class="x">You + 2–3 friends, blind A/B.</div></div>
+    <div class="ev todo"><div class="d">Thu Dec 10</div><div class="t">Tutur Studio demo + model and dataset cards</div><div class="x">Lovable / HF Space; publish on Hugging Face (with your OK).</div></div>
+    <div class="ev todo"><div class="d">Fri Dec 11–12</div><div class="t">Writeup, X post, submit by 20:00 WIB</div><div class="x">Then: paper (arXiv preprint) after the competition.</div></div>
+  </div>
+</section>
+
+<!-- YOU -->
+<section id="you">
+  <h2>Waiting for you</h2>
+  <p class="sub">None of these block tonight's work, but each makes the result more trustworthy.</p>
+  <div class="grid g3">
+    <div class="card"><span class="pill warn">~20 min</span><h3 style="margin-top:8px">R7 check sheet</h3><p class="small">30 phrases: is each really unnatural? Shows which habits are real.<br><code>experiments/r7/check_sheet.md</code></p></div>
+    <div class="card"><span class="pill todo">~15 min · optional</span><h3 style="margin-top:8px">Writer contest blind rating</h3><p class="small">10 items, pick best and worst of 7.<br><code>experiments/r8/david_sheet.md</code></p></div>
+    <div class="card"><span class="pill todo">Sun/Mon · ~45 min</span><h3 style="margin-top:8px">Gold set review</h3><p class="small">~150 hard examples: ✅ or ✏️. I'll prepare the sheet.</p></div>
+    <div class="card"><span class="pill todo">Wed Dec 9</span><h3 style="margin-top:8px">2–3 friends as raters</h3><p class="small">~15 minutes each of blind A/B.</p></div>
+    <div class="card"><span class="pill warn">watch</span><h3 style="margin-top:8px">White Circle reply</h3><p class="small">In Discord <code>#support-whitecircle</code>.</p></div>
+    <div class="card"><span class="pill todo">optional</span><h3 style="margin-top:8px">Keys for Mistral / OpenAI</h3><p class="small">Only if we want those credits for extra drafts.</p></div>
+  </div>
+</section>
+
+<details style="margin-top:36px"><summary>Where everything lives (files)</summary>
+  <div class="card" style="margin-top:10px">
+    <table>
+      <tr><td><code>tutur/docs/CONCEPT.md</code></td><td>the approved concept (problem, solution, data, exam, timeline, infra)</td></tr>
+      <tr><td><code>tutur/docs/STYLE_GUIDE.md</code></td><td>AI-habit taxonomy T1–T10 + writing rules</td></tr>
+      <tr><td><code>tutur/experiments/</code></td><td>all experiments R1–R8 (scripts + raw outputs), research notes</td></tr>
+      <tr><td><code>tutur/bench/v0/</code></td><td>TuturBench v0 (frozen) + training exclusions</td></tr>
+      <tr><td><code>tutur/training/</code></td><td>Halo on Modal (smoke test), White Circle rules + calibration</td></tr>
+      <tr><td><code>tutur/halo-private/</code></td><td>private competition repo (branch <code>work</code>)</td></tr>
+    </table>
+  </div>
+</details>
+
+</main>
+<footer>tutur. · Halo Competition 2026 · local progress page generated Sat Dec 5, 18:10 WIB · numbers are from the experiment files; costs are estimates.</footer>
+</body>
+</html>
