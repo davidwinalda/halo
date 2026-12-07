@@ -1,0 +1,59 @@
+# TuturLM GRPO judge test: one rubric per file so each score can be read alone
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: sdpa
+
+# --- Dataset ---
+dataset: openai/gsm8k:main@train
+test_size: 0.01
+prompt_field: question
+system_prompt: "Solve the problem step by step and put your final numeric answer in \\boxed{}."
+
+# --- Rewards ---
+rewards:
+  - source: judge
+    name: facts
+    model: qwen/qwen3.8-27b
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    reasoning_effort: none
+    structured_output: false
+    include_reference: false
+    max_tokens: 1500
+    request_timeout: 60
+    max_concurrency: 8
+    context: "Tugas policy: menyunting draf berbahasa Indonesia yang terdengar seperti tulisan AI menjadi teks natural untuk kebutuhan yang diminta, dengan semua fakta tetap utuh. Draf asli ada di dalam task."
+    requirements:
+      - name: facts
+        description: >-
+          Semua fakta keras di draf (nama orang, merek, toko, produk, akun, link, kode promo, angka, harga, tanggal,
+          jam, tempat, syarat, sumber data) tetap ada dan nilainya sama, dan tidak ada fakta keras baru yang
+          ditambahkan. Nada, salam, dan basa-basi yang dibuang bukan fakta. 10 = semua utuh dan tidak ada tambahan;
+          kurangi banyak untuk setiap fakta yang hilang, berubah, atau dikarang.
+
+# --- GRPO ---
+beta: 0.0
+num_generations: 8
+temperature: 1.0
+loss_type: grpo
+scale_rewards: batch
+
+# --- Training ---
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 1
+max_steps: 200
+learning_rate: 1.0e-06
+lr_scheduler_type: constant
+max_prompt_length: 256
+
+# --- vLLM generation ---
+use_vllm: true
+vllm_mode: server
+vllm_server_host: 127.0.0.1
+
+# --- Output ---
+output_dir: checkpoints/online-grpo-qwen3-4b-gsm8k-whitecircle
+save_strategy: "no"
+logging_steps: 1
+report_to: []

@@ -164,7 +164,7 @@ def call(provider: str, model: str, content: str, temperature: float = 0.7, max_
         body["reasoning_effort"] = effort
     if not thinking:  # without this DeepSeek can spend the whole token budget reasoning and never answer
         body["chat_template_kwargs"] = {"thinking": False, "enable_thinking": False}
-        if provider == "hf":  # most HF providers ignore the template switch and need this instead
+        if provider in ("hf", "openrouter"):  # most hosted providers ignore the template switch and need this instead
             body["reasoning_effort"] = "none"
     for attempt in range(retries + 1):
         req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={

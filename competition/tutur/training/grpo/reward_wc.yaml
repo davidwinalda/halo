@@ -1,0 +1,46 @@
+# TuturLM GRPO reward term (scored offline with halo run score-offline-grpo; only the rewards block is read)
+# See agent-docs/training-methods/grpo/rewards/whitecircle.md.
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: sdpa
+
+# --- Dataset ---
+dataset: openai/gsm8k:main@train
+test_size: 0.01
+prompt_field: question
+system_prompt: "Solve the problem step by step and put your final numeric answer in \\boxed{}."
+
+# --- Rewards ---
+rewards:
+  - source: whitecircle
+    name: rasa_ai_v2
+    environment_id: 01dac5d9-1751-466b-a1cf-f43d0d78b678
+    max_concurrency: 1
+    checklist: [722761e6-c8e5-407d-9384-196f9f01b05c, 64ff7099-82a3-49ea-9935-05afed60e47e, 475b011c-8618-485b-9f95-c961207b792a, 49a16192-66e9-44fe-a6b3-b14dd53ccd35, 5d71c65f-f708-44b1-9f29-8451a9406af2, 911a1e0a-7fdf-4dd5-9552-923b332fc684, e6881bad-b23a-4e4c-b293-099326656d78]
+
+# --- GRPO ---
+beta: 0.0
+num_generations: 8
+temperature: 1.0
+loss_type: grpo
+scale_rewards: batch
+
+# --- Training ---
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 1
+max_steps: 200
+learning_rate: 1.0e-06
+lr_scheduler_type: constant
+max_prompt_length: 256
+
+# --- vLLM generation ---
+use_vllm: true
+vllm_mode: server
+vllm_server_host: 127.0.0.1
+
+# --- Output ---
+output_dir: checkpoints/online-grpo-qwen3-4b-gsm8k-whitecircle
+save_strategy: "no"
+logging_steps: 1
+report_to: []

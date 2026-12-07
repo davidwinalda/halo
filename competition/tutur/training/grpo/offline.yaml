@@ -1,0 +1,54 @@
+# TuturLM offline GRPO round: LoRA on the merged model of the previous stage, one H100.
+# {base} and {round} are filled by training/halo_modal.py::grpo_round. Rows: data/grpo/r<round>.jsonl
+# (prompt, 8 completions, rewards = judge vs bold answer key + judge on hard facts + 0.3 x White Circle rasa_ai_v2).
+
+# --- Model ---
+model_name_or_path: "{base}"
+attn_implementation: sdpa
+
+# --- Dataset ---
+dataset:
+- /mnt/halo/data/grpo/r{round}.jsonl
+test_size: 0.03
+
+# --- Offline GRPO ---
+loss_type: dapo
+advantage_method: quantile_norm
+kl_beta: 0.05                      # PEFT: the reference is the merged base with adapters off
+initial_min_log_prob: -0.5
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 2.0
+gradient_checkpointing: true
+learning_rate: 1.0e-05
+weight_decay: 0.0
+lr_scheduler_type: cosine
+warmup_steps: 4
+seed: 42
+
+# --- Sequence lengths ---
+max_prompt_length: 3072
+max_completion_length: 1536
+
+# --- PEFT ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/grpo-r{round}
+save_strategy: epoch
+save_only_model: true
+eval_strategy: epoch
+
+# --- Logging ---
+logging_steps: 2
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+remove_unused_columns: false
+dataloader_drop_last: true

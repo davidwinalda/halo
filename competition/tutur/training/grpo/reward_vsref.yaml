@@ -1,0 +1,60 @@
+# TuturLM GRPO reward term (scored offline with halo run score-offline-grpo; only the rewards block is read)
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: sdpa
+
+# --- Dataset ---
+dataset: openai/gsm8k:main@train
+test_size: 0.01
+prompt_field: question
+system_prompt: "Solve the problem step by step and put your final numeric answer in \\boxed{}."
+
+# --- Rewards ---
+rewards:
+  - source: judge
+    name: vs_reference
+    model: qwen/qwen3.8-27b
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    reasoning_effort: none
+    structured_output: false
+    include_reference: true
+    max_tokens: 1500
+    request_timeout: 60
+    max_concurrency: 8
+    context: "Tugas policy: menyunting draf berbahasa Indonesia yang terdengar seperti tulisan AI menjadi teks natural untuk kebutuhan yang diminta, dengan semua fakta tetap utuh. Draf asli ada di dalam task."
+    requirements:
+      - name: more_human
+        description: >-
+          Bandingkan final_answer dengan reference_answer, dua suntingan dari draf yang sama. Mana yang lebih
+          mungkin ditulis orang Indonesia asli dan mana yang dibuat AI? Manusia tidak kaku, tidak menjelaskan
+          berlebihan, tidak memakai frasa terjemahan atau klise, tanpa pembuka atau penutup ala asisten, dan menulis
+          sepanjang yang dibutuhkan saja. 10 = final_answer jelas lebih manusiawi; 5 = sama saja; 0 = reference_answer
+          jelas lebih manusiawi. Jangan menilai fakta di sini.
+
+# --- GRPO ---
+beta: 0.0
+num_generations: 8
+temperature: 1.0
+loss_type: grpo
+scale_rewards: batch
+
+# --- Training ---
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 1
+max_steps: 200
+learning_rate: 1.0e-06
+lr_scheduler_type: constant
+max_prompt_length: 256
+
+# --- vLLM generation ---
+use_vllm: true
+vllm_mode: server
+vllm_server_host: 127.0.0.1
+
+# --- Output ---
+output_dir: checkpoints/online-grpo-qwen3-4b-gsm8k-whitecircle
+save_strategy: "no"
+logging_steps: 1
+report_to: []

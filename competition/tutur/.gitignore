@@ -22,6 +22,18 @@ training/whitecircle/calib/log_*.txt
 training/whitecircle/calib/run_*.out
 data/work/
 # - TuturData pairs quote Reddit/Tokopedia text; only stats.json is shared
-data/v0/train.jsonl
-data/v0/dev.jsonl
+data/v*/train.jsonl
+data/v*/dev.jsonl
 data/*.log
+data/v*/sft/
+# - exam answers and logs quote the same human text; only the report is shared
+bench/runs/*/
+bench/*.log
+training/*.log
+training/grpo/calib/rows.jsonl
+training/grpo/calib/scored_*.jsonl
+training/grpo/calib/log_*.txt
+training/grpo/calib/rows_ref.jsonl
+training/grpo/r*/
+data/grpo/
+data/best*/

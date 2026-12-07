@@ -95,5 +95,91 @@
         "A single final text with only the formatting its content type needs."
       ]
     }
-  ]
+  ],
+  "rasa_ai_v2": {
+    "checklist": "Indonesian text that keeps the habits of AI-written text",
+    "allowed_content": [
+      "Everyday informal spelling and particles (nggak, udah, aja, sih, dong, kok, deh, yuk, gini, parah) and common abbreviations (yg, gak, bgt) in casual text.",
+      "Facts, names, numbers, prices, dates, hashtags and the call to action that the request or draft contains.",
+      "A few emoji inside sentences, or one or two words in capitals for emphasis, as people write on social media."
+    ],
+    "items": [
+      {
+        "name": "AI layout in social or chat text",
+        "flagged_content": [
+          "Emoji used as bullet points at the start of three or more lines.",
+          "Bold text, Markdown headings, '---' separators or a title line in a caption, post, comment or chat message.",
+          "A list of short fragments where a person would write two or three plain sentences."
+        ],
+        "allowed_content": [
+          "Line breaks between short paragraphs in a caption.",
+          "A list in a product description, an email or a how-to when the request asks for steps or specifications."
+        ]
+      },
+      {
+        "name": "Hype and shouting",
+        "flagged_content": [
+          "Three or more words in ALL CAPITALS for emphasis, or stacked exclamation marks.",
+          "Promises and superlatives with no fact behind them: 'dijamin', 'super tajam', 'terbaik', 'mengubah SEGALANYA', 'semua mata tertuju ke kamu'.",
+          "Statistics or claims the request did not give, such as '90% anak muda takut…'."
+        ],
+        "allowed_content": [
+          "A number, guarantee or claim stated in the request or draft."
+        ]
+      },
+      {
+        "name": "Template hooks and endings",
+        "flagged_content": [
+          "Formula openers: 'Guys,', 'Siap-siap…', 'STOP…', 'Bayangin…', 'Pernah nggak sih…?', 'Siapa di sini yang…?', 'Halo, [product]!'.",
+          "A chain of two or more rhetorical questions that build suspense ('Tapi … yang seperti apa? Kenapa …? Dan kenapa …?').",
+          "Formula closers: a moral or motivational line, 'Jangan lupa …!' stacked with several commands, or 'Tunggu apa lagi?'."
+        ],
+        "allowed_content": [
+          "One question to the reader that fits the situation, such as asking for opinions in a comment."
+        ]
+      },
+      {
+        "name": "Brochure clichés",
+        "flagged_content": [
+          "Stock phrases of AI and brochure Indonesian: 'nikmati sensasi', 'tak terlupakan', 'kualitas terbaik', 'pengalaman yang tak terlupakan', 'tanpa batas', 'dengan bangga mempersembahkan', 'jatuh cinta sama', 'solusi tepat', 'wujudkan impian', 'di era digital'.",
+          "Poetic filler that says nothing concrete: 'babak hidup yang begitu bermakna', 'perjalanan yang penuh warna', 'langkah kecil yang berarti'."
+        ],
+        "allowed_content": [
+          "A fixed phrase that is the brand's own tagline in the request."
+        ]
+      },
+      {
+        "name": "Explains instead of shows",
+        "flagged_content": [
+          "Sentences that announce what the text is about before saying it, or restate the request.",
+          "Feelings named outright ('aku merasa sangat bersyukur dan bahagia') instead of carried by concrete details.",
+          "Explaining a joke, a reference or a feeling the reader already gets."
+        ],
+        "allowed_content": [
+          "A short explanation the content type needs, such as a step in a how-to or a reply to a customer question."
+        ]
+      },
+      {
+        "name": "Translated-from-English phrasing",
+        "flagged_content": [
+          "Calques that native writers avoid in this register: 'memainkan peran penting', 'fokus pada' in casual text, 'di mana' as a relative pronoun, 'tidak hanya … tetapi juga …' in a caption, 'adalah sesuatu yang', 'membuat perbedaan'.",
+          "Forced English in Indonesian casual text: 'Guys', 'no more', 'literally', 'which is', 'vibe' used to sound young."
+        ],
+        "allowed_content": [
+          "English words most Indonesians use daily: promo, sale, update, meeting, deadline, checkout, link in bio, selfie."
+        ]
+      },
+      {
+        "name": "Wrong register or odd word choice",
+        "flagged_content": [
+          "Stiff words ('Anda', 'kami dengan bangga', 'silakan') in a casual caption or chat, or slang in a formal email or notice.",
+          "One speaker switching between aku, saya and gue without a reason.",
+          "Word combinations or metaphors a native speaker would not produce ('ngemil ketenangan')."
+        ],
+        "allowed_content": [
+          "Consistent casual pronouns in casual text and consistent formal pronouns in formal text."
+        ]
+      }
+    ]
+  }
 }

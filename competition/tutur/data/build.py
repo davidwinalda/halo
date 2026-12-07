@@ -35,7 +35,10 @@ import r7_audit as a  # noqa: E402
 from aiisme import score as aiisme  # noqa: E402
 
 WORK = HERE / "work"
-OUT = HERE / "v0"
+# Each version keeps its own answer keys, checks and output folder; drafts and human pairs are shared
+VERSIONS = {"v0": {"style": "v0", "hard_facts": False, "suffix": ""},
+            "v1": {"style": "bold", "hard_facts": True, "suffix": "_v1"}}
+version = "v0"
 BENCH = ROOT / "bench" / "v0"
 FAMILIAR = ["kimi-k3", "deepseek-v4.1-flash", "glm-5.3", "qwen3.8-27b", "gpt-oss-120b", "gpt-5.4-mini", "gemini-3.8-flash"]
 WRITERS = {"glm-5.3": ("hf", "zai-org/GLM-5.3:deepinfra"), "kimi-k3": ("nebius", "moonshotai/Kimi-K3")}
@@ -43,7 +46,7 @@ KEY_WRITERS = ("glm-5.3",)  # writers for keys not yet cached; Kimi's earlier ke
 JURY = {"deepseek-v4.1-flash": ("hf", "deepseek-ai/DeepSeek-V4.1-Flash-1017:deepinfra"),
         "qwen3.8-27b": ("hf", "Qwen/Qwen3.8-27B:near-ai"),
         "gpt-oss-120b": ("openrouter", "openai/gpt-oss-120b")}
-FACT_CHECKER = ("hf", "deepseek-ai/DeepSeek-V4.1-Flash-1017:deepinfra")
+FACT_CHECKER = ("openrouter", "deepseek/deepseek-v4.1-flash-1017")  # was the same model on the HF router
 RATER = ("nebius", "moonshotai/Kimi-K3")
 NEW_BRIEFS = {"dialog": 70, "narration": 70, "professional": 70, "social_post": 60, "editorial": 50,
               "broadcast": 40, "ad_copy": 40, "product_desc": 40, "caption": 30, "casual": 30}
@@ -88,6 +91,32 @@ Keluarkan JSON saja:
 "changed": ["fakta yang nilainya berubah, mis. harga atau tanggal berbeda"],
 "missing": ["fakta penting dari kebutuhan yang hilang dari TEKS HASIL"]}}"""
 
+HARD_FACT_PROMPT = """Bandingkan TEKS HASIL dengan SUMBER (kebutuhan + draf). Hitung HANYA fakta keras: nama orang, merek,
+toko, produk, fitur, program, instansi, akun (@...), link, kode promo, angka, harga, diskon, persentase, tanggal, jam,
+durasi, tempat/alamat, kontak, syarat/ketentuan (mis. "minimal belanja 200rb"), dan sumber data atau kutipan.
+
+BUKAN fakta keras, jangan dihitung: nada, gaya, target audiens, suasana, emosi, deskripsi umum, salam, pengantar,
+penutup, tagar kampanye kecuali diminta di kebutuhan, catatan produksi (durasi iklan, jumlah kata, teks on-screen,
+preheader), penekanan, dan kalimat ajakan yang diringkas. Singkatan atau penulisan lain yang merujuk hal yang sama
+(Jakarta Selatan = Jaksel, kapitalisasi berbeda) tidak dihitung berubah atau hilang.
+
+SUMBER
+Kebutuhan: {brief}
+Draf:
+<<<
+{draft}
+>>>
+
+TEKS HASIL:
+<<<
+{target}
+>>>
+
+Keluarkan JSON saja:
+{{"added": ["fakta keras di TEKS HASIL yang tidak ada di SUMBER"],
+"changed": ["fakta keras yang nilainya berubah, mis. harga atau tanggal berbeda"],
+"missing": ["fakta keras dari SUMBER yang hilang dari TEKS HASIL"]}}"""
+
 RATE_PROMPT = ("Teks berikut ditulis orang Indonesia. Apakah ini contoh tulisan yang natural DAN rapi untuk jenisnya "
                "(tidak asal-asalan, tidak penuh typo, kalimat jelas, bukan spam, tidak kasar), sehingga editor yang baik "
                "tidak perlu mengubahnya? Jawab JSON saja: {{\"natural\": 1-5, \"careful\": 1-5}}\n\nTeks:\n{t}")
@@ -113,9 +142,9 @@ lock = threading.Lock()
 class Store:
     """Append-only JSONL cache keyed by 'key'; a rerun skips keys already stored."""
 
-    def __init__(self, name: str):
-        WORK.mkdir(parents=True, exist_ok=True)
-        self.path = WORK / f"{name}.jsonl"
+    def __init__(self, name: str, folder: Path = WORK):
+        folder.mkdir(parents=True, exist_ok=True)
+        self.path = folder / f"{name}.jsonl"
         self.rows = {}
         if self.path.exists():
             for line in self.path.read_text().splitlines():
@@ -280,7 +309,38 @@ def all_drafts() -> list[dict]:
 _corpus = None
 
 
-def writer_prompt(ctype: str, brief: str, draft: str, rng: random.Random) -> str:
+BOLD_EDIT = (  # v1 answer keys: v0 (STRONG_EDIT) kept the AI draft's length and lost on "sounds human"
+    "Kamu adalah penulis konten Indonesia yang jago. Draf di bawah dibuat oleh AI: terlalu panjang, terlalu rapi, "
+    "penuh basa-basi. Tulis ulang jadi teks yang benar-benar akan ditulis orang Indonesia untuk kebutuhan itu.\n\n"
+    "Aturan:\n"
+    "1. Satu jawaban saja. Tanpa pembuka, pilihan versi, penjelasan, atau tawaran di akhir.\n"
+    "2. Berani memotong. Buang setiap kalimat yang tidak membawa fakta, aksi, atau suara si penulis: pengantar, "
+    "pengulangan, rangkuman, moral penutup, ajakan yang diulang-ulang.\n"
+    "3. Panjang: orang Indonesia menulis {ctype_name} sekitar {length} kata. Arahkan ke situ. Boleh lebih panjang "
+    "hanya sebanyak yang dibutuhkan untuk memuat fakta wajib.\n"
+    "4. Pertahankan semua fakta wajib: nama, angka, harga, tanggal, tempat, syarat, dan CTA. Jangan menambah fakta, "
+    "klaim, atau detail baru apa pun.\n"
+    "5. Untuk medsos dan chat: teks polos, tanpa tebal/judul/daftar; emoji maksimal 1–2 bila cocok; hashtag hanya "
+    "jika ada di draf/kebutuhan.\n"
+    "6. Hindari klise brosur (\"nikmati sensasi\", \"tak terlupakan\", \"kualitas terbaik\") dan ritme terjemahan "
+    "(\"memainkan peran penting\", \"tidak hanya… tetapi juga\", \"fokus pada\").\n"
+    "7. Di cerita dan dialog: tunjukkan lewat ucapan dan tindakan, jangan menjelaskan perasaan.\n"
+    "8. Pakai register yang diminta secara konsisten; jangan memaksakan slang atau \"Anda\" di konten santai.\n\n"
+    "Contoh tulisan asli orang Indonesia untuk jenis konten serupa (gaya dan panjangnya saja, jangan disalin):\n"
+    "{examples}\n\nKebutuhan awal: {brief}\n\nDraf:\n{draft}\n\nKeluarkan hanya teks hasil akhir."
+)
+# "bold-keep" adds this as rule 4b; on the TuturBench gate it sounded less human and kept no more hard facts than "bold"
+KEEP_NAMES_RULE = ("4b. Yang dipotong hanya basa-basinya, bukan faktanya. Nama merek, toko, produk, dan fitur; akun (@...), "
+                   "link, kode promo, harga, tanggal, lokasi, dan sumber data wajib muncul persis seperti di draf. Kalau "
+                   "target panjang tidak cukup untuk semuanya, tulis lebih panjang.\n")
+# Word targets per content type, from the study corpus medians/p90 (docs/STYLE_GUIDE.md section 2), widened because
+# an edit must still carry the draft's facts
+TARGET_WORDS = {"caption": "15–40", "social_post": "30–80", "casual": "20–60", "ad_copy": "20–60",
+                "broadcast": "30–80", "product_desc": "40–90", "professional": "60–120", "editorial": "60–130",
+                "dialog": "60–150", "narration": "60–150"}
+
+
+def writer_prompt(ctype: str, brief: str, draft: str, rng: random.Random, style: str = "v0") -> str:
     global _corpus
     if _corpus is None:
         _corpus = defaultdict(list)
@@ -292,20 +352,24 @@ def writer_prompt(ctype: str, brief: str, draft: str, rng: random.Random) -> str
                     _corpus[e.get("kind")].append(e["text"])
     pool = [t for k in a.KIND_MAP[ctype] for t in _corpus[k]]
     examples = "\n".join(f"- {t.strip()}" for t in rng.sample(pool, min(4, len(pool))))
+    if style in ("bold", "bold-keep"):
+        prompt = BOLD_EDIT.replace("5. Untuk medsos", KEEP_NAMES_RULE + "5. Untuk medsos") if style == "bold-keep" else BOLD_EDIT
+        return prompt.format(ctype_name=a.CONTENT_TYPES.get(ctype, ctype), length=TARGET_WORDS[ctype],
+                                examples=examples, brief=brief, draft=draft)
     return a.STRONG_EDIT.format(examples=examples, brief=brief, draft=draft)
 
 
 def write(limit: int | None = None) -> None:
-    done = Store("targets").rows
+    done = Store("targets" + VERSIONS[version]["suffix"]).rows
     pool = all_drafts()
     if limit:
         pool = [d for d in pool if d["key"] in done] + [d for d in pool if d["key"] not in done][:limit]
-    store = Store("targets")
+    store = Store("targets" + VERSIONS[version]["suffix"])
 
     def one(d):
         rng = random.Random(d["key"])
         w = KEY_WRITERS[int(hashlib.md5(d["key"].encode()).hexdigest(), 16) % len(KEY_WRITERS)]
-        text = a.call(*WRITERS[w], writer_prompt(d["ctype"], d["brief"], d["draft"], rng), temperature=0.7,
+        text = a.call(*WRITERS[w], writer_prompt(d["ctype"], d["brief"], d["draft"], rng, VERSIONS[version]["style"]), temperature=0.7,
                       max_tokens=12000, effort="medium")
         return {"writer": w, "target": text.strip()} if text else None
 
@@ -323,8 +387,10 @@ def jury_vote(judge: str, brief: str, ctype: str, text: str) -> bool | None:
     return None if v is None else str(v).strip().lower().startswith("layak")
 
 
-def fact_check(brief: str, draft: str, target: str) -> dict | None:
-    d = a.parse_json(a.call(*FACT_CHECKER, FACT_PROMPT.format(brief=brief, draft=draft, target=target),
+def fact_check(brief: str, draft: str, target: str, hard: bool = False) -> dict | None:
+    """Facts added, changed and missing; hard=True counts only concrete facts (names, numbers, links, conditions)."""
+    prompt = HARD_FACT_PROMPT if hard else FACT_PROMPT
+    d = a.parse_json(a.call(*FACT_CHECKER, prompt.format(brief=brief, draft=draft, target=target),
                             temperature=0, max_tokens=2000, json_mode=True, thinking=False))
     if d is None:
         return None
@@ -381,13 +447,13 @@ def calibrate() -> None:
 
 def check() -> None:
     pool = {d["key"]: d for d in all_drafts()}
-    targets = Store("targets").rows
+    targets = Store("targets" + VERSIONS[version]["suffix"]).rows
     items = [{"key": k, **pool[k], "target": t["target"], "writer": t["writer"]} for k, t in targets.items() if k in pool]
-    store = Store("checks")
+    store = Store("checks" + VERSIONS[version]["suffix"])
 
     def one(it):
         votes = {j: jury_vote(j, it["brief"], it["ctype"], it["target"]) for j in JURY}
-        facts = fact_check(it["brief"], it["draft"], it["target"])
+        facts = fact_check(it["brief"], it["draft"], it["target"], VERSIONS[version]["hard_facts"])
         if None in votes.values() or facts is None:  # an API failure is retried next run, never cached
             return None
         return {"votes": votes, "facts": facts, "slop": slop_hits(it["target"], it["ctype"]),
@@ -491,7 +557,8 @@ def make_prompt(rng: random.Random, brief: str | None, draft: str) -> str:
 def assemble(need: int = 3) -> None:
     rng = random.Random(2026)
     pool = {d["key"]: d for d in all_drafts()}
-    targets, checks = Store("targets").rows, Store("checks").rows
+    sfx = VERSIONS[version]["suffix"]
+    targets, checks = Store("targets" + sfx).rows, Store("checks" + sfx).rows
     rows = []
     for k, c in checks.items():
         if k in pool and passes(c, need)[0]:
@@ -522,18 +589,24 @@ def assemble(need: int = 3) -> None:
             uniq.append(r)
     rng.shuffle(uniq)
     dev, train = uniq[:60], uniq[60:]
-    OUT.mkdir(parents=True, exist_ok=True)
+    out = HERE / version
+    out.mkdir(parents=True, exist_ok=True)
     for name, part in (("train", train), ("dev", dev)):
-        (OUT / f"{name}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in part))
+        (out / f"{name}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in part))
     stats = {"train": len(train), "dev": len(dev), "by_source": Counter(r["source"] for r in uniq),
              "by_ctype": Counter(r["ctype"] for r in uniq), "by_writer": Counter(r["writer"] for r in uniq),
-             "by_generator": Counter(r["generator"] for r in uniq), "jury_needs": need}
-    (OUT / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1))
+             "by_generator": Counter(r["generator"] for r in uniq), "jury_needs": need, "version": version,
+             **VERSIONS[version]}
+    (out / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1))
     print(json.dumps(stats, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
     a.load_env()
+    if "--version" in sys.argv:  # e.g. build.py write --version v1
+        i = sys.argv.index("--version")
+        version = sys.argv.pop(i + 1)
+        sys.argv.pop(i)
     stage = sys.argv[1]
     if stage == "assemble":
         assemble(int(sys.argv[2]) if len(sys.argv) > 2 else 3)
