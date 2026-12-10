@@ -14,6 +14,8 @@ import random
 import re
 import ssl
 import sys
+import threading
+import time
 import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
@@ -37,6 +39,7 @@ CTX = ssl.create_default_context(cafile=certifi.where())
 ENDPOINTS = {
     "nebius": ("https://api.tokenfactory.nebius.com/v1/chat/completions", "NEBIUS_API_KEY"),
     "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY"),
+    "baseten": ("https://inference.baseten.co/v1/chat/completions", "BASETEN_API_KEY"),  # Model APIs
     "hf": ("https://router.huggingface.co/v1/chat/completions", "HF_TOKEN"),
 }
 
@@ -153,6 +156,24 @@ def load_env() -> None:
             os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
+# Baseten Model APIs on an unverified account allow 15 requests per minute per model; stay under it
+PACE_SECONDS = {"baseten": 60 / 12}
+_pace_lock = threading.Lock()
+_next_slot: dict = {}
+
+
+def _wait_turn(provider: str, model: str) -> None:
+    """Space request starts per (provider, model) so a paced provider never sees a burst."""
+    gap = PACE_SECONDS.get(provider)
+    if not gap:
+        return
+    with _pace_lock:
+        now = time.monotonic()
+        slot = max(now, _next_slot.get((provider, model), now))
+        _next_slot[(provider, model)] = slot + gap
+    time.sleep(max(0.0, slot - now))
+
+
 def call(provider: str, model: str, content: str, temperature: float = 0.7, max_tokens: int = 6000,
          json_mode: bool = False, retries: int = 2, thinking: bool = True, effort: str | None = None) -> str | None:
     url, key_name = ENDPOINTS[provider]
@@ -164,9 +185,10 @@ def call(provider: str, model: str, content: str, temperature: float = 0.7, max_
         body["reasoning_effort"] = effort
     if not thinking:  # without this DeepSeek can spend the whole token budget reasoning and never answer
         body["chat_template_kwargs"] = {"thinking": False, "enable_thinking": False}
-        if provider in ("hf", "openrouter"):  # most hosted providers ignore the template switch and need this instead
-            body["reasoning_effort"] = "none"
+        if provider in ("hf", "openrouter", "baseten"):  # most hosted providers ignore the template switch and need this instead
+            body["reasoning_effort"] = "low" if "gpt-oss" in model else "none"  # gpt-oss refuses "none" (HTTP 400)
     for attempt in range(retries + 1):
+        _wait_turn(provider, model)
         req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={
             "Authorization": f"Bearer {os.environ[key_name]}", "Content-Type": "application/json"})
         try:
@@ -182,6 +204,9 @@ def call(provider: str, model: str, content: str, temperature: float = 0.7, max_
         except urllib.error.HTTPError as e:
             if e.code in (401, 402, 403):
                 raise FatalAPIError(f"{provider} {model}: HTTP {e.code} {e.reason}") from e
+            if e.code == 429 and attempt < retries:  # rate limited: wait, then retry (2, 4, 8 s, with jitter)
+                time.sleep(2 ** (attempt + 1) + random.random())
+                continue
             if attempt == retries:
                 print(f"  ! {model}: {type(e).__name__} {str(e)[:100]}", flush=True)
         except Exception as e:  # network/overload: retry, then give up and report

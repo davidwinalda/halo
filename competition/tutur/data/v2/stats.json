@@ -1,0 +1,41 @@
+{
+ "train": 2538,
+ "dev": 60,
+ "by_source": {
+  "B": 1550,
+  "A": 838,
+  "D": 210
+ },
+ "by_ctype": {
+  "caption": 126,
+  "broadcast": 160,
+  "review": 494,
+  "product_desc": 168,
+  "ad_copy": 155,
+  "professional": 209,
+  "casual": 578,
+  "narration": 217,
+  "editorial": 143,
+  "social_post": 163,
+  "dialog": 185
+ },
+ "by_writer": {
+  "glm-5.3": 1610,
+  "human": 988
+ },
+ "by_generator": {
+  "deepseek-v4.1-flash": 357,
+  "qwen3.8-27b": 349,
+  "gpt-oss-120b": 285,
+  "gpt-5.4-mini": 339,
+  "gemini-3.8-flash": 330,
+  "kimi-k3": 384,
+  "glm-5.3": 344,
+  "null": 210
+ },
+ "jury_needs": 3,
+ "version": "v2",
+ "style": "bold",
+ "hard_facts": true,
+ "suffix": "_v1"
+}

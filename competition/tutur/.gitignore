@@ -37,3 +37,7 @@ training/grpo/calib/rows_ref.jsonl
 training/grpo/r*/
 data/grpo/
 data/best*/
+data/dpo/
+# - third-party agent skill installed locally (npx skills add basetenlabs/baseten-skills)
+.claude/
+skills-lock.json

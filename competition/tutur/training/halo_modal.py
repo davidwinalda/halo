@@ -77,20 +77,23 @@ def smoke() -> int:
 
 
 
-def run_name(rows: int, data: str, epochs: int = 2) -> str:
-    """sft-<rows> for TuturData v0 (the first runs), sft-<data>-<rows> for later versions; -e<n> when not 2 epochs."""
+def run_name(rows: int, data: str, epochs: int = 2, seed: int = 42) -> str:
+    """sft-<rows> for TuturData v0 (the first runs), sft-<data>-<rows> for later versions; -e<n> when not 2 epochs,
+    -s<seed> when not the default seed."""
     name = f"sft-{rows}" if data == "v0" else f"sft-{data}-{rows}"
-    return name if epochs == 2 else f"{name}-e{epochs}"
+    name = name if epochs == 2 else f"{name}-e{epochs}"
+    return name if seed == 42 else f"{name}-s{seed}"
 
 
 @app.function(image=image, gpu="H100", volumes={"/mnt/halo": volume}, timeout=3 * 3600)
-def sft(rows: int, epochs: int = 2, data: str = "v0", base: str = "Qwen/Qwen3-4B-Instruct-2507") -> int:
+def sft(rows: int, epochs: int = 2, data: str = "v0", base: str = "Qwen/Qwen3-4B-Instruct-2507", targets: str = "",
+        attn: str = "", seed: int = 42) -> int:
     """LoRA SFT of base on /mnt/halo/data/tuturdata_<data>/train_<rows>.jsonl; checkpoints in /mnt/halo/checkpoints/<run name>."""
     import math
     import os
     import tempfile
 
-    name = run_name(rows, data, epochs)
+    name = run_name(rows, data, epochs, seed)
     for sub in ("hf", "hf/datasets", "checkpoints", f"tmp/{name}"):
         (Path("/mnt/halo") / sub).mkdir(parents=True, exist_ok=True)
     # whitehalo stages its config on a scratch volume: HALO_SCRATCH, else the largest mount it finds, which on some
@@ -113,6 +116,9 @@ def sft(rows: int, epochs: int = 2, data: str = "v0", base: str = "Qwen/Qwen3-4B
             wh.ConfigEntry(key="use_peft", value=True),
             wh.ConfigEntry(key="lora_r", value=64),
             wh.ConfigEntry(key="lora_alpha", value=128),
+            # PEFT knows Qwen3's LoRA targets but not Qwen3.5's hybrid layers, so those are named (comma-separated)
+            *((wh.ConfigEntry(key="lora_target_modules", value=targets.split(",")),) if targets else ()),
+            *((wh.ConfigEntry(key="attn_implementation", value=attn),) if attn else ()),
             wh.ConfigEntry(key="per_device_train_batch_size", value=2),
             wh.ConfigEntry(key="gradient_accumulation_steps", value=4),
             wh.ConfigEntry(key="learning_rate", value=1.0e-4),
@@ -125,7 +131,7 @@ def sft(rows: int, epochs: int = 2, data: str = "v0", base: str = "Qwen/Qwen3-4B
             wh.ConfigEntry(key="eval_strategy", value="epoch"),
             wh.ConfigEntry(key="save_strategy", value="epoch"),
             wh.ConfigEntry(key="save_only_model", value=True),
-            wh.ConfigEntry(key="seed", value=42),
+            wh.ConfigEntry(key="seed", value=seed),
             wh.ConfigEntry(key="report_to", value="none"),
         ),
     )
@@ -134,10 +140,81 @@ def sft(rows: int, epochs: int = 2, data: str = "v0", base: str = "Qwen/Qwen3-4B
     return result.returncode
 
 
+@app.function(image=image, gpu="H100", volumes={"/mnt/halo": volume}, timeout=3 * 3600)
+def dpo(name: str, base: str, beta: float = 0.1, lr: float = 5e-6, epochs: int = 1) -> int:
+    """LoRA DPO + SFT anchor of base on /mnt/halo/data/dpo/<name>.jsonl (prompt/chosen/rejected); -> checkpoints/dpo-<name>.
+
+    With LoRA the reference is base itself (adapter disabled), so training stays anchored to the student it starts from.
+    """
+    import os
+    import tempfile
+
+    run = f"dpo-{name}"
+    for sub in ("hf", "hf/datasets", "checkpoints", f"tmp/{run}"):
+        (Path("/mnt/halo") / sub).mkdir(parents=True, exist_ok=True)
+    tmp = f"/mnt/halo/tmp/{run}"
+    os.environ.update(HALO_SCRATCH="/mnt/halo", TMPDIR=tmp, TMP=tmp, TEMP=tmp)
+    tempfile.tempdir = tmp
+    import whitehalo as wh  # noqa: PLC0415 - must follow the scratch setup above
+
+    os.chdir("/workspace")
+    cfg = wh.InlineConfig(
+        model_name_or_path=base,
+        output_dir=Path(f"/mnt/halo/checkpoints/{run}"),
+        dataset=(f"/mnt/halo/data/dpo/{name}.jsonl",),
+        extra=(
+            wh.ConfigEntry(key="test_size", value=0.05),
+            wh.ConfigEntry(key="beta", value=beta),
+            wh.ConfigEntry(key="loss_type", value=["sigmoid", "sft"]),  # sft = anchor on the teacher's text
+            wh.ConfigEntry(key="use_peft", value=True),
+            wh.ConfigEntry(key="lora_r", value=64),
+            wh.ConfigEntry(key="lora_alpha", value=128),
+            wh.ConfigEntry(key="per_device_train_batch_size", value=1),
+            wh.ConfigEntry(key="gradient_accumulation_steps", value=8),
+            wh.ConfigEntry(key="learning_rate", value=lr),
+            wh.ConfigEntry(key="lr_scheduler_type", value="cosine"),
+            wh.ConfigEntry(key="warmup_steps", value=2),
+            wh.ConfigEntry(key="num_train_epochs", value=epochs),
+            wh.ConfigEntry(key="max_length", value=6144),
+            wh.ConfigEntry(key="gradient_checkpointing", value=True),
+            wh.ConfigEntry(key="logging_steps", value=2),
+            wh.ConfigEntry(key="eval_strategy", value="epoch"),
+            wh.ConfigEntry(key="save_strategy", value="epoch"),
+            wh.ConfigEntry(key="save_only_model", value=True),
+            wh.ConfigEntry(key="seed", value=42),
+            wh.ConfigEntry(key="report_to", value="none"),
+        ),
+    )
+    result = wh.dpo(cfg)
+    volume.commit()
+    return result.returncode
+
+
 @app.local_entrypoint()
-def train(rows: int, epochs: int = 2, data: str = "v0", base: str = "Qwen/Qwen3-4B-Instruct-2507") -> None:
-    code = sft.remote(rows, epochs, data, base)
-    name = run_name(rows, data, epochs)
+def train_dpo(name: str, base: str, beta: float = 0.1, lr: float = 5e-6, epochs: int = 1, wait: bool = True) -> None:
+    """wait=False hands the run to Modal and returns at once (with --detach), so a sleeping laptop cannot cancel it."""
+    if not wait:
+        call = dpo.spawn(name, base, beta, lr, epochs)
+        print(f"dpo-{name} spawned: {call.object_id}")
+        return
+    code = dpo.remote(name, base, beta, lr, epochs)
+    if code:
+        raise SystemExit(f"dpo-{name} exited with {code}")
+    print(f"dpo-{name} done: /mnt/halo/checkpoints/dpo-{name}")
+
+
+@app.local_entrypoint()
+def train(rows: int, epochs: int = 2, data: str = "v0", base: str = "Qwen/Qwen3-4B-Instruct-2507", targets: str = "",
+          gpu: str = "", attn: str = "", wait: bool = True, seed: int = 42) -> None:
+    """gpu overrides the H100: Qwen3.5's linear-attention backward refuses this image's Triton on Hopper GPUs.
+    wait=False hands the run to Modal and returns at once (with --detach), so a sleeping laptop cannot cancel it."""
+    run = sft.with_options(gpu=gpu) if gpu else sft
+    if not wait:
+        call = run.spawn(rows, epochs, data, base, targets, attn, seed)
+        print(f"{run_name(rows, data, epochs, seed)} spawned: {call.object_id}")
+        return
+    code = run.remote(rows, epochs, data, base, targets, attn, seed)
+    name = run_name(rows, data, epochs, seed)
     if code:
         raise SystemExit(f"{name} exited with {code}")
     print(f"{name} done: /mnt/halo/checkpoints/{name}")

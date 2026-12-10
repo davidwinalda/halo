@@ -8,6 +8,7 @@ against TuturBench v0. Each stage caches to data/work/*.jsonl and resumes where 
 
 Usage (from competition/tutur/): python data/build.py <stage>
   briefs     new training briefs (Kimi-K3), weighted to the hard content types, type-checked, decontaminated
+             (--version v2: a second set of ~600, for TuturData v2 = v1 + these)
   drafts     each new brief answered by 3 generator families that training uses
   calibrate  jury check on good human text vs. strong-prompt Qwen edits (sanity check of the jury)
   write      answer keys for every draft (R7 + new), alternating GLM-5.3 and Kimi-K3
@@ -37,19 +38,32 @@ from aiisme import score as aiisme  # noqa: E402
 WORK = HERE / "work"
 # Each version keeps its own answer keys, checks and output folder; drafts and human pairs are shared
 VERSIONS = {"v0": {"style": "v0", "hard_facts": False, "suffix": ""},
-            "v1": {"style": "bold", "hard_facts": True, "suffix": "_v1"}}
+            "v1": {"style": "bold", "hard_facts": True, "suffix": "_v1"},
+            # v2 = v1 + new briefs; it shares v1's key and check caches, so only the new drafts are written and checked
+            "v2": {"style": "bold", "hard_facts": True, "suffix": "_v1"}}
 version = "v0"
 BENCH = ROOT / "bench" / "v0"
 FAMILIAR = ["kimi-k3", "deepseek-v4.1-flash", "glm-5.3", "qwen3.8-27b", "gpt-oss-120b", "gpt-5.4-mini", "gemini-3.8-flash"]
-WRITERS = {"glm-5.3": ("hf", "zai-org/GLM-5.3:deepinfra"), "kimi-k3": ("nebius", "moonshotai/Kimi-K3")}
+# Every model runs on OpenRouter since 2026-12-07 (HF credits spent, Nebius out of credit); same models as before
+WRITERS = {"glm-5.3": ("baseten", "zai-org/GLM-5.3"), "kimi-k3": ("baseten", "moonshotai/Kimi-K3")}
 KEY_WRITERS = ("glm-5.3",)  # writers for keys not yet cached; Kimi's earlier keys stay in the cache
-JURY = {"deepseek-v4.1-flash": ("hf", "deepseek-ai/DeepSeek-V4.1-Flash-1017:deepinfra"),
-        "qwen3.8-27b": ("hf", "Qwen/Qwen3.8-27B:near-ai"),
+JURY = {"deepseek-v4.1-flash": ("openrouter", "deepseek/deepseek-v4.1-flash-1017"),
+        "qwen3.8-27b": ("openrouter", "qwen/qwen3.8-27b"),
         "gpt-oss-120b": ("openrouter", "openai/gpt-oss-120b")}
-FACT_CHECKER = ("openrouter", "deepseek/deepseek-v4.1-flash-1017")  # was the same model on the HF router
-RATER = ("nebius", "moonshotai/Kimi-K3")
+FACT_CHECKER = ("baseten", "deepseek-ai/DeepSeek-V4.1-Flash-1017")  # same model as on the HF router and OpenRouter
+RATER = ("openrouter", "moonshotai/kimi-k3")
+# Baseten Model APIs (paced, see r7_audit.PACE_SECONDS) for the models it hosts; Qwen stays on OpenRouter
+GENERATORS = {**a.GENERATORS, "kimi-k3": ("baseten", "moonshotai/Kimi-K3"),
+              "deepseek-v4.1-flash": ("baseten", "deepseek-ai/DeepSeek-V4.1-Flash-1017"),
+              "glm-5.3": ("baseten", "zai-org/GLM-5.3"), "gpt-oss-120b": ("baseten", "openai/gpt-oss-120b"),
+              "qwen3.8-27b": ("openrouter", "qwen/qwen3.8-27b")}
+# v2 drafts skip these: on OpenRouter their long reasoning cost ~$0.02 a draft, and v1 already has their style
+V2_SKIP_GENERATORS = {"gemini-3.8-flash", "gpt-5.4-mini"}
 NEW_BRIEFS = {"dialog": 70, "narration": 70, "professional": 70, "social_post": 60, "editorial": 50,
               "broadcast": 40, "ad_copy": 40, "product_desc": 40, "caption": 30, "casual": 30}
+# v2 leans on the content types where students sounded least human on TuturBench (ad copy, editorial, product)
+NEW_BRIEFS_V2 = {"ad_copy": 90, "editorial": 90, "product_desc": 80, "professional": 70, "narration": 60,
+                 "dialog": 60, "social_post": 50, "broadcast": 40, "caption": 30, "casual": 30}
 DRAFTS_PER_BRIEF = 3
 THREADS = 16
 FAIL_STREAK = 30  # this many failed items in a row means the API is down, not one bad item
@@ -226,12 +240,17 @@ def classify_type(brief: str) -> str | None:
 # ---------------------------------------------------------------- briefs + drafts
 
 
-def briefs() -> None:
-    store = Store("briefs_new")
+def briefs(limit: int | None = None) -> None:
+    """New briefs; v2 writes a second set (offset variation numbers). limit = batches of 10 (a small trial)."""
+    v2 = version == "v2"
+    plan, tag, first = (NEW_BRIEFS_V2, "v2", 100) if v2 else (NEW_BRIEFS, "new", 0)
+    store = Store(f"briefs_{tag}")
     jobs = []
-    for ctype, n in NEW_BRIEFS.items():
-        for batch in range((n + 9) // 10 + 2):  # a few spare batches for rejects
+    for ctype, n in plan.items():
+        for batch in range(first, first + (n + 9) // 10 + 2):  # a few spare batches for rejects
             jobs.append({"key": f"{ctype}-b{batch}", "ctype": ctype, "batch": batch})
+    if limit:
+        jobs = jobs[::max(1, len(jobs) // limit)][:limit]
 
     def one(job):
         inds = a.INDUSTRIES[job["batch"] % 10:] + a.INDUSTRIES[:job["batch"] % 10]
@@ -252,23 +271,26 @@ def briefs() -> None:
     for r in store.rows.values():
         per[r["ctype"]] += [dict(b, ctype=r["ctype"]) for b in r["briefs"]]
     final = []
-    for ctype, n in NEW_BRIEFS.items():
-        final += [dict(b, id=f"td-{ctype}-{k:03d}") for k, b in enumerate(per[ctype][:n])]
-    (WORK / "briefs_new.json").write_text(json.dumps(final, ensure_ascii=False, indent=1))
+    for ctype, n in plan.items():
+        final += [dict(b, id=f"{'t2' if v2 else 'td'}-{ctype}-{k:03d}") for k, b in enumerate(per[ctype][:n])]
+    (WORK / f"briefs_{tag}.json").write_text(json.dumps(final, ensure_ascii=False, indent=1))
     print(len(final), "new briefs", Counter(b["ctype"] for b in final))
 
 
 def drafts() -> None:
-    rows = json.loads((WORK / "briefs_new.json").read_text())
+    tag = "v2" if version == "v2" else "new"
+    rows = json.loads((WORK / f"briefs_{tag}.json").read_text())
     rng = random.Random(31)
     jobs = []
     for b in rows:
         for g in rng.sample(FAMILIAR, DRAFTS_PER_BRIEF):
             jobs.append({"key": f"{b['id']}|{g}", "brief": b, "generator": g})
-    store = Store("drafts_new")
+    store = Store(f"drafts_{tag}")
+    if tag == "v2":  # keep drafts already written by the skipped writers, write no new ones
+        jobs = [j for j in jobs if j["key"] in store.rows or j["generator"] not in V2_SKIP_GENERATORS]
 
     def one(job):
-        prov, model = a.GENERATORS[job["generator"]]
+        prov, model = GENERATORS[job["generator"]]
         text = a.call(prov, model, job["brief"]["brief"], temperature=0.8, max_tokens=8000)
         return {"draft": text, "generator": job["generator"], **{k: job["brief"][k] for k in
                 ("id", "ctype", "industry", "register", "brief", "facts") if k in job["brief"]}} if text else None
@@ -300,6 +322,8 @@ def r7_pool() -> list[dict]:
 
 def all_drafts() -> list[dict]:
     new = [{**r, "origin": "new"} for r in Store("drafts_new").rows.values()]
+    if version == "v2":
+        new += [{**r, "origin": "v2"} for r in Store("drafts_v2").rows.values()]
     return [d for d in r7_pool() + new if bench_overlap(d["brief"]) <= 0.2]
 
 
@@ -612,5 +636,7 @@ if __name__ == "__main__":
         assemble(int(sys.argv[2]) if len(sys.argv) > 2 else 3)
     elif stage == "write":
         write(int(sys.argv[2]) if len(sys.argv) > 2 else None)
+    elif stage == "briefs":
+        briefs(int(sys.argv[2]) if len(sys.argv) > 2 else None)
     else:
         {"briefs": briefs, "drafts": drafts, "calibrate": calibrate, "write": write, "check": check, "human": human}[stage]()

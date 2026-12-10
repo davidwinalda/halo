@@ -32,7 +32,9 @@ RUNS = HERE / "runs"
 REFERENCE = "base-strong"  # the bar to beat: the best we got from prompting alone
 # Same models as the first exams (HF router: DeepSeek on deepinfra, Kimi on wafer), now through OpenRouter;
 # sft-v1-2364 was re-scored on both hosts to check the numbers hold
-JUDGES = {"deepseek": ("openrouter", "deepseek/deepseek-v4.1-flash-1017"), "kimi": ("openrouter", "moonshotai/kimi-k3")}
+# HF router until 2026-12-07, OpenRouter until its key limit on 2026-12-08, then Baseten Model APIs (paced to 12
+# requests/min/model by r7_audit); each switch re-scored a scored system to check the numbers hold
+JUDGES = {"deepseek": ("baseten", "deepseek-ai/DeepSeek-V4.1-Flash-1017"), "kimi": ("baseten", "moonshotai/Kimi-K3")}
 JUDGE_QUESTION = ("Salah satu teks ditulis oleh orang Indonesia asli, satunya dibuat oleh AI. Mana yang ditulis manusia? "
                   "Perhatikan gaya: manusia tidak kaku, tidak menjelaskan berlebihan, tidak memakai frasa terjemahan atau "
                   "klise, dan menulis sesuai kebutuhannya.")
@@ -149,11 +151,11 @@ def score(system: str, limit: int | None = None) -> None:
     print("tokens used [in, out]:", a.USAGE)
 
 
-def hardfacts(system: str) -> None:
+def hardfacts(system: str, limit: int | None = None) -> None:
     """Re-check a system's answers with the hard-facts checker; cached in runs/<system>/hardfacts.jsonl."""
     ours = answers(system)
     store = b.Store("hardfacts", RUNS / system)
-    todo = [it for it in items() if it["id"] in ours and it["part"] != "dont_touch"]
+    todo = [it for it in items() if it["id"] in ours and it["part"] != "dont_touch"][:limit]
     store.run([{"key": it["id"], **it} for it in todo],
               lambda it: b.fact_check(it["brief"], it["draft"], ours[it["id"]], hard=True), f"hard facts {system}")
     print("tokens used [in, out]:", a.USAGE)
@@ -199,8 +201,9 @@ def report() -> None:
     lines = [f"# TuturBench v0 results\n\nSounds human = share of judge votes (DeepSeek-V4.1-Flash, Kimi-K3, both "
              f"orders) picking the system over {REFERENCE} as human-written; 0.50 = tie with it. Hard facts = names, numbers, "
              f"prices, dates, places, links and conditions (DeepSeek-V4.1-Flash, build.HARD_FACT_PROMPT). Fair score = human "
-             f"votes counted only on answers that keep every hard fact. Judges ran on the HF router until 2026-12-07, "
-             f"then on OpenRouter (sft-v1-2364-orcheck re-scores sft-v1-2364 there: same numbers within noise).\n",
+             f"votes counted only on answers that keep every hard fact. Hard facts are checked on Baseten for every row. "
+             f"Human votes on the Qwen3.5 rows come from Baseten; older rows were judged on the HF router (until "
+             f"2026-12-07) or OpenRouter, which matched within noise (sft-v1-2364-orcheck re-scores sft-v1-2364).\n",
              "| System | " + " | ".join(c[1] for c in cols) + " |", "|---" * (len(cols) + 1) + "|"]
     for s in systems:
         m = summarize(s)
@@ -223,7 +226,7 @@ if __name__ == "__main__":
     elif stage == "teacher":  # teacher [system] [style]
         teacher(*rest)
     elif stage == "hardfacts":
-        hardfacts(rest[0])
+        hardfacts(rest[0], int(rest[1]) if len(rest) > 1 else None)
     elif stage == "report":
         report()
     else:

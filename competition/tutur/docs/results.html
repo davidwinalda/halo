@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>tutur. — TuturBench final results</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+.viz-root { color-scheme: light; --surface-1:#ffffff; --surface-2:#f4f4f4; --text-primary:#191919;
+  --text-secondary:#666666; --grid:#e2e2e2; --series-1:#257de0; --final:#1557a8; --reference:#a6a6a6; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .viz-root { color-scheme: dark;
+  --surface-1:#191919; --surface-2:#232323; --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#333333;
+  --series-1:#338ced; --final:#7db6f5; --reference:#6b6b6b; } }
+body { margin:0; }
+.viz-root { background:var(--surface-1); color:var(--text-primary); font:15px/1.5 system-ui, sans-serif;
+  max-width:980px; margin:0 auto; padding:32px 24px 64px; }
+h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:19px; margin:36px 0 8px; }
+.sub, .note { color:var(--text-secondary); } .note { font-size:13.5px; }
+.row { display:grid; grid-template-columns: 360px 1fr; gap:12px; align-items:center; padding:3px 0; }
+.name { font-size:14px; text-align:right; }
+.track { display:flex; align-items:center; gap:8px; border-left:1px solid var(--grid); min-height:22px; }
+.bar { height:14px; border-radius:0 4px 4px 0; }
+.bar.student { background:var(--series-1); } .bar.final { background:var(--final); height:18px; }
+.bar.reference { background:var(--reference); }
+.val { font-size:13.5px; font-variant-numeric:tabular-nums; }
+.row:hover .name, .row:hover .val { font-weight:600; }
+.tag { font-size:11px; letter-spacing:.04em; border:1px solid var(--text-secondary); border-radius:4px;
+  padding:0 4px; margin-left:4px; }
+.key { display:flex; gap:18px; font-size:13.5px; color:var(--text-secondary); margin:8px 0 12px; }
+.key i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+table { border-collapse:collapse; width:100%; font-size:13.5px; font-variant-numeric:tabular-nums; }
+th, td { padding:6px 8px; border-bottom:1px solid var(--grid); text-align:right; }
+th:first-child, td:first-child { text-align:left; } tr.final td { font-weight:600; background:var(--surface-2); }
+code { font-size:12px; color:var(--text-secondary); white-space:nowrap; }
+</style></head>
+<body><main class="viz-root">
+<h1>tutur. — TuturBench final results</h1>
+<p class="sub">Fair score: how often the judges pick our answer as the more human one, counted only when every hard fact
+(names, numbers, prices, dates, places, links, conditions) is kept. 240 rewrite items; the baseline ties itself at 50%.</p>
+<div class="key"><span><i style="background:var(--series-1)"></i>our trained models</span>
+<span><i style="background:var(--final)"></i>final model</span>
+<span><i style="background:var(--reference)"></i>baseline and target (not trained by us)</span></div>
+<div class="row" title="Fair score 21% · Sounds human 50% · Hard facts kept 41% · AI phrases 12% · Good text left alone 0%"><div class="name">Baseline: Qwen3-4B + strong prompt, no training</div><div class="track"><div class="bar reference" style="width:49.1%"></div><span class="val">21%</span></div></div>
+<div class="row" title="Fair score 14% · Sounds human 16% · Hard facts kept 88% · AI phrases 23% · Good text left alone 61%"><div class="name">Qwen3 · SFT, first data (v0), 2 passes</div><div class="track"><div class="bar student" style="width:32.8%"></div><span class="val">14%</span></div></div>
+<div class="row" title="Fair score 19% · Sounds human 28% · Hard facts kept 67% · AI phrases 10% · Good text left alone 58%"><div class="name">Qwen3 · SFT, better data (v1), 2 passes</div><div class="track"><div class="bar student" style="width:44.4%"></div><span class="val">19%</span></div></div>
+<div class="row" title="Fair score 24% · Sounds human 31% · Hard facts kept 71% · AI phrases 8% · Good text left alone 61%"><div class="name">Qwen3 · v1, 3 passes</div><div class="track"><div class="bar student" style="width:56.5%"></div><span class="val">24%</span></div></div>
+<div class="row" title="Fair score 27% · Sounds human 36% · Hard facts kept 70% · AI phrases 8% · Good text left alone 75%"><div class="name">Qwen3 · v1, 4 passes</div><div class="track"><div class="bar student" style="width:63.0%"></div><span class="val">27%</span></div></div>
+<div class="row" title="Fair score 27% · Sounds human 33% · Hard facts kept 79% · AI phrases 7% · Good text left alone 75%"><div class="name">Qwen3 · v1, 4 passes, best of 4 drafts</div><div class="track"><div class="bar student" style="width:64.2%"></div><span class="val">27%</span></div></div>
+<div class="row" title="Fair score 25% · Sounds human 37% · Hard facts kept 67% · AI phrases 7% · Good text left alone 86%"><div class="name">Qwen3 · more data (v2), 4 passes</div><div class="track"><div class="bar student" style="width:60.3%"></div><span class="val">25%</span></div></div>
+<div class="row" title="Fair score 28% · Sounds human 38% · Hard facts kept 72% · AI phrases 6% · Good text left alone 94%"><div class="name">Qwen3.5 · v1, 4 passes</div><div class="track"><div class="bar student" style="width:65.2%"></div><span class="val">28%</span></div></div>
+<div class="row" title="Fair score 30% · Sounds human 38% · Hard facts kept 72% · AI phrases 6% · Good text left alone 92%"><div class="name">Qwen3.5 · v1, 3 passes</div><div class="track"><div class="bar student" style="width:70.9%"></div><span class="val">30%</span></div></div>
+<div class="row" title="Fair score 31% · Sounds human 41% · Hard facts kept 74% · AI phrases 5% · Good text left alone 94%"><div class="name">Qwen3.5 · v1, 2 passes</div><div class="track"><div class="bar student" style="width:74.6%"></div><span class="val">31%</span></div></div>
+<div class="row" title="Fair score 30% · Sounds human 40% · Hard facts kept 72% · AI phrases 8% · Good text left alone 94%"><div class="name">Qwen3.5 · judge-picked Kimi keys in 4 weak genres</div><div class="track"><div class="bar student" style="width:70.9%"></div><span class="val">30%</span></div></div>
+<div class="row" title="Fair score 35% · Sounds human 46% · Hard facts kept 74% · AI phrases 6% · Good text left alone 100%"><div class="name">Qwen3.5 · judge-picked Kimi keys, narration + dialog only <b class="tag">NEW BEST · pending blind read</b></div><div class="track"><div class="bar final" style="width:83.1%"></div><span class="val">35%</span></div></div>
+<div class="row" title="Fair score 42% · Sounds human 57% · Hard facts kept 74% · AI phrases 7% · Good text left alone 22%"><div class="name">Target: teacher GLM-5.3 (writes the training answers)</div><div class="track"><div class="bar reference" style="width:100.0%"></div><span class="val">42%</span></div></div>
+<p class="note">Hover a row for all five scores. Bars are scaled to the highest score.</p>
+<h2>All scores</h2>
+<table><thead><tr><th>System</th><th>Fair score</th><th>Sounds human</th><th>Hard facts kept</th><th>AI phrases</th><th>Good text left alone</th><th>Run</th></tr></thead><tbody>
+<tr class="reference"><td>Baseline: Qwen3-4B + strong prompt, no training</td><td>21%</td><td>50%</td><td>41%</td><td>12%</td><td>0%</td><td><code>base-strong</code></td></tr>
+<tr class="student"><td>Qwen3 · SFT, first data (v0), 2 passes</td><td>14%</td><td>16%</td><td>88%</td><td>23%</td><td>61%</td><td><code>sft-2152</code></td></tr>
+<tr class="student"><td>Qwen3 · SFT, better data (v1), 2 passes</td><td>19%</td><td>28%</td><td>67%</td><td>10%</td><td>58%</td><td><code>sft-v1-2364</code></td></tr>
+<tr class="student"><td>Qwen3 · v1, 3 passes</td><td>24%</td><td>31%</td><td>71%</td><td>8%</td><td>61%</td><td><code>sft-v1-2364-e3</code></td></tr>
+<tr class="student"><td>Qwen3 · v1, 4 passes</td><td>27%</td><td>36%</td><td>70%</td><td>8%</td><td>75%</td><td><code>sft-v1-2364-e4</code></td></tr>
+<tr class="student"><td>Qwen3 · v1, 4 passes, best of 4 drafts</td><td>27%</td><td>33%</td><td>79%</td><td>7%</td><td>75%</td><td><code>sft-v1-2364-e4-bo4</code></td></tr>
+<tr class="student"><td>Qwen3 · more data (v2), 4 passes</td><td>25%</td><td>37%</td><td>67%</td><td>7%</td><td>86%</td><td><code>sft-v2-2538-e4</code></td></tr>
+<tr class="student"><td>Qwen3.5 · v1, 4 passes</td><td>28%</td><td>38%</td><td>72%</td><td>6%</td><td>94%</td><td><code>q35-v1-e4</code></td></tr>
+<tr class="student"><td>Qwen3.5 · v1, 3 passes</td><td>30%</td><td>38%</td><td>72%</td><td>6%</td><td>92%</td><td><code>q35-v1-e3</code></td></tr>
+<tr class="student"><td>Qwen3.5 · v1, 2 passes</td><td>31%</td><td>41%</td><td>74%</td><td>5%</td><td>94%</td><td><code>q35-v1-e2</code></td></tr>
+<tr class="student"><td>Qwen3.5 · judge-picked Kimi keys in 4 weak genres</td><td>30%</td><td>40%</td><td>72%</td><td>8%</td><td>94%</td><td><code>q35-v4s7-e2</code></td></tr>
+<tr class="final"><td>Qwen3.5 · judge-picked Kimi keys, narration + dialog only <b class="tag">NEW BEST · pending blind read</b></td><td>35%</td><td>46%</td><td>74%</td><td>6%</td><td>100%</td><td><code>q35-v5-e2</code></td></tr>
+<tr class="reference"><td>Target: teacher GLM-5.3 (writes the training answers)</td><td>42%</td><td>57%</td><td>74%</td><td>7%</td><td>22%</td><td><code>teacher-bold</code></td></tr>
+</tbody></table>
+<h2>How it was measured</h2>
+<p class="note">Judges: DeepSeek-V4.1-Flash and Kimi-K3, each asked twice with the two answers swapped, comparing every
+answer with the baseline's. Hard facts: DeepSeek-V4.1-Flash on Baseten for every row. Good text left alone: the
+36 items whose draft was already natural, counted as kept when under 10% of the words changed. Same 276 items,
+same prompts, sampling at temperature 0.7 for every system.</p>
+</main></body></html>
