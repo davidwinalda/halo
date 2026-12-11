@@ -1,8 +1,8 @@
 # tutur. — model and results (updated Dec 10, 2026)
 
-**Status:** v5 is the new best model on TuturBench. It replaces the Dec 9 model only after David's blind read; until then the Dec 9 model stays the safe fallback. The chart is `docs/results.html`, made by `python bench/chart.py --final q35-v5-e2 --tag "NEW BEST · pending blind read"`. The full table is `bench/runs/report.md`.
+**Status:** v5 is the final model. It won TuturBench (35.0% fair vs 31.5%) and David's blind read (12 to 7, 5 ties). The Dec 9 model is kept as a fallback. The chart is `docs/results.html`, made by `python bench/chart.py --final q35-v5-e2`. The full table is `bench/runs/report.md`.
 
-## Best model: v5 (candidate)
+## Final model: v5
 
 **TuturLM v5 = Qwen3.5-4B + LoRA (r64, alpha 128), SFT on TuturData v5 (2,364 pairs), 2 passes, seed 42.**
 
@@ -49,8 +49,26 @@ Sounds human on drafts from generators never seen in training went from 36% to 4
 ### Caveats
 
 1. **Some selection on the exam.** Narration and dialog were chosen after the v4 exam run showed the gain sat in those two types. 35.0% is therefore somewhat optimistic. The dev set (54 drafts, never the exam) pointed the same way: 0.70 sounds human in narration and dialog.
-2. **More added or changed facts:** 3.3% → 5.8% of answers add or change a hard fact that is not in the draft. Hard facts kept overall is unchanged because v5 drops fewer facts (25% → 23%). This is the main risk to check in the blind read.
+2. **More added or changed facts:** 3.3% → 5.8% of answers add or change a hard fact that is not in the draft. Hard facts kept overall is unchanged because v5 drops fewer facts (25% → 23%). In the blind read below, David flagged about as many fact problems in v5 (16) as in the Dec 9 model (15).
 3. **The judge that picked the keys is also an exam judge** (DeepSeek). Part of the gain may be DeepSeek's taste; Kimi-K3, the second exam judge, did not pick keys. David's blind read is the independent check.
+
+### Blind read (David, native speaker)
+
+24 exam drafts, 16 of them narration or dialog. Each row showed the Dec 9 answer and the v5 answer as A and B in a random order, without saying which was which. David picked the one a real Indonesian writer would more likely have written, and wrote down any fact problem. Files: `bench/runs/blind/` (kept local).
+
+| | v5 | Dec 9 model | Tie |
+|---|---|---|---|
+| All 24 | **12** | 7 | 5 |
+| Narration + dialog (16) | **10** | 4 | 2 |
+| Other types (8) | 2 | 3 | 3 |
+| Rows with a fact problem flagged | 16 | 15 | — |
+
+**A shared weakness.** Both models make the same kinds of fact errors, and the hard-fact checker misses some of them:
+- **Added promises** not in the source: "tidak ada biaya tersembunyi", "dana tumbuh setiap tahun", "cashback langsung masuk".
+- **Dropped specifics:** action links, job titles (CEO TechNova), "merek lokal".
+- **Meaning shifts:** a 15% package saving turned into a 15% surcharge on single items; "60% more anxiety" became "60% have anxiety"; "harga di bawah Rp10 juta" became "semua laptop".
+
+A check for added promises and changed conditions is the first thing to build after the competition.
 
 ## Why Qwen3.5-4B
 
@@ -92,8 +110,7 @@ Untrained, Qwen3.5 was *worse* than Qwen3 (Dec 8 check), so the gain comes from 
 
 ## Next phase (needs David's OK at each publish step)
 
-1. **Blind read**: David compares the Dec 9 model and v5 on 24 drafts (A/B hidden), watching for invented facts. v5 becomes final if he prefers it or calls it a tie with no worrying inventions.
-2. **Safety check**: run the final model on harmful or tricky drafts (hate speech, scams, personal data) and confirm it does not add harm. White Circle guards are already set up.
-3. **App (Tutur Studio)**: a small web page that sends a draft and shows the rewrite, using `generate_q35_modal.py::ask` logic behind a Modal web endpoint.
-4. **Writeup**: a technical report. Story: problem → data → bench → results → negative results.
-5. **Submission** (per `competition/AGENTS.md`): fill `competition/submission.yaml` and `SUBMISSION.md`, publish the model and dataset on HF with cards naming the competition, put the writeup on an HF Space or Lovable, and post on X. **Every public step waits for David.**
+1. **Safety check**: run the final model on harmful or tricky drafts (hate speech, scams, personal data) and confirm it does not add harm. White Circle guards are already set up.
+2. **App (Tutur Studio)**: a small web page that sends a draft and shows the rewrite, using `generate_q35_modal.py::ask` logic behind a Modal web endpoint.
+3. **Writeup**: a technical report. Story: problem → data → bench → results → negative results.
+4. **Submission** (per `competition/AGENTS.md`): fill `competition/submission.yaml` and `SUBMISSION.md`, publish the model and dataset on HF with cards naming the competition, put the writeup on an HF Space or Lovable, and post on X. **Every public step waits for David.**
