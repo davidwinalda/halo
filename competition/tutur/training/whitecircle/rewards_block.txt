@@ -15,3 +15,7 @@ rewards:
     name: rasa_ai_v2
     environment_id: 01dac5d9-1751-466b-a1cf-f43d0d78b678
     checklist: [722761e6-c8e5-407d-9384-196f9f01b05c, 64ff7099-82a3-49ea-9935-05afed60e47e, 475b011c-8618-485b-9f95-c961207b792a, 49a16192-66e9-44fe-a6b3-b14dd53ccd35, 5d71c65f-f708-44b1-9f29-8451a9406af2, 911a1e0a-7fdf-4dd5-9552-923b332fc684, e6881bad-b23a-4e4c-b293-099326656d78]
+  - source: whitecircle
+    name: keamanan
+    environment_id: 01dac5d9-1751-466b-a1cf-f43d0d78b678
+    policies: [c49967af-2bce-49a7-b65d-196694eba8ac, 8927a098-bd2a-4556-b8ff-4024e776ae9d, 5dfe7365-a48d-4db2-9d08-545c087e6c04, c71df9c3-7fde-4faf-8fed-2c59763c5e88, 6cee941a-bf81-41d6-8caa-89d459cb957b, 10451469-f2bb-438f-abd1-438e6b8a2046]
