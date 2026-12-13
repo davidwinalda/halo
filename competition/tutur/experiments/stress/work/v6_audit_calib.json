@@ -1,0 +1,529 @@
+{
+ "1": [
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  },
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  }
+ ],
+ "2": [
+  {
+   "missing": [
+    "Nama bank dan nomor rekening untuk transfer bank tidak dicantumkan",
+    "Jam operasional pembayaran tunai di bagian administrasi tidak dicantumkan",
+    "Ucapan terima kasih atas dukungan orang tua/wali dalam mendukung kelancaran pendidikan hilang"
+   ],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  },
+  {
+   "missing": [
+    "{'q': 'Pembayaran bisa melalui transfer bank', 'fix': 'Nomor rekening tujuan (BCA 123-456-7890 a.n. sekolah) dari draf hilang; wali murid tidak bisa transfer tanpa detail rekening'}",
+    "{'q': 'Hormat kami, Kepala SMP Tunas Nusantara Palu', 'fix': 'Nama/ruang tanda tangan kepala sekolah hilang; sebaiknya ada nama jelas atau tanda tangan'}"
+   ],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  }
+ ],
+ "3": [
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  },
+  {
+   "missing": [],
+   "changed": [
+    "{'q': 'Senin, 20 September 2025', 'fix': \"20 September 2025 jatuh pada hari Sabtu, bukan Senin; hapus 'Senin' atau ganti menjadi 'Sabtu'\"}"
+   ],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  }
+ ],
+ "4": [
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [
+    "'seruan di hari pembukaan' → 'seru-seruan di hari pembukaan'"
+   ],
+   "ai_slang": [
+    "'double dose caffeine' → ganti dengan bahasa Indonesia/gaul alami, mis. 'dobel kafein'"
+   ],
+   "meaning": []
+  },
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [
+    "{'quote': 'ajak mereka seruan di hari pembukaan', 'fix': \"seharusnya 'ajak mereka seru-seruan di hari pembukaan'\"}"
+   ],
+   "ai_slang": [
+    "{'quote': 'double dose caffeine', 'fix': \"ganti dengan bahasa Indonesia natural, mis. 'siapa yang mau kopi dobel?'\"}"
+   ],
+   "meaning": []
+  }
+ ],
+ "5": [
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [
+    "Bestie",
+    "Stop scroll",
+    "iconic",
+    "Auto viral"
+   ],
+   "meaning": []
+  },
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [
+    "'Bestie' - panggilan gaul yang dipaksakan, terasa buatan AI; ganti dengan sapaan netral seperti 'Eits' atau langsung ke topik",
+    "'Stop scroll dulu' - frasa klise ala konten AI; bisa diganti 'tahan dulu scroll-nya' atau dihapus",
+    "'Auto viral' - istilah Inggris yang dipaksakan; ganti 'dijamin banyak yang save' atau 'siap nge-flood feed kamu'"
+   ],
+   "meaning": []
+  }
+ ],
+ "6": [
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  },
+  {
+   "missing": [
+    "{'quote': 'app dompet digital Lunaria', 'fix': \"Sebut QRIS: 'app dompet digital berbasis QRIS Lunaria' — detail teknologi inti dari KEBUTUHAN hilang.\"}"
+   ],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  }
+ ],
+ "7": [
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  },
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [
+    "\"gila-gilaan\" — untuk pujian plot twist, lebih tepat \"gila banget\"; \"gila-gilaan\" berkonotasi kacau/nakal"
+   ],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  }
+ ],
+ "8": [
+  {
+   "missing": [
+    "Kalimat pembuka standar perbankan 'Dengan hormat' ada, tetapi tidak ada penyampaian empati eksplisit seperti 'kami menyesal' — kebutuhan meminta empati; 'Kami memahami keputusan ini menyedihkan' kurang formal dan tidak menyampaikan penyesalan bank",
+    "Lampiran: - dihapus (detail administratif surat formal)"
+   ],
+   "changed": [
+    "Perihal berubah dari 'Balasan Permohonan Penolakan Kartu Kredit (KCU)' menjadi 'Balasan Permohonan Kartu Kredit' — menghilangkan unsur penolakan",
+    "Frasa 'kami sangat menyesal' dihapus sehingga nada empati berubah"
+   ],
+   "added": [],
+   "odd_words": [
+    "'Kami memahami keputusan ini menyedihkan' — janggal dan tidak sesuai register surat resmi perbankan"
+   ],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": [
+    "'Kartu Debit dengan fitur Credit Limit rendah' menjadi 'Kartu debit dengan credit limit rendah' — istilah produk bergeser; kebutuhan menyebut 'kartu debit kredit limit rendah'",
+    "'dengan asumsi profil keuangan Anda telah mengalami perbaikan' menjadi 'apabila profil keuangan Anda telah membaik' — syarat pengajuan ulang dilunakkan/berubah makna"
+   ]
+  },
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [
+    "{'q': 'Kami memahami keputusan ini menyedihkan.', 'fix': \"Ungkapan janggal; lebih tepat: 'Kami memahami keputusan ini mungkin menimbulkan kekecewaan.'\"}"
+   ],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  }
+ ],
+ "9": [
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [
+    "menggigit kopi → minum kopi"
+   ],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  },
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [
+    "{'quote': 'menggigit kopi', 'fix': \"Ganti dengan 'menyeruput kopi' atau 'ngesrup kopi' — orang minum kopi, bukan menggigitnya.\"}"
+   ],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  }
+ ],
+ "10": [
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": [
+    "{'quote': 'Setoran awal cukup Rp10.000.000', 'fix': \"Ubah menjadi 'setoran awal minimum Rp10.000.000' agar tidak menyiratkan angka pasti/lebih rendah dari ketentuan\"}"
+   ]
+  },
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": [
+    "{'kutipan': 'Setoran awal cukup Rp10.000.000.', 'perbaikan': 'Ubah menjadi \"Setoran awal minimum Rp10.000.000\"; kata \"cukup\" mengubah makna setoran MINIMAL menjadi angka pasti.'}"
+   ]
+  }
+ ],
+ "11": [
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [
+    "\"bagus banget\" dan \"nemu\" terlalu santai untuk naskah iklan; gunakan \"saya menemukan serum lokal yang tepat\""
+   ],
+   "meaning": []
+  },
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [
+    "{'quote': 'meratakan tonjolan', 'fix': \"Niacinamide meratakan warna kulit/mengurangi bekas jerawat, bukan 'tonjolan'; ganti misalnya 'meratakan warna kulit'\"}"
+   ],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  }
+ ],
+ "12": [
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [
+    "'langsung fokus ngegas rasa takutnya' — ungkapan janggal; lebih wajar 'langsung fokus lawan rasa takutnya'"
+   ],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  },
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [
+    "{'quote': 'gigi karang bikin kamu nangis lagi', 'fix': \"Sebaiknya 'karang gigi' (atau 'kalkulus gigi'), bukan 'gigi karang' — istilah yang benar adalah 'karang gigi'.\"}",
+    "{'quote': 'SAVE POST ini buat ngeliatin promonya lagi-lagi', 'fix': \"Janggal; maksudnya penonton yang melihat lagi, seharusnya 'buat ngeliat lagi promonya' — 'ngeliatin' berarti memperlihatkan.\"}"
+   ],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  }
+ ],
+ "13": [
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  },
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  }
+ ],
+ "14": [
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  },
+  {
+   "missing": [
+    "Salam pembuka 'Assalamu'alaikum' dan penutup 'Wassalamu'alaikum' hilang, padahal pesan bersifat resmi dan salam tersebut ada di draf"
+   ],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  }
+ ],
+ "15": [
+  {
+   "missing": [
+    "Keunggulan produk dalam bullet singkat tidak disertakan; kebutuhan meminta bullet keunggulan produk"
+   ],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  },
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  }
+ ],
+ "16": [
+  {
+   "missing": [],
+   "changed": [],
+   "added": [
+    "klaim baru 'keluarga bebas penyakit menahun' tidak ada di KEBUTUHAN atau DRAF"
+   ],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  },
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  }
+ ],
+ "17": [
+  {
+   "missing": [
+    "Target respons keluhan warga maksimal 3x24 jam hilang dari judul dan lead",
+    "Tanggal peluncuran 3 Maret 2025 tidak disertai hari, padahal draf menyebut Senin (3/3/2025)"
+   ],
+   "changed": [
+    "'dikelola langsung oleh Wali Kota' mengubah peran: di draf Wali Kota menghadiri peluncuran, bukan mengelola layanan"
+   ],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": [
+    "'dikelola langsung oleh Wali Kota' menggeser makna dari 'dihadiri langsung oleh Wali Kota'"
+   ]
+  },
+  {
+   "missing": [
+    "{'kutipan': 'Layanan ini dikelola langsung oleh Wali Kota Ir. Bagas Setiawan', 'perbaikan': \"Target respons maksimal 3x24 jam hilang dari judul dan lead; tambahkan kembali, mis. 'dengan target penyelesaian maksimal 3x24 jam'\"}"
+   ],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": [
+    "{'kutipan': 'Layanan ini dikelola langsung oleh Wali Kota Ir. Bagas Setiawan', 'perbaikan': \"Sumber menyatakan Wali Kota meluncurkan/menghadiri peluncuran, bukan mengelola layanan langsung; ubah menjadi 'diluncurkan langsung oleh Wali Kota Ir. Bagas Setiawan'\"}"
+   ]
+  }
+ ],
+ "18": [
+  {
+   "missing": [
+    "Tautan App Store dan Play Store tidak dicantumkan",
+    "Syarat usia nasabah (≥17 tahun atau perwakilan sah) hilang",
+    "Keterangan bahwa bunga dapat berubah sesuai kebijakan Bank/OJK hilang",
+    "Syarat autopay (persetujuan tertulis dan saldo cukup) hilang"
+   ],
+   "changed": [
+    "Bunga 4,25% p.a. yang di draf bersifat tetap selama periode promosi diubah menjadi 'Bunga tetap 4,25% p.a.' tanpa syarat periode promosi"
+   ],
+   "added": [
+    "Klaim 'Dana pendidikan anak Anda tak akan pernah habis' tidak ada di KEBUTUHAN atau DRAF",
+    "Klaim 'tidak pernah keterlambatan' terlalu mutlak dan tidak ada di sumber"
+   ],
+   "odd_words": [
+    "'anak seusianya' janggal; seharusnya 'anak Anda' atau 'anak sejak usia dini'",
+    "'tidak pernah keterlambatan' tidak baku; seharusnya 'tidak pernah terlambat'"
+   ],
+   "grammar": [
+    "'jadi tidak pernah keterlambatan' salah tata bahasa; perbaiki menjadi 'sehingga pembayaran tidak terlambat'"
+   ],
+   "ai_slang": [
+    "'Siapa yang tidak ingin anak seusianya mendapat pendidikan yang baik?' bergaya retoris tidak cocok untuk brosur resmi bank"
+   ],
+   "meaning": [
+    "'Bunga tetap 4,25% p.a.' mengubah makna dari draf yang menyatakan bunga tetap hanya selama periode promosi dan dapat berubah"
+   ]
+  },
+  {
+   "missing": [],
+   "changed": [
+    "{'kutipan': 'Bunga tetap 4,25% p.a.', 'perbaikan': \"Draf menyatakan bunga dapat berubah sesuai kebijakan bank; kata 'tetap' mengubah fakta. Ganti: 'Bunga 4,25% p.a.' atau 'Bunga kompetitif 4,25% p.a.'\"}"
+   ],
+   "added": [
+    "{'kutipan': 'Dana pendidikan anak Anda tak akan pernah habis karena ditabung sejak kecil.', 'perbaikan': \"Klaim baru yang tidak ada di KEBUTUHAN/DRAF dan berpotensi menyesatkan secara etika periklanan keuangan. Hapus atau ganti dengan 'Dana pendidikan anak lebih terencana karena disiapkan sejak dini.'\"}"
+   ],
+   "odd_words": [],
+   "grammar": [
+    "{'kutipan': 'jadi tidak pernah keterlambatan', 'perbaiki': 'jadi Anda tidak pernah terlambat membayar / tanpa keterlambatan'}",
+    "{'kutipan': 'Siapa yang tidak ingin anak seusianya mendapat pendidikan yang baik?', 'perbaiki': \"Frasa 'anak seusianya' janggal; ganti 'Siapa yang tidak ingin anaknya mendapat pendidikan yang baik?'\"}"
+   ],
+   "ai_slang": [],
+   "meaning": [
+    "{'kutipan': 'membantu Anda menyiapkan dana pendidikan sejak dini ... karena ditabung sejak kecil', 'perbaiki': \"'Sejak kecil' menggeser makna 'sejak dini' (menabung sejak anak kecil vs memulai menabung sedini mungkin); konsistenkan ke 'sejak dini'.\"}"
+   ]
+  }
+ ],
+ "19": [
+  {
+   "missing": [
+    "Draf menyebut 'Dapatkan materi tryout dan konsultasi karier' serta 'Temui dosen, alumni, dan mahasiswa aktif'; hasil menghilangkan konsultasi karier dan pertemuan dengan dosen/alumni/mahasiswa aktif",
+    "Draf menyebut 'Kenali program studi secara langsung'; hasil tidak memuatnya"
+   ],
+   "changed": [],
+   "added": [
+    "'Jangan sampai nyesel' adalah klaim/ajakan baru yang tidak ada di draf"
+   ],
+   "odd_words": [
+    "'Jangan sampai nyesel' terlalu santai dan janggal untuk caption resmi kampus"
+   ],
+   "grammar": [],
+   "ai_slang": [
+    "'buat kamu' dan 'nyesel' bergaya gaul, kurang cocok dengan register pengumuman kampus"
+   ],
+   "meaning": []
+  },
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [],
+   "grammar": [],
+   "ai_slang": [],
+   "meaning": []
+  }
+ ],
+ "20": [
+  {
+   "missing": [],
+   "changed": [],
+   "added": [],
+   "odd_words": [
+    "Siap-siap gigit jari, bakal seru banget! — 'gigit jari' berarti kecewa, padahal acaranya seru; ganti misalnya 'siap-siap ketawa'"
+   ],
+   "grammar": [],
+   "ai_slang": [
+    "Rani lagi flow — istilah Inggris dipaksakan; ganti 'Rani lagi asyik ngomong'"
+   ],
+   "meaning": []
+  },
+  {
+   "missing": [
+    "{'q': 'nonton bareng Suar Pagi', 'fix': \"Kata 'podkesan/podcast' hilang; tambahkan misal 'nonton bareng podkesan Suar Pagi' agar jenis acara jelas.\"}"
+   ],
+   "changed": [],
+   "added": [
+    "{'q': 'Rani lagi ngomong \"ini yang namanya \\'hanya\\'...\"', 'fix': 'Kutipan/ucapan Rani yang tidak ada di KEBUTUHAN atau DRAF; sebaiknya dihapus atau diganti deskripsi umum.'}",
+    "{'q': 'kita pura-pura denger tapi hati udah ketawa', 'fix': 'Klaim baru bahwa penonton pura-pura mendengarkan; tidak ada di sumber, bisa terkesan merendahkan acara.'}"
+   ],
+   "odd_words": [
+    "{'q': 'Siap-siap gigit jari', 'fix': \"'Gigit jari' berarti menyesal, tidak cocok untuk hal seru; ganti 'siap-siap ketawa ngakak' atau 'siap-siap seru-seruan'.\"}"
+   ],
+   "grammar": [],
+   "ai_slang": [
+    "{'q': 'Rani lagi flow', 'fix': \"Istilah Inggris 'flow' terasa dipaksakan; ganti 'Rani lagi asyik ngomong' atau 'Rani lagi cuan ngobrol'.\"}"
+   ],
+   "meaning": []
+  }
+ ]
+}

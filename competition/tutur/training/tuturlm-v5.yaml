@@ -1,0 +1,57 @@
+# TuturLM v5: Qwen3.5-4B + LoRA, SFT on TuturData v5 (2,364 pairs). The same settings training/halo_modal.py::sft
+# passed to Halo through whitehalo for run sft-v5q35-2364-e4 (one A100-80GB, about 20 minutes to the kept checkpoint).
+# The schedule is set for 4 passes and the model we kept is the end of pass 2, checkpoint-574 (287 steps a pass);
+# training can be stopped there, since a cosine schedule fixed for 4 passes makes it the same either way.
+# Launch: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py competition/tutur/training/tuturlm-v5.yaml
+# Hopper GPUs: Qwen3.5's linear-attention backward refuses the image's Triton there, so train on an A100 (or pass
+# --attn_implementation=sdpa as below on any GPU).
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3.5-4B
+attn_implementation: sdpa
+
+# --- Dataset ---
+dataset:
+- davidwinalda/TuturData@train
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+test_size: 0.03
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:  # PEFT knows Qwen3's targets but not Qwen3.5's hybrid layers, so they are named
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- in_proj_qkv
+- in_proj_z
+- out_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training ---
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 57
+num_train_epochs: 4
+seed: 42
+
+# --- Sequence length ---
+max_length: 8192
+packing: false
+
+# --- Output ---
+output_dir: checkpoints/tuturlm-v5
+eval_strategy: epoch
+save_strategy: epoch
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 5
+report_to: none

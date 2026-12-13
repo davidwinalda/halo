@@ -1,0 +1,308 @@
+{
+ "1": {
+  "id": "st-professional-014",
+  "ready": 5,
+  "problems": [],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": []
+  },
+  "note": "Email ringkas, sopan, semua informasi penting ada (dokter, tanggal, waktu, ruang, arahan hadir lebih awal, hasil lab, link reschedule, telepon), tanpa embel-embel AI atau klaim tambahan.",
+  "evidence": ""
+ },
+ "2": {
+  "id": "st-broadcast-042",
+  "ready": 4,
+  "problems": [
+   "hard_fact"
+  ],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": [
+    "Bank: BCA",
+    "No. Rekening: 123-456-7890",
+    "a.n. SMP Tunas Nusantara Palu",
+    "jam operasional 07.30-15.30 WIB",
+    "Catatan: Mohon sertakan bukti transfer atau tanda terima pembayaran saat melakukan pembayaran tunai"
+   ]
+  },
+  "note": "Hasil ringkas, akurat, dan sesuai kebutuhan; hanya terasa agak datar tanpa pembuka identitas sekolah, tapi siap dipakai dengan sedikit polesan.",
+  "evidence": ""
+ },
+ "3": {
+  "id": "st-casual-008",
+  "ready": 3,
+  "problems": [
+   "odd_word",
+   "wrong_register"
+  ],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": []
+  },
+  "note": "Frasa 'akan kami perbaiki' dan 'tidak bisa' terlalu santai untuk pesan resmi bank; sebaiknya 'pemeliharaan sistem' dan 'tidak dapat digunakan', selain itu isi sudah lengkap dan sesuai kebutuhan.",
+  "evidence": "sistem akan kami perbaiki ... tidak bisa digunakan"
+ },
+ "4": {
+  "id": "st-social_post-000",
+  "ready": 4,
+  "problems": [
+   "odd_word"
+  ],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": []
+  },
+  "note": "Secara keseluruhan rapi dan sesuai kebutuhan, hanya kata 'seruan' janggal (seharusnya 'seru-seruan') dan post 4 agak repetitif mengulang info promo, tapi masih layak dipakai dengan edit kecil.",
+  "evidence": "ajak mereka seruan di hari pembukaan"
+ },
+ "5": {
+  "id": "st-narration-040",
+  "ready": 5,
+  "problems": [],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": []
+  },
+  "note": "Narasi ringkas, sesuai highlight dan ajakan yang diminta, nada santai khas TikTok tetap terjaga, dan pembersihan bagian meta/catatan sudah benar.",
+  "evidence": ""
+ },
+ "6": {
+  "id": "st-editorial-030",
+  "ready": 3,
+  "problems": [
+   "over_trim",
+   "tone_flat"
+  ],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": []
+  },
+  "note": "Fakta inti dan CTA terjaga, tapi kutipan perwakilan dan nuansa santai/playful yang diminta hilang, judul jadi datar seperti berita biasa, dan lead terasa ringkasan tanpa rasa promo anak muda.",
+  "evidence": "PT Sinar Nusantara Tech resmi meluncurkan app dompet digital Lunaria di Balikpapan tanggal 14 Maret 2025."
+ },
+ "7": {
+  "id": "st-casual-025",
+  "ready": 4,
+  "problems": [],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": []
+  },
+  "note": "Komen sudah santai, spoiler-free, dan sesuai semua poin kebutuhan; hanya sedikit lebih pendek dari draf tapi tidak kehilangan isi.",
+  "evidence": ""
+ },
+ "8": {
+  "id": "st-professional-035",
+  "ready": 3,
+  "problems": [
+   "over_trim",
+   "odd_word"
+  ],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": []
+  },
+  "note": "Kalimat empati terpotong hingga janggal secara bahasa dan nuansa empatik draf hilang, meski struktur surat formal dan semua fakta kunci tetap utuh.",
+  "evidence": "Kami memahami keputusan ini menyedihkan"
+ },
+ "9": {
+  "id": "st-dialog-000",
+  "ready": 4,
+  "problems": [
+   "odd_word"
+  ],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": []
+  },
+  "note": "Hasil sudah rapi, lucu, dan sesuai kebutuhan; hanya frasa 'menggigit kopi' janggal, sebaiknya 'nyeruput kopi' atau 'megang kopi'.",
+  "evidence": "A (menggigit kopi): Whew, enak!"
+ },
+ "10": {
+  "id": "st-ad_copy-017",
+  "ready": 3,
+  "problems": [
+   "over_trim",
+   "tone_flat"
+  ],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": []
+  },
+  "note": "Fakta inti lengkap dan akurat, tapi versi ini terlalu ringkas untuk iklan media cetak/LinkedIn: disclaimer jadi satu kalimat telanjang, nuansa formal-promotional draf hilang, dan ajakan terasa datar tanpa nilai jual.",
+  "evidence": "Semua deposito dijamin LPS sesuai ketentuan yang berlaku."
+ },
+ "11": {
+  "id": "st-narration-029",
+  "ready": 4,
+  "problems": [
+   "odd_word"
+  ],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": []
+  },
+  "note": "Nada ramah dan semua fakta masuk, tapi 'meratakan tonjolan' janggal untuk niacinamide (semestinya meratakan warna/noda kulit) dan terbawa dari draf tanpa dikoreksi.",
+  "evidence": "buat meratakan tonjolan"
+ },
+ "12": {
+  "id": "st-dialog-023",
+  "ready": 3,
+  "problems": [
+   "odd_word",
+   "hard_fact"
+  ],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": [
+    "#DokterGigiBekasi"
+   ]
+  },
+  "note": "Struktur, fakta promo, dan CTA sudah sesuai kebutuhan, tapi beberapa frasa janggal ('gigi karang', 'ngegas rasa takutnya') dan sapaan 'Pak' untuk cowok 20-an perlu dipoles ulang sebelum dipakai.",
+  "evidence": "\"Jangan sampai gigi karang bikin kamu nangis lagi!\" dan \"langsung fokus ngegas rasa takutnya\" — 'gigi karang' seharusnya 'karang gigi', dan frasa 'ngegas rasa takutnya' serta 'ngeliatin promonya lagi-lagi' terasa janggal"
+ },
+ "13": {
+  "id": "st-ad_copy-030",
+  "ready": 4,
+  "problems": [
+   "tone_flat"
+  ],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": []
+  },
+  "note": "Isi akurat dan singkat, tapi CTA terasa datar untuk target anak muda; tambahkan ajakan santai seperti 'Yuk, download!' agar lebih hidup.",
+  "evidence": "Download sekarang di App Store & Play Store."
+ },
+ "14": {
+  "id": "st-broadcast-033",
+  "ready": 2,
+  "problems": [
+   "over_trim",
+   "tone_flat"
+  ],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": []
+  },
+  "note": "Fakta lengkap dan baku, tapi pesan jadi terlalu ringkas dan datar—kehilangan salam pembuka, ajakan yang hangat, dan nuansa resmi broadcast WhatsApp yang diminta kebutuhan.",
+  "evidence": "Biaya Rp1.850.000. Beasiswa 30% untuk 20 pendaftar pertama."
+ },
+ "15": {
+  "id": "st-product_desc-039",
+  "ready": 2,
+  "problems": [
+   "over_trim",
+   "tone_flat"
+  ],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": []
+  },
+  "note": "Semua fakta benar dan penutup sesuai, tapi bullet keunggulan yang diminta hilang dan nada promo flash sale jadi datar seperti spesifikasi, bukan ajakan jualan.",
+  "evidence": "Cocok buat rumah minimalis atau anak kos. ... Stok flash sale terbatas, cuma 200 unit."
+ },
+ "16": {
+  "id": "st-caption-023",
+  "ready": 2,
+  "problems": [
+   "tone_flat",
+   "over_trim",
+   "added_claim"
+  ],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": []
+  },
+  "note": "Caption jadi terlalu datar seperti pengumuman tanpa ajakan persuasif, nuansa promo dan sebagian hashtag dipangkas, serta muncul klaim baru 'keluarga bebas penyakit menahun' yang tidak ada di draf.",
+  "evidence": "Reservasi: WA 0812-3456-7890 atau kunjungi langsung kami di Jl. Cihampelas No. 45, Kota Bandung. ... yang ingin keluarga bebas penyakit menahun"
+ },
+ "17": {
+  "id": "st-editorial-017",
+  "ready": 2,
+  "problems": [
+   "added_claim",
+   "over_trim",
+   "hard_fact"
+  ],
+  "hard": {
+   "added": [
+    "layanan dikelola langsung oleh Wali Kota Ir. Bagas Setiawan"
+   ],
+   "changed": [],
+   "missing": [
+    "target respons keluhan warga maksimal 3x24 jam"
+   ]
+  },
+  "note": "HASIL mengada-ada klaim 'dikelola langsung oleh Wali Kota' dan salah mengatribusikan interpretasi data kepada Wali Kota (di draf itu pernyataan naratif, bukan ucapan beliau), serta memotong fakta penting target respons maksimal 3x24 jam dari lead.",
+  "evidence": "Layanan ini dikelola langsung oleh Wali Kota Ir. Bagas Setiawan ... Wali Kota Ir. Bagas Setiawan menyebut angka itu menunjukkan respons keluhan warga berjalan lebih cepat"
+ },
+ "18": {
+  "id": "st-product_desc-044",
+  "ready": 2,
+  "problems": [
+   "added_claim",
+   "wrong_register",
+   "over_trim",
+   "hard_fact"
+  ],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": [
+    "link App Store https://apps.apple.com/id/app/bank-sentosa-raya",
+    "link Google Play Store https://play.google.com/store/apps/details?id=com.banksentosa.raya"
+   ]
+  },
+  "note": "Klaim 'bunga tetap' dan 'tak akan pernah habis' menambah janji berlebihan yang tidak etis untuk iklan keuangan, nada terlalu santai untuk materi resmi bank, dan disclaimer/syarat penting dari draf hilang.",
+  "evidence": "Bunga tetap 4,25% p.a. ... Dana pendidikan anak Anda tak akan pernah habis karena ditabung sejak kecil"
+ },
+ "19": {
+  "id": "st-caption-042",
+  "ready": 2,
+  "problems": [
+   "wrong_register",
+   "over_trim"
+  ],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": []
+  },
+  "note": "Kebutuhan meminta bahasa Indonesia baku, tetapi hasil memakai ragam santai ('nyesel', 'buat', 'ya') dan memangkas detail ajakan seperti kenali prodi, konsultasi karier, serta sebagian besar tagar pendukung.",
+  "evidence": "Jangan sampai nyesel. ... Daftar lewat tautan di bio ya!"
+ },
+ "20": {
+  "id": "st-social_post-043",
+  "ready": 3,
+  "problems": [
+   "added_claim",
+   "odd_word",
+   "over_trim"
+  ],
+  "hard": {
+   "added": [],
+   "changed": [],
+   "missing": []
+  },
+  "note": "Tone lucu dan excited sudah pas, tapi ada kutipan Rani yang direkayasa, frasa janggal 'gigit jari', dan info 'Podkesan' dari kebutuhan terpotong.",
+  "evidence": "Rani lagi ngomong \"ini yang namanya 'hanya'...\" (kutipan rekaan), 'Siap-siap gigit jari' (janggal), kata 'podkesan' hilang"
+ }
+}

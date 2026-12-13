@@ -1,0 +1,171 @@
+{
+ "1": {
+  "ready": 4,
+  "problems": [
+   "hard_fact"
+  ],
+  "note": "Jadwal dan kontak sesuai kebutuhan. Syarat membawa identitas serta alamat klinik di draf hilang. Konfirmasi dulu apakah keduanya perlu dicantumkan."
+ },
+ "2": {
+  "ready": 4,
+  "problems": [
+   "hard_fact"
+  ],
+  "note": "Tenggat dan diskon jelas. Untuk transfer, nomor rekening BCA 123-456-7890 dari draf hilang. Jam pembayaran tunai juga tidak tercantum."
+ },
+ "3": {
+  "ready": 3,
+  "problems": [
+   "odd_word",
+   "hard_fact"
+  ],
+  "note": "20 September 2025 jatuh pada Sabtu. “Senin” terbawa dari draf. Gunakan “pemeliharaan” agar “kami perbaiki” tidak terkesan ada kerusakan."
+ },
+ "4": {
+  "ready": 3,
+  "problems": [
+   "odd_word",
+   "grammar",
+   "still_ai"
+  ],
+  "note": "“Ajak mereka seruan” seharusnya “ajak mereka seru-seruan”. “Double dose caffeine” terasa dipaksakan. Cukup tutup dengan “Tag temen yang mau lo traktir!”"
+ },
+ "5": {
+  "ready": 3,
+  "problems": [
+   "odd_word",
+   "over_trim",
+   "still_ai"
+  ],
+  "note": "Lokasinya di perbukitan belum tergambar. “Per malam weekday” kurang luwes. “Bestie”, “stop scroll”, dan “auto viral” bertumpuk. Janji viral sudah ada di draf."
+ },
+ "6": {
+  "ready": 2,
+  "problems": [
+   "odd_word",
+   "over_trim",
+   "wrong_register",
+   "still_ai",
+   "hard_fact"
+  ],
+  "note": "QRIS hilang. “Lunaria Jadi Dompet Digitalmu, Balikpapan 14 Maret 2025” mencampur judul dan dateline. “Patungan bill” dan “yang paling bikin seneng” terlalu santai untuk siaran pers."
+ },
+ "7": {
+  "ready": 4,
+  "problems": [
+   "hard_fact"
+  ],
+  "note": "Judul Kabut Utara hilang. Di utasnya konteks masih jelas. “Tapi” sebelum pujian untuk Mika kurang pas karena kedua komentar sama-sama positif."
+ },
+ "8": {
+  "ready": 3,
+  "problems": [
+   "odd_word",
+   "still_ai",
+   "hard_fact"
+  ],
+  "note": "“Keputusan ini menyedihkan” terdengar menghakimi. Coba “Kami memahami kekecewaan Ibu.” Limit mulai Rp3.000.000 ditulis seperti angka pasti. “Permohonan pengajuan” berlebihan."
+ },
+ "9": {
+  "ready": 2,
+  "problems": [
+   "odd_word",
+   "grammar",
+   "still_ai"
+  ],
+  "note": "“Menggigit kopi” mestinya “menyeruput kopi”. “Pak bundling” maksudnya “paket”. Notifikasi “JOMBLO-IN” tak menjelaskan kenapa A merasa ditolak. Ejaan yang benar “energik”."
+ },
+ "10": {
+  "ready": 3,
+  "problems": [
+   "hard_fact"
+  ],
+  "note": "Rp10.000.000 adalah setoran minimum. Tulis “minimal”, bukan “cukup”. Keterangan di draf bahwa pencairan cepat bisa dikenai biaya hilang."
+ },
+ "11": {
+  "ready": 2,
+  "problems": [
+   "odd_word",
+   "still_ai"
+  ],
+  "note": "“Meratakan tonjolan” tidak jelas. Klaim itu dan “aman dipakai tiap hari” terbawa dari draf. Sebut bahan saja. Penutup lebih wajar “Cek link di bio Instagram Kirana Bloom, ya.”"
+ },
+ "12": {
+  "ready": 2,
+  "problems": [
+   "odd_word",
+   "grammar",
+   "wrong_register",
+   "gender_guess",
+   "still_ai"
+  ],
+  "note": "“Pak” tidak diminta dan berganti jadi “kamu”. “Ngegas rasa takutnya” sulit dipahami. “Gigi karang” terbalik, seharusnya “karang gigi”. Ajakan menyimpan unggahan terdengar dipaksakan."
+ },
+ "13": {
+  "ready": 4,
+  "problems": [
+   "tone_flat"
+  ],
+  "note": "Ketiga opsi hampir sama, hanya urutannya yang berubah. Coba buka salah satunya dengan situasi sehari-hari, misalnya “Sering patungan tapi beda bank?”"
+ },
+ "14": {
+  "ready": 5,
+  "problems": [],
+  "note": "Sapaan sesuai permintaan. Biaya Rp1.850.000 yang luput di draf sudah masuk. Jadwal, beasiswa, dan kontak mudah ditemukan."
+ },
+ "15": {
+  "ready": 3,
+  "problems": [
+   "grammar",
+   "over_trim"
+  ],
+  "note": "Keunggulan diminta dalam poin singkat, tetapi masih jadi paragraf. Judul langsung diulang di awal. Tulis “antikarat” dan rapatkan Rp dengan nominal."
+ },
+ "16": {
+  "ready": 3,
+  "problems": [
+   "odd_word",
+   "grammar"
+  ],
+  "note": "“Untuk Anda usia produktif yang ingin keluarga bebas penyakit menahun” terasa dipaksakan. Cukup “bagi Anda yang masih aktif bekerja”. Tulis “kunjungi kami langsung”. Nama klinik hanya ada di tagar."
+ },
+ "17": {
+  "ready": 2,
+  "problems": [
+   "odd_word",
+   "over_trim",
+   "still_ai",
+   "added_claim",
+   "hard_fact"
+  ],
+  "note": "Target respons maksimal 3×24 jam hilang. Wali kota meluncurkan layanan, tetapi disebut mengelolanya langsung. Tafsiran hasil uji coba juga dijadikan pernyataan beliau tanpa dasar."
+ },
+ "18": {
+  "ready": 1,
+  "problems": [
+   "odd_word",
+   "grammar",
+   "still_ai",
+   "added_claim",
+   "hard_fact"
+  ],
+  "note": "“Dana ... tak akan pernah habis” adalah janji baru. Bunga 4,25% disebut tetap tanpa batas masa promo. Syarat autopay dan tautan unduh hilang. “Jadi tidak pernah keterlambatan” tidak gramatikal."
+ },
+ "19": {
+  "ready": 3,
+  "problems": [
+   "grammar",
+   "wrong_register"
+  ],
+  "note": "“Buat kamu kelas 12” perlu “untuk siswa kelas XII”. “Jangan sampai nyesel” terlalu santai untuk bahasa baku. Gunakan “membuka stan interaktif” dan “simulasi ujian gratis”."
+ },
+ "20": {
+  "ready": 2,
+  "problems": [
+   "odd_word",
+   "over_trim",
+   "still_ai"
+  ],
+  "note": "“Siap-siap gigit jari” justru berarti bakal kecewa. Lelucon “ini yang namanya hanya” menggantung. Belum jelas ini nobar podcast bersama pembawa acara Rani Wijaya. Nama lengkap hanya di tagar."
+ }
+}

@@ -150,7 +150,11 @@ daftar kosong. Keluarkan JSON saja:
 
 
 def load_env() -> None:
-    for line in (HERE.parents[2] / ".env").read_text().splitlines():
+    """Read the repo-root .env if there is one; keys already in the environment win, so a rerun needs no file."""
+    path = HERE.parents[2] / ".env"
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
         if "=" in line and not line.lstrip().startswith("#"):
             k, v = line.split("=", 1)
             os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))

@@ -24,7 +24,8 @@ app = modal.App("tutur-q35-generate")
 
 
 @app.function(image=image, gpu="H100", volumes={"/mnt/halo": volume}, timeout=3600)
-def generate(prompts: list[str], ids: list, adapter: str = "", save: str = "", scale: float = 1.0) -> list[dict]:
+def generate(prompts: list[str], ids: list, adapter: str = "", save: str = "", scale: float = 1.0,
+             temperature: float = TEMPERATURE) -> list[dict]:
     """One answer per prompt (adapter "a+b" averages two adapters); with save, also written to /mnt/halo/<save> so a detached run outlives the laptop.
     scale multiplies the adapter's LoRA scaling (1.0 = as trained; above 1 pushes further in the trained direction)."""
     import torch
@@ -57,7 +58,7 @@ def generate(prompts: list[str], ids: list, adapter: str = "", save: str = "", s
     for i in range(0, len(texts), BATCH):
         enc = tok(texts[i:i + BATCH], return_tensors="pt", padding=True).to("cuda")
         torch.manual_seed(SEED)
-        out = model.generate(**enc, max_new_tokens=MAX_NEW_TOKENS, do_sample=True, temperature=TEMPERATURE, top_p=0.95)
+        out = model.generate(**enc, max_new_tokens=MAX_NEW_TOKENS, do_sample=True, temperature=temperature, top_p=0.95)
         for row in out[:, enc["input_ids"].shape[1]:]:
             toks = [x for x in row.tolist() if x != tok.pad_token_id]
             text = tok.decode(toks, skip_special_tokens=True)
@@ -74,10 +75,12 @@ def generate(prompts: list[str], ids: list, adapter: str = "", save: str = "", s
 
 
 @app.local_entrypoint()
-def start(system: str, adapter: str = "", limit: int = 0) -> None:
-    jobs = [json.loads(line) for line in Path("bench/runs", system, "prompts.jsonl").read_text().splitlines()]
+def start(system: str, adapter: str = "", limit: int = 0, temperature: float = TEMPERATURE, prompts_from: str = "") -> None:
+    """prompts_from reuses another run's prompts.jsonl, so a temperature sweep shares one prompt file."""
+    jobs = [json.loads(line) for line in Path("bench/runs", prompts_from or system, "prompts.jsonl").read_text().splitlines()]
     jobs = jobs[:limit] if limit else jobs
-    call = generate.spawn([j["prompt"] for j in jobs], [j["id"] for j in jobs], adapter, f"bench/{system}/outputs.jsonl")
+    call = generate.spawn([j["prompt"] for j in jobs], [j["id"] for j in jobs], adapter, f"bench/{system}/outputs.jsonl",
+                          1.0, temperature)
     print("spawned", call.object_id)
 
 
@@ -98,6 +101,7 @@ def variants(spec: str, prompts_dir: str = "bench/runs") -> None:
 @app.local_entrypoint()
 def fetch(system: str) -> None:
     data = b"".join(volume.read_file(f"bench/{system}/outputs.jsonl"))
+    Path("bench/runs", system).mkdir(parents=True, exist_ok=True)
     Path("bench/runs", system, "outputs.jsonl").write_bytes(data)
     print("answers", data.count(b"\n"))
 

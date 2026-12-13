@@ -1,0 +1,1823 @@
+# Stress test: TuturLM v5 on 500 new requests
+
+
+## By all
+
+| all | n | hard facts kept | ready (1-5) | odd_word | grammar | tone_flat | over_trim | wrong_register | gender_guess | story_to_summary | still_ai | incomplete | added_claim |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | 500 | 79% | 3.22 | 23% | 9% | 36% | 59% | 11% | 1% | 2% | 3% | 2% | 12% |
+
+## By mode
+
+| mode | n | hard facts kept | ready (1-5) | odd_word | grammar | tone_flat | over_trim | wrong_register | gender_guess | story_to_summary | still_ai | incomplete | added_claim |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| rapikan | 250 | 77% | 3.45 | 22% | 10% | 26% | 50% | 10% | 1% | 1% | 3% | 2% | 14% |
+| tulis | 250 | 82% | 3.00 | 23% | 7% | 46% | 68% | 12% | 2% | 4% | 4% | 2% | 10% |
+
+## By content type
+
+| content type | n | hard facts kept | ready (1-5) | odd_word | grammar | tone_flat | over_trim | wrong_register | gender_guess | story_to_summary | still_ai | incomplete | added_claim |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ad_copy | 50 | 78% | 3.14 | 20% | 6% | 54% | 50% | 8% | 0% | 0% | 4% | 2% | 12% |
+| broadcast | 50 | 80% | 3.24 | 8% | 6% | 56% | 70% | 10% | 2% | 0% | 0% | 0% | 2% |
+| caption | 50 | 90% | 3.10 | 20% | 4% | 50% | 60% | 14% | 0% | 0% | 4% | 2% | 10% |
+| casual | 50 | 86% | 3.58 | 24% | 10% | 38% | 34% | 8% | 0% | 0% | 0% | 0% | 6% |
+| dialog | 50 | 68% | 3.22 | 46% | 24% | 6% | 62% | 8% | 8% | 8% | 4% | 4% | 6% |
+| editorial | 50 | 74% | 2.94 | 18% | 16% | 30% | 68% | 12% | 0% | 4% | 4% | 4% | 28% |
+| narration | 50 | 92% | 3.38 | 42% | 2% | 10% | 52% | 14% | 0% | 6% | 8% | 2% | 12% |
+| product_desc | 50 | 76% | 3.00 | 10% | 6% | 44% | 70% | 14% | 0% | 0% | 2% | 0% | 14% |
+| professional | 50 | 66% | 3.68 | 16% | 4% | 20% | 50% | 4% | 2% | 0% | 0% | 0% | 20% |
+| social_post | 50 | 84% | 2.94 | 22% | 8% | 50% | 72% | 16% | 0% | 6% | 6% | 2% | 12% |
+
+## Hard-fact failures
+
+missing: 91, added: 20, changed: 2
+
+## Worst 40 (lowest ready, then most problems)
+
+
+### st-caption-026 (rapikan, caption, ready 2): over_trim, tone_flat, grammar, wrong_register
+**Kebutuhan:** Kami meminta draft caption LinkedIn dan Instagram untuk pengumuman program Bank Nusantara Jaya berupa layanan tabungan pendidikan 'Generasi Hebat' dengan setoran awal Rp100.000, bunga 4,25% p.a., dan bebas biaya administrasi untuk nasabah pelajar. Program diluncurkan pada 20 Agustus 2025 di 250 kantor cabang se-Indonesia. Nada yang diharapkan: kredibel, hangat, dan menarik bagi para orang tua. Sertakan CTA membuka rekening melalui aplikasi BJ Mobile atau kunjungan ke cabang terdekat.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Fakta sudah benar dan CTA ada, tapi LinkedIn kehilangan kehangatan yang diminta, Instagram terlalu kasual, dan ada kesalahan bentuk kata 'Luncurkan'. | evidence: LinkedIn terpotong jadi pengumuman kering tanpa sentuhan hangat untuk orang tua; 'Luncurkan 20 Agustus 2025' seharusnya 'Diluncurkan'; 'nggak harus nunggu' terlalu santai untuk nada kredibel
+
+**Draft (gpt-oss-120b):**
+```
+**🔹 LinkedIn Caption (Bank Nusantara Jaya – Generasi Hebat) 🔹**  
+
+> **Membangun masa depan cerah untuk anak Anda dimulai dari langkah kecil hari ini.**  
+>  
+> Bank Nusantara Jaya mempersembahkan *Generasi Hebat* – layanan tabungan pendidikan khusus pelajar dengan:  
+> • Setoran awal hanya **Rp 100.000**  
+> • **Bunga 4,25 % p.a.** (lebih tinggi dari tabungan reguler)  
+> • **Tanpa biaya administrasi** bagi nasabah pelajar  
+>  
+> Program resmi diluncurkan **20 Agustus 2025** di **250 cabang** seluruh Indonesia.  
+>  
+> ✅ **Kenapa pilih Generasi Hebat?**  
+> – Memudahkan orang tua menyiapkan dana pendidikan sejak dini.  
+> – Keamanan dan kemudahan transaksi melalui jaringan kami yang luas.  
+> – Dukungan penuh dari tim ahli keuangan kami.  
+>  
+> 👉 **Buka rekening sekarang:**  
+> • Unduh & daftarkan diri melalui **BJ Mobile** (link di bio)  
+> • Atau kunjungi **cabang terdekat** Anda.  
+>  
+> *Investasi terbaik untuk masa depan anak Anda dimulai hari ini.*  
+
+#BankNusantaraJaya #GenerasiHebat #TabunganPendidikan #FutureReady #FinancialWellness  
+
+---
+
+**📸 Instagram Caption (Bank Nusantara Jaya – Generasi Hebat) 📸**  
+
+✨ *Bersama Generasi Hebat, wujudkan impian pendidikan anak Anda!* ✨  
+
+💡 **Keunggulan:**  
+🔹 Setoran awal **Rp 100.000** saja  
+🔹 **Bunga 4,25 % p.a.** – lebih menguntungkan!  
+🔹 **Bebas biaya admin** untuk pelajar  
+
+🚀 Diluncurkan **20 Agustus 2025** di **250 cabang** seluruh Indonesia.  
+
+👨‍👩‍👧‍👦 *Orang tua, beri anak Anda pijakan kuat sejak dini.*  
+
+🔗 **Car
+```
+**TuturLM:**
+```
+**LinkedIn**
+
+Masa depan anak bisa dimulai dari langkah kecil hari ini.
+
+Bank Nusantara Jaya resmi meluncurkan Generasi Hebat, tabungan pendidikan untuk pelajar: setoran awal Rp100.000, bunga 4,25% p.a., bebas biaya administrasi.
+
+Program diluncurkan 20 Agustus 2025 di 250 cabang se-Indonesia.
+
+Buka rekening lewat aplikasi BJ Mobile atau kunjungi cabang terdekat.
+
+#GenerasiHebat #BankNusantaraJaya
+
+---
+
+**Instagram**
+
+🎓 Dana pendidikan anak nggak harus nunggu masa depan.
+
+Generasi Hebat dari Bank Nusantara Jaya:
+- Setoran awal Rp100.000
+- Bunga 4,25% p.a.
+- Bebas biaya admin untuk pelajar
+
+Luncurkan 20 Agustus 2025 di 250 cabang se-Indonesia.
+
+Buka rekening sekarang lewat BJ Mobile atau datang ke cabang terdekat.
+
+#GenerasiHebat #TabunganPendidikan
+```
+
+### st-social_post-001 (tulis, social_post, ready 2): over_trim, story_to_summary, tone_flat, still_ai
+**Kebutuhan:** Tolong buatkan thread LinkedIn untuk peluncuran lini skincare baru kami, brand Dewi Lab. Produknya serum nama 'Glow Ritual 5%' dengan niacinamide 5%, harga Rp189.000, launch 2 Juli 2025 pre-order. Nada profesional tapi tetap hangat, sekitar 4 post, tutup dengan ajakan pre-order di website dewilab.id
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Thread 4 post dipadatkan jadi satu paragraf pendek tanpa struktur post, ajakan pre-order jadi datar, dan nuansa hangat serta detail emosional draf hilang. | evidence: Kulit yang sehat itu fondasi kepercayaan diri. Niacinamide 5% kami kurasi khusus: mengontrol minyak berlebih... Harga: Rp189.000.
+
+**Draft (qwen3.5-4b-base):**
+```
+Berikut adalah draf thread LinkedIn untuk peluncuran **Glow Ritual 5%** dari Dewi Lab:
+
+**Post 1: Pengenalan & Emosi**
+Momen yang sangat kami harapkan akhirnya tiba. 🌟
+
+Setelah berbulan-bulan merancang formulanya, Dewi Lab akhirnya resmi meluncurkan produk baru kami: **Glow Ritual 5%**.
+
+Ini bukan sekadar serum, ini ritual perawatan diri untuk Anda yang percaya bahwa kulit yang sehat adalah fondasi rasa percaya diri. Dengan kandungan Niacinamide 5% yang dikurasi khusus, kami menghadirkan kecerahan dan tekstur yang lebih halus tanpa kompromi pada keamanan kulit.
+
+Kami percaya, setiap langkah perawatan kulit adalah investasi untuk versi terbaik dari diri Anda.
+
+Mari kita mulai perjalanan ini bersama. 👇
+
+#DewiLab #SkincareIndonesian #GlowRitual #Niacinamide #BeautyLaunch
+
+---
+
+**Post 2: Solusi & Manfaat (Fokus Produk)**
+Kenapa **Glow Ritual 5%**? 🔬
+
+Kami tahu tantangan kulit yang sering dihadapi: pori-pori yang tersumbat, tekstur tidak rata, dan wajah yang cepat kusam.
+
+Solusinya ada di sini. Dengan formula Niacinamide 5% yang stabil dan efektif:
+✨ Mengontrol produksi minyak berlebih
+✨ Memperbaiki tekstur kulit yang kasar
+✨ Memberikan kilau alami (glow) yang sehat dan merata
+
+Kami menggabungkan efektivitas klinis dengan kehangatan formulasi yang lembut, sehingga Anda bisa menggunakannya sehari-hari tanpa takut iritasi.
+
+Kecerahan kulit yang Anda impikan, kini lebih dekat dari sebelumnya.
+
+---
+
+**Post 3: Penawaran & Penawaran Harga**
+Investasi terbaik untuk wajah Anda, kini terja
+```
+**TuturLM:**
+```
+Akhirnya. Setelah berbulan-bulan merancang formulanya, Dewi Lab resmi meluncurkan serum baru: Glow Ritual 5%.
+
+Kulit yang sehat itu fondasi kepercayaan diri. Niacinamide 5% kami kurasi khusus: mengontrol minyak berlebih, memperbaiki tekstur kasar, dan bikin kilau alami yang merata. Boleh dipakai tiap hari, tanpa takut iritasi.
+
+Harga: Rp189.000.
+
+Peluncuran resmi 2 Juli 2025. Pre-order sekarang di dewilab.id, sebelum tanggal 2 Juli.
+
+#DewiLab #SkincareIndonesian
+```
+
+### st-social_post-047 (tulis, social_post, ready 2): wrong_register, tone_flat, over_trim, still_ai
+**Kebutuhan:** Halo, saya ingin membuat thread di LinkedIn dan X mengenai koleksi hijab voal premium dari merek Loka Hijab yang baru rilis 5 Maret 2025. Ada 12 varian warna, harga Rp89.000 per pcs, dan untuk pembelian 3 pcs mendapat diskon 15%. Bisakah dibuatkan thread 4 bagian yang menjelaskan bahan, varian warna, promo, dan ajakan membeli melalui toko online resmi di Shopee? Nada yang diinginkan elegan dan meyakinkan, target profesional muda.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Register santai/slang ('gampang dipaduin') tidak sesuai kebutuhan nada elegan untuk profesional muda, nuansa meyakinkan dan detail keunggulan bahan terpotong habis, serta 'Link di bio' tidak relevan untuk LinkedIn/X yang tidak punya bio link seperti Instagram. | evidence: gampang dipaduin seragam kantor
+
+**Draft (qwen3.5-4b-base):**
+```
+Tentu, ini adalah draf thread yang dirancang khusus untuk LinkedIn dan X dengan nada elegan, profesional, dan meyakinkan, menargetkan audiens profesional muda.
+
+***
+
+**Hijab Voal Premium: Elegansi yang Cocok untuk Setiap Agenda Profesional Anda**
+
+**1/4**
+Selamat datang di era baru hijab premium.
+
+Di tengah kesibukan dunia profesional, menemukan *wear* yang tidak hanya memanjakan mata tetapi juga nyaman untuk beraktivasi selama jam kerja adalah prioritas utama.
+
+Seiring dengan itu, **Loka Hijab** menghadirkan inovasi terbaru yang dirancang khusus untuk Anda. Koleksi Hijab Voal Premium ini resmi diluncurkan pada **5 Maret 2025**, membawa estetika minimalis dan kualitas premium yang tak lekang oleh waktu.
+
+Mari kita telusuri mengapa koleksi ini layak menjadi bagian dari *wardrobe* Anda. 👇
+
+**2/4**
+✨ **Keunggulan Bahan:**
+Menggunakan kain Voal premium pilihan, koleksi ini menawarkan:
+✅ *Breathable* dan sejuk, cocok untuk iklim tropis maupun ruangan AC kantor.
+✅ Tekstur halus yang jatuh sempurna, menciptakan siluet rapi tanpa perlu *stiffening* berlebihan.
+✅ Durabilitas tinggi yang tetap awet meski sering digunakan dan dicuci.
+
+Bagi Anda yang menghargai kenyamanan dan kualitas, ini adalah jawaban terbaik.
+
+**3/4**
+🎨 **12 Varian Warna Elegan:**
+Kami memahami bahwa warna adalah ekspresi diri. Oleh karena itu, Loka Hijab menyediakan 12 varian warna yang netral dan kuat:
+Dari *Classic Black* yang timeless, *Navy Blue* yang profesional, hingga *Warm Beige* yang memancarkan kesan *appr
+```
+**TuturLM:**
+```
+1/4
+Hijab yang nyaman dipakai seharian kerja, itu yang dicari. Loka Hijab baru rilis koleksi Voal Premium, 5 Maret 2025. Bahan yang adem, jatuh rapi, dan tetap bagus meski sering dicuci.
+
+2/4
+Ada 12 varian warna: black, navy, beige, dan lainnya. Semua netral, gampang dipaduin seragam kantor maupun business casual.
+
+3/4
+Harga Rp89.000/pcs. Beli 3 pcs sekaligus, diskon 15%.
+
+4/4
+Pesan sekarang di toko online resmi Loka Hijab di Shopee. Link di bio.
+
+#LokaHijab #ShopeeOfficial
+```
+
+### st-ad_copy-032 (rapikan, ad_copy, ready 2): over_trim, tone_flat, still_ai, incomplete
+**Kebutuhan:** Mohon dibuatkan materi promosi untuk klinik Gigi Ceria Surabaya dalam rangka promo pemeriksaan gigi gratis setiap hari Sabtu sepanjang bulan September 2025. Sasaran audiens adalah keluarga dengan anak usia 5-12 tahun. Media yang digunakan adalah spanduk depan klinik dan konten Instagram. Nada yang diinginkan: ramah, menenangkan, dan membangun kepercayaan orang tua. Mohon sertakan ajuran untuk mendaftar melalui situs gigiceria-sby.co.id.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Hasil terlalu dipangkas: desain spanduk, konten edukasi, story/reels, dan tips pelaksanaan hilang; caption IG kehilangan nada ramah-menenangkan dan ajakan kuat, serta masih menyisakan format header ala AI. | evidence: Kadang ke dokter gigi bikin anak takut. Di sini kami usahakan suasana nyaman, anak bisa cek gigi tanpa tangis.
+
+**Draft (glm-5.3):**
+```
+# Materi Promosi Klinik Gigi Ceria Surabaya
+## Promo Pemeriksaan Gigi Gratis – September 2025
+
+---
+
+## 1. SPANDUK DEPAN KLINIK
+
+### Versi Utama
+
+> **😊 SEPTEMBER CERIA, GIGI SEHAT GRATIS! 😊**
+>
+> **PEMERIKSAAN GIGI GRATIS**
+> Setiap Hari **SABTU** sepanjang September 2025
+>
+> Khusus untuk Si Kecil usia 5–12 tahun 🦷
+>
+> Yuk, biasakan cek gigi sejak dini —
+> tanpa takut, tanpa tangis, penuh senyum! ✨
+>
+> **Daftar sekarang di:**
+> **gigiceria-sby.co.id**
+>
+> 📍 Klinik Gigi Ceria Surabaya
+> [Alamat lengkap] | ☎ [Nomor telepon]
+>
+> *Tempatnya nyaman, Dokternya ramah, Anaknya senang!*
+
+**Catatan desain spanduk:**
+- Gunakan warna lembut (biru muda, mint, krem) agar kesan menenangkan
+- Ilustrasi anak tersenyum sambil membuka mulut bersama dokter gigi yang ramah
+- Font judul besar dan mudah dibaca dari jauh
+- Ukuran rekomendasi: 3x1 meter atau 4x1 meter
+
+---
+
+## 2. KONTEN INSTAGRAM
+
+### Postingan 1 — Pengumuman Promo (Feed/Carousel)
+
+**Slide 1 (Gambar utama):**
+Anak tersenyum lebar bersama dokter gigi ramah
+
+**Caption:**
+
+> 🦷✨ **KABAR BAIK UNTUK AYAH & BUNDA!** ✨🦷
+>
+> Bulan September ini, Klinik Gigi Ceria Surabaya menghadirkan hadiah sehat untuk Si Kecil:
+>
+> **PEMERIKSAAN GIGI GRATIS** 🎉
+> Setiap Sabtu | September 2025
+> Khusus anak usia 5–12 tahun
+>
+> Kami tahu, ke dokter gigi kadang jadi hal yang bikin anak cemas. Di Klinik Gigi Ceria, kami berkomitmen membuat pengalaman perawatan gigi menjadi momen yang **nyaman, menyenangkan, dan bebas takut** — karena senyum sehat Si Kecil dimula
+```
+**TuturLM:**
+```
+**Spanduk depan klinik:**
+
+PEMERIKSAAN GIGI GRATIS
+Setiap Sabtu, sepanjang September 2025
+Khusus anak usia 5–12 tahun
+
+Klinik Gigi Ceria Surabaya
+gigiceria-sby.co.id
+
+---
+
+**Instagram:**
+
+Ayah dan Bunda, bulan September ini ada kabar baik: pemeriksaan gigi gratis untuk anak usia 5–12 tahun, setiap Sabtu sepanjang September 2025, di Klinik Gigi Ceria Surabaya.
+
+Kadang ke dokter gigi bikin anak takut. Di sini kami usahakan suasana nyaman, anak bisa cek gigi tanpa tangis.
+
+Daftar sekarang di gigiceria-sby.co.id 🦷
+```
+
+### st-product_desc-005 (tulis, product_desc, ready 2): over_trim, tone_flat, wrong_register, added_claim
+**Kebutuhan:** Mohon disusun deskripsi produk untuk katalog online Klinik Sehat Sentosa Bandar Lampung: paket medical check-up dasar untuk usia produktif, harga Rp750.000, mencakup pemeriksaan darah lengkap, gula darah puasa, tekanan darah, konsultasi dokter umum, dan rincian hasil dalam 2 hari kerja. Nada penulisan: kredibel, menenangkan, dan mendorong pembaca melakukan pemesanan melalui WhatsApp klinik (0812-xxxx-xxxx) atau tombol 'Reservasi Online'.
+
+**Hard facts:** {'added': ['Slot terbatas'], 'changed': [], 'missing': []}
+
+**Judge:** Hasil terlalu ringkas kehilangan nada kredibel-menenangkan dan penjelasan tiap pemeriksaan, register jadi terlalu santai ('Yuk', 'terdekatmu'), dan menambah klaim 'slot terbatas' serta ajakan mengajak pasangan yang tidak ada di draf. | evidence: Yuk, ajak pasangan atau orang terdekatmu ikut. Slot terbatas.
+
+**Draft (qwen3.5-4b-base):**
+```
+**Paket Medical Check-Up Dasar: Perlindungan Kesehatan untuk Usia Produktif**
+
+Jaga kebugaran tubuh Anda sejak dini dengan **Paket Medical Check-Up Dasar** dari **Klinik Sehat Sentosa Bandar Lampung**, dirancang khusus untuk individu usia produktif yang membutuhkan pemantauan kesehatan rutin namun efisien. Dengan harga terjangkau hanya **Rp750.000**, paket ini menawarkan solusi komprehensif untuk mendeteksi dini berbagai potensi risiko kesehatan sebelum berkembang menjadi masalah yang serius.
+
+Pemeriksaan ini mencakup analisis mendalam meliputi:
+*   **Pemeriksaan Darah Lengkap**: Mengevaluasi kesehatan sel darah merah, sel darah putih, dan sel darah kehitaman.
+*   **Gula Darah Puasa**: Memastikan stabilitas kadar gula dalam tubuh untuk mencegah komplikasi metabolik.
+*   **Tekanan Darah**: Verifikasi tekanan darah sistolik dan diastolik untuk menjaga kesehatan jantung.
+*   **Konsultasi Dokter Umum**: Wawancara langsung dengan dokter ahli untuk menafsirkan hasil dan memberikan rekomendasi pencegahan atau tindakan selanjutnya.
+*   **Rincian Hasil Cepat**: Anda akan menerima laporan hasil pemeriksaan lengkap dalam waktu hanya **2 hari kerja**, sehingga Anda tidak perlu menunggu lama untuk mendapatkan informasi kesehatan Anda.
+
+Menghadapi perubahan gaya hidup dan tantangan usia, lakukan pemeriksaan kesehatan secara berkala sebagai investasi terbaik bagi masa depan Anda. Kami berkomitmen memberikan pelayanan medis yang profesional, nyaman, dan terpercaya di Bandar Lampung.
+
+Jangan 
+```
+**TuturLM:**
+```
+**Paket Medical Check-Up Dasar**
+
+Cek kesehatan rutin untuk usia produktif, mulai Rp750.000 di Klinik Sehat Sentosa Bandar Lampung.
+
+Sudah mencakup:
+- Darah lengkap
+- Gula darah puasa
+- Tekanan darah
+- Konsultasi dokter umum
+- Hasil laporan dalam 2 hari kerja
+
+Yuk, ajak pasangan atau orang terdekatmu ikut. Slot terbatas.
+
+Pemesanan: WhatsApp (0812-xxxx-xxxx) atau klik Reservasi Online.
+```
+
+### st-broadcast-029 (tulis, broadcast, ready 2): tone_flat, over_trim, wrong_register, odd_word
+**Kebutuhan:** Halo, mohon dibuatkan pesan broadcast WhatsApp untuk pelanggan butik kami, 'Ayu Studio' di Solo. Promosi: koleksi batik premium harga Rp350.000- Rp750.000 mendapatkan potongan 20% untuk pembelian 2 helai atau lebih, berlaku 7-14 April 2025. Cantumkan bahwa pelanggan bisa reservasi sesi fitting private gratis dengan desainer melalui WhatsApp butik. Tonenya elegan dan menampilkan kesan eksklusif namun tetap hangat kepada pelanggan setia. Tutup dengan ajakan menyimpan tanggal tersebut.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Nada elegan-eksklusif yang diminta hilang total, berubah jadi bahasa kasual yang datar dan terkesan asal ('Belinya', 'jangan sampai kehabisan'), tanpa sentuhan hangat untuk pelanggan setia. | evidence: Belinya minimal 2 helai, dan Anda dapat potongan 20% ... Simpan tanggalnya, jangan sampai kehabisan.
+
+**Draft (qwen3.5-4b-base):**
+```
+Assalamu'alaikum Warahmatullahi Wabarakatuh,
+
+Selamat sore, Ibu/Bapak Pelanggan Setia **Ayu Studio Solo**.
+
+Tahun ini, kami ingin menghadirkan sentuhan keanggunan yang lebih dalam bagi Anda yang menghargai kearifan lokal. Oleh karena itu, **Ayu Studio** hadir dengan koleksi **Batik Premium Edisi Eksklusif**, yang menggabungkan motif klasik legendaris dengan sentuhan kontemporer yang tak lekang oleh waktu.
+
+🎁 **Promosi Spesial Pasca-Tahun Baru:**
+Manfaatkan momen ini dengan diskon **20%** khusus untuk pembelian **2 helai atau lebih** dari koleksi Batik Premium kami.
+💰 Harga: Rp350.000 – Rp750.000/helai.
+⏳ Berlaku: 7 - 14 April 2025.
+
+Bagi Ibu/Bapak yang menginginkan kepastian untuk tampilan terbaik, kami membuka **Reservasi Sesi Fitting Private Gratis** langsung dengan Desainer Ayu Studio. Mari wujudkan imajinasi busana Anda bersama kami dengan layanan personal yang hangat dan profesional.
+
+Klik di sini untuk segera memesan atau menjadwalkan sesi fitting Anda:
+👉 [Masuk ke WhatsApp Ayu Studio]
+
+Jangan lewatkan kesempatan ini untuk melengkapi koleksi busana Anda dengan sentuhan batik yang elegan.
+
+**Simpang siur, 7 - 14 April 2025.**
+
+Hormat kami,
+**Tim Ayu Studio Solo**
+```
+**TuturLM:**
+```
+Assalamu'alaikum, Ibu/Bapak Pelanggan Ayu Studio Solo,
+
+Koleksi Batik Premium kami kini tersedia dengan harga Rp350.000–Rp750.000 per helai. Belinya minimal 2 helai, dan Anda dapat potongan 20% untuk pembelian ini.
+
+Promo berlaku 7–14 April 2025 saja.
+
+Yang ingin memastikan tampilan terbaik, bisa reservasi sesi fitting private gratis bersama desainer kami melalui WhatsApp butik.
+
+Simpan tanggalnya, jangan sampai kehabisan.
+
+Hormat kami,
+Tim Ayu Studio Solo
+```
+
+### st-dialog-044 (rapikan, dialog, ready 2): wrong_register, gender_guess, over_trim, added_claim
+**Kebutuhan:** Dimohonkan pembuatan naskah dialog iklan berdurasi 60 detik untuk Bank Danapati Regional. Skenario: nasabah bernama Pak Herman, pemilik warung kelontong di Kota Cirebon, kesulitan mengurus modal usaha, kemudian diberi solusi kredit usaha mikro plafon hingga Rp50 juta dengan bunga mulai 0,9% per bulan. Ajak pemirsa mengunjungi kantor cabang terdekat atau menghubungi call center 14000. Nada harus kredibel, hangat, dan menampilkan nilai empati pelayanan bank.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': ['Jalan Jend. Sudirman No. 12', 'pendampingan bisnis', 'rencana keuangan', 'layanan dengan senyum', 'setiap warung kecil adalah harapan besar Indonesia']}
+
+**Judge:** Dialog jadi hidup dan empatik, tetapi register terlalu santai untuk kebutuhan iklan bank yang kredibel, ada tebakan gender petugas dan klaim tambahan, serta beberapa elemen draf (pendampingan bisnis, tagline lengkap) hilang. | evidence: "Nggak mau nyiksa kayak dulu" (menambah asumsi pengalaman buruk sebelumnya), "Makasih ya, Pak" (menebak gender petugas), "gak bisa beli" (register terlalu santai untuk nada kredibel-hangat yang diminta), tagline dan ajakan pendampingan bisnis dari draf terpangkas
+
+**Draft (gpt-oss-120b):**
+```
+**Naskah Dialog Iklan – Bank Danapati Regional (Durasi ≈ 60 detik)**  
+
+| Waktu | Suara | Naskah |
+|-------|-------|--------|
+| 0‑5 detik | **Suara Latar (musik piano lembut, alunan pasar pagi)** | *Suara keramaian warung, gelas pecah-pecah, hiruk‑pikuk.* |
+| 5‑10 detik | **Pak Herman (tenang, sedikit cemas)** | “Pak, pelanggan hari ini sepi… Modal usaha saya hampir habis, belum cukup beli stok lagi.” |
+| 10‑15 detik | **Narasumber (suara hangat, kredibel)** | “Pak Herman, kami mengerti perjuangan Anda. Di Bank Danapati Regional, kami hadir untuk mendukung warung kecil seperti milik Bapak.” |
+| 15‑22 detik | **Petugas Bank (ramah, empati)** | “Kami menawarkan Kredit Usaha Mikro dengan plafon hingga **Rp 50 juta**. Bunga mulai **0,9 % per bulan**, tenor fleksibel, pencairan cepat—hanya dalam 2 hari kerja.” |
+| 22‑30 detik | **Pak Herman (lega, tersenyum)** | “Wah, terima kasih! Jadi saya bisa beli stok, memperluas usaha, dan tetap tenang mengelola warung.” |
+| 30‑38 detik | **Narasumber** | “Bank Danapati Regional tidak hanya memberi pinjaman, tapi juga pendampingan bisnis. Tim kami siap membantu Bapak menyusun rencana keuangan yang tepat.” |
+| 38‑45 detik | **Petugas Bank** | “Kunjungi cabang terdekat di Cirebon – Jalan Jend. Sudirman No. 12, atau hubungi Call Center **14000**. Kami siap melayani dengan senyum.” |
+| 45‑55 detik | **Suara Latar (musik naik sedikit, menambah semangat)** | *Suara pintu warung terbuka, pelanggan kembali berdatangan, tawa anak‑anak di luar.* |
+| 5
+```
+**TuturLM:**
+```
+Pak Herman: (nyengir) "Pak, modal warung habis lagi. Stok gak bisa beli."
+
+Petugas Bank: "Iya Pak, kami paham. Di sini ada Kredit Usaha Mikro, plafonnya sampai Rp50 juta. Bunganya mulai 0,9% per bulan."
+
+Pak Herman: "Hah? 0,9%? Nggak mau nyiksa kayak dulu."
+
+Petugas Bank: "Nggak usah repot. Tenor fleksibel, pencairannya dua hari kerja. Bapak tinggal datang ke kantor cabang terdekat di Cirebon, atau telepon 14000."
+
+Pak Herman: "Dibilang dua hari aja bisa dapat duit? Serius?"
+
+Petugas Bank: "Serius, Pak. Kami yang akan urus, Bapak tinggal jaga warung."
+
+Pak Herman: (senyum) "Nah, itu saya terima. Makasih ya, Pak."
+
+Narasumber: "Bank Danapati Regional. Mitra usaha kecil Bapak."
+
+( musik akustik, pintu warung terbuka, pelanggan masuk)
+```
+
+### st-narration-015 (tulis, narration, ready 2): wrong_register, over_trim, added_claim, odd_word
+**Kebutuhan:** Saya meminta bantuan untuk menyusun naskah narasi video promosi Institut Teknologi Bandar Cendana (ITBC) Kupang dengan durasi 90 detik untuk keperluan media sosial dan seminar pendidikan. Informasi yang harus dimuat: pendaftaran jalur prestasi dibuka 1-31 Agustus, program studi unggulan Teknologi Kelautan dan Agrobisnis, beasiswa Cendana Merit senilai penuh biaya kuliah untuk 50 penerima terpilih, serta laman pendaftaran pmb.itbc.ac.id. Gunakan nada formal-inspiratif yang sesuai untuk kalangan siswa SMA dan orang tua.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Nada formal-inspiratif draf melunak jadi terlalu santai, klaim 'paling banyak diminati' ditambahkan tanpa dasar, 'tagihan sekolah' janggal untuk konteks kuliah, dan nuansa megah serta tagline kampus hilang. | evidence: dua program studi kami yang paling banyak diminati; tidak perlu memikirkan tagihan sekolah
+
+**Draft (qwen3.5-4b-base):**
+```
+**Judul: Masa Depan Anda, Di Laut dan Di Tanah.**
+
+**(00:00 - 00:15)**
+[Suara latar: Musik orkestra yang megah namun inspiratif, berganti dengan suara ombak dan alam tropis]
+**Narator:** "Di jantung kepulauan Nusa Tenggara Timur, di mana laut bertemu dengan sawah, ada sebuah janji untuk masa depan. Selamat datang di Institut Teknologi Bandar Cendana, Kupang. Tempat di mana keunggulan Anda menjadi langkah pertama menuju revolusi teknologi."
+
+**(00:15 - 00:35)**
+[Suara latar: Musik menjadi lebih dinamis, menyertai visual siswa berdiskusi di lab modern dan berenang di laut lepas]
+**Narator:** "Bagi Anda yang berprestasi, kesempatan emas telah terbuka lebar. Pendaftaran khusus Jalur Prestasi resmi dibuka mulai tanggal 1 hingga 31 Agustus ini. Di ITBC, kami tidak hanya mencetak lulusan, tetapi membangun pemimpin. Lihatlah program studi unggulan kami: Teknologi Kelautan untuk menjawab tantangan pangan laut, dan Agrobisnis untuk merevolusi pertanian masa depan."
+
+**(00:35 - 00:55)**
+[Suara latar: Musik mencapai klimaks, visual menampilkan sertifikat, mahasiswa tersenyum bangga, dan grafis teks "Beasiswa Penuh Biaya"]
+**Narator:** "Namun, pendidikan berkualitas tidak boleh menjadi beban. Kami menghadirkan Program Beasiswa Cendana Merit. Ini adalah kesempatan bagi 50 penerima terpilih untuk menyelesaikan studi dengan biaya kuliah yang sepenuhnya ditanggung oleh institusi kami. Investasi terbaik bagi generasi penerus bangsa."
+
+**(00:55 - 01:15)**
+[Suara latar: Musik mereda menjadi nada
+```
+**TuturLM:**
+```
+Di jantung NTT, di mana laut bertemu sawah, ada tempat untuk Anda yang ingin membentuk masa depan.
+
+Selamat datang di Institut Teknologi Bandar Cendana, Kupang.
+
+Bagi Anda yang berprestasi, pintu sudah terbuka. Pendaftaran Jalur Prestasi dibuka dari 1 sampai 31 Agustus. Di sini, dua program studi kami yang paling banyak diminati: Teknologi Kelautan dan Agrobisnis.
+
+Dan untuk yang paling penting: biaya kuliah sepenuhnya ditanggung. Lewat Program Beasiswa Cendana Merit, 50 penerima terpilih tidak perlu memikirkan tagihan sekolah.
+
+Orang tua, percayakan putra-putri Anda pada kampus dengan dosen terbaik dan lingkungan akademik yang benar-benar mendukung. Siswa, jangan biarkan bakat Anda menunggu.
+
+ITBC Kupang. Daftarkan diri Anda sekarang di pmb.itbc.ac.id. Masa depan Anda dimulai hari ini.
+```
+
+### st-editorial-037 (tulis, editorial, ready 2): over_trim, added_claim, odd_word, story_to_summary
+**Kebutuhan:** heee tolongin bikin caption+lead buat feature kuliner di blog. cerita: kedai kopi 'Rumah Seduh' di Yogyakarta, tepatnya di Jalan Kaliurang KM 5, buka cabang kedua tanggal 12 April 2025 di area Bantul. menu andalan: kopi robusta single origin Desa Sumberarang 22K, plus roti bakar pandan keju 18K. pemiliknya mas Dimas Prakoso, mantan barista juara 2 Kopi Fest Jogja 2023. bikin yang keliatannya warm and homey, gaya nulis blog kuliner kekinian. akhirin sama CTA follow IG @rumahseduh.jogja
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Nuansa warm-homey dan kutipan pemilik terpangkas jadi ringkasan, ada klaim baru (pengalaman pribadi penulis, 'mulai ramai'), dan frasa 'seduh sendiri' janggal karena kedai yang menyeduh; CTA juga jadi datar. | evidence: kedai kopi Rumah Seduh langsung bikin aku balik ke Jogja ... mulai ramai sejak 12 April 2025 ... duduk, dan seduh sendiri
+
+**Draft (qwen3.5-4b-base):**
+```
+**Judul: Kopi & Roti Bakar yang Bikin Rumah Jadi Lebih Hangat di Bantul**
+
+Siapa bilang pindah ke Bantul harus bikin suasana jadi dingin? Di Jalan Kaliurang KM 5, justru muncul kedai kopi baru yang langsung bikin hati 'nyaluk'. Selamat datang di **Rumah Seduh**, cabang kedua kedai favorit ini yang resmi buka tanggal 12 April 2025!
+
+Bukan sekadar kedai biasa, di sini setiap cangkir kopi punya cerita. Menu andalan mereka, **Kopi Robusta Single Origin Desa Sumberarang 22K**, langsung bikin lidah nendang dengan notes buah tropis yang nampol dan body yang creamy tanpa rasa pahit yang menyengat. Cocong banget kalau disandingkan dengan **Roti Bakar Pandan Keju 18K** yang lembut, manisnya seimbang, dan wangi pandannya bikin ngiler pas digigit.
+
+Nah, kalau kamu penasaran siapa di balik layar yang bikin kopi begitu enak, itu adalah **Mas Dimas Prakoso**. Mantan barista juara 2 Kopi Fest Jogja 2023 ini, Mas Dimas, membawa filosofi 'homey' ke dalam setiap seduhan. Dia bilang, kopi itu bukan cuma minuman, tapi tempat pulang bagi jiwa.
+
+Tinggal datanglah ke Rumah Seduh, nikmati kopi yang terasa seperti ada orang di rumah menyambutmu. 🏠☕
+
+Jangan lupa **follow IG @rumahseduh.jogja** untuk update menu baru, foto-foto estetik, dan info acara seru lainnya ya!
+```
+**TuturLM:**
+```
+**Rumah Seduh Bantul: Kopi Robusta yang Bikin Rumah Jadi Nyaman**
+
+Baru aja buka cabang kedua, dan kedai kopi Rumah Seduh langsung bikin aku balik ke Jogja. Jalan Kaliurang KM 5, Bantul, mulai ramai sejak 12 April 2025.
+
+Menu andalan mereka, Kopi Robusta Single Origin Desa Sumberarang 22K, notes buahnya nampol, body creamy, nggak ada rasa pahit yang ngerusak. Pas disandingkan dengan Roti Bakar Pandan Keju 18K yang lembut dan wangi, rasanya kayak lagi ngopi di rumah sendiri.
+
+Di balik layar: Mas Dimas Prakoso, mantan barista juara 2 Kopi Fest Jogja 2023. Filosofi dia simple: kopi itu tempat pulang.
+
+Tinggal datang, duduk, dan seduh sendiri. Follow IG @rumahseduh.jogja buat update menu baru ya.
+```
+
+### st-caption-003 (tulis, caption, ready 2): wrong_register, over_trim, added_claim
+**Kebutuhan:** Mohon dibuatkan caption LinkedIn dan Instagram untuk pengumuman peluncuran aplikasi DomoPay, dompet digital baru untuk UMKM. Fitur unggulan: biaya transaksi 0,5% (terminta dari rata-rata 2%), pencairan instan ke 15 bank, dan laporan penjualan otomatis. Peluncuran resmi pada 5 September 2025. Gunakan nada profesional dengan sentuhan inspiratif untuk kalangan pebisnis UMKM.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Nada santai/slang ('nggak', 'ini dia') tidak sesuai permintaan profesional-inspiratif, kebutuhan dua caption (LinkedIn & Instagram) hanya jadi satu, dan 'info pendaftaran' adalah klaim baru yang tidak ada di draf. | evidence: ini dia yang kita tunggu ... nggak perlu buang waktu ... Hubungi kami untuk info pendaftaran
+
+**Draft (qwen3.5-4b-base):**
+```
+🚀 **Waktunya Revolusi Keuangan UMKM!**
+
+Halo para pebisnis dan pengusaha yang visioner,
+
+Kami sangat bangga mengumumkannya! Aplikasi dompet digital baru, **DomoPay**, resmi diluncurkan pada **5 September 2025**. Dibangun khusus untuk mempercepat pertumbuhan bisnis Anda, DomoPay hadir sebagai solusi finansial yang tidak hanya memudahkan, tetapi juga menginspirasi efisiensi.
+
+Mengapa DomoPay berbeda? Karena kami percaya setiap rupiah usaha Anda harus bekerja maksimal:
+
+💰 **Biaya Transaksi Hanya 0,5%**
+Berhenti membayar rata-rata 2%. Hemat biaya operasional Anda untuk dibayarkan kembali ke pertumbuhan bisnis.
+
+⚡ **Pencairan Instan ke 15 Bank**
+Dapatkan akses ke seluruh ekosistem perbankan utama dalam hitungan detik. Uang Anda, segera berputar.
+
+📊 **Laporan Penjualan Otomatis**
+Kehilangan waktu menganalisa data? DomoPay menyajikan laporan real-time yang membantu Anda mengambil keputusan strategis dengan data akurat.
+
+Jangan biarkan kendala administratif menghambat ambisi Anda. Mari bersama-sama bangkitkan UMKM Indonesia menuju era digital yang lebih cerdas dan menguntungkan.
+
+Siap menyambut peluncuran resmi kami? Kumpulkan tim dan pelanggan setia Anda untuk merayakan momen besar ini bersama kami.
+
+📅 **Peluncuran Resmi:** 5 September 2025
+📲 **Hubungi kami:** [Link Website/WhatsApp]
+
+#DomoPay #UMKMIndonesia #FinTech #DigitalTransformation #BisnisCerdas #PeluangBisnis #InspirasiPedagang
+```
+**TuturLM:**
+```
+UMKM, ini dia yang kita tunggu.
+
+DomoPay, dompet digital baru kami, resmi diluncurkan 5 September 2025.
+
+Biaya transaksi cuma 0,5%—turun dari rata-rata 2%. Pencairan uang instan ke 15 bank. Laporan penjualan otomatis, jadi Anda nggak perlu buang waktu menganalisa data.
+
+Bisnis yang baik, dimulai dari uang yang bekerja lebih cepat.
+
+Peluncuran resmi: 5 September 2025. Hubungi kami untuk info pendaftaran.
+
+#DomoPay #UMKMIndonesia #FinTech
+```
+
+### st-caption-023 (tulis, caption, ready 2): tone_flat, over_trim, added_claim
+**Kebutuhan:** Mohon bantuan menyusun caption Instagram untuk klinik kami, Prima Medika Clinic yang berlokasi di Kota Bandung. Konten: layanan medical check-up paket lengkap dengan harga Rp750.000 (harga normal Rp1.200.000, promo hingga 31 Agustus 2025). Silakan gunakan nada profesional dan edukatif, sertakan ajakan untuk reservasi melalui WhatsApp 0812-3456-7890 atau kunjungi langsung di Jl. Cihampelas No. 45. Caption ditujukan untuk audiens dewasa usia produktif.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Caption jadi terlalu datar seperti pengumuman tanpa ajakan persuasif, nuansa promo dan sebagian hashtag dipangkas, serta muncul klaim baru 'keluarga bebas penyakit menahun' yang tidak ada di draf. | evidence: Reservasi: WA 0812-3456-7890 atau kunjungi langsung kami di Jl. Cihampelas No. 45, Kota Bandung. ... yang ingin keluarga bebas penyakit menahun
+
+**Draft (qwen3.5-4b-base):**
+```
+Siap menjaga kesehatan dan masa depan Anda? 🛡️✨
+
+Di usia produktif, investasi terbaik adalah kesehatan yang terawat. Di **Prima Medika Clinic**, kami hadir dengan layanan **Medical Check-Up (Mental Check-Up) Paket Lengkap** khusus untuk keluarga muda yang ingin deteksi dini masalah kesehatan sebelum menjadi masalah besar.
+
+💡 **Kenapa harus cek kesehatan secara berkala?**
+Sebagian besar penyakit tidak memiliki gejala awal yang jelas. Pemeriksaan rutin adalah kunci untuk menjaga stamina kerja, menjaga kebugaran, dan mencegah penyakit menahun sebelum muncul. Jangan tunggu sakit baru berobat, luangkan waktu untuk pencegahan.
+
+🎁 **Promo Spesial hingga 31 Agustus 2025**
+Dapatkan paket lengkap pemeriksaan kesehatan dengan harga spesial:
+🔹 **Rp 750.000** (Harga Normal: Rp 1.200.000)
+Hemat lebih dari 375.000 rupiah hanya untuk menjaga kesehatan Anda dan keluarga! ❤️
+
+📍 **Kunjungi Kami di:**
+Prima Medika Clinic
+Jl. Cihampelas No. 45, Kota Bandung
+
+📲 **Atau langsung reservasi jadwal Anda via WhatsApp:**
+0812-3456-7890
+
+Waktu adalah uang, dan waktu terbaik untuk berkonsultasi kesehatan adalah sekarang. Yuk, jaga kesehatan bersama Prima Medika! 💪🩺
+
+#PrimaMedikaClinic #Bandung #MedicalCheckUpBandung #KesehatanProduktif #PromoMedis #DeteksiDini #JalanCihampelas #HealthCheckUp #PromoHinggaAgustus2025
+```
+**TuturLM:**
+```
+Medical check-up paket lengkap, Rp750.000 (harga normal Rp1.200.000). Promo berlaku hingga 31 Agustus 2025.
+
+Sebagian besar penyakit tidak menunjukkan gejala di awal. Cek rutin jadi cara paling sederhana untuk tahu kondisi tubuh sebelum masalah muncul, terutama untuk Anda usia produktif yang ingin keluarga bebas penyakit menahun.
+
+Reservasi: WA 0812-3456-7890 atau kunjungi langsung kami di Jl. Cihampelas No. 45, Kota Bandung.
+
+#PrimaMedikaClinic #MedicalCheckUpBandung
+```
+
+### st-caption-033 (tulis, caption, ready 2): tone_flat, wrong_register, over_trim
+**Kebutuhan:** Mohon bantu menyusun caption Instagram untuk Program Bimbingan Intensif UTBK 2025 yang diselenggarakan oleh Lembaga Bina Cendekia Mataram. Rincian: kelas dimulai 4 Agustus 2025, kuota 30 siswa per kelas, biaya Rp2.750.000 untuk paket 5 bulan dengan garansi mengulang gratis, dan tersedia kelas malam untuk siswa yang bersekolah di jam pagi. Gaya bahasa: profesional dan meyakinkan, dengan ajakan tegas untuk mendaftar melalui tautan di bio sebelum kuota terisi. Sertakan minimal 3 hashtag pendidikan.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Fakta lengkap dan akurat, tapi caption jadi daftar kaku tanpa daya persuasi, kehilangan nada profesional-meyakinkan dan ajakan tegas yang diminta kebutuhan. | evidence: Program Bimbingan Intensif UTBK 2025 dari Bina Cendekia Mataram. Mulai 4 Agustus 2025, 5 bulan, Rp2.750.000 per kelas.
+
+**Draft (qwen3.5-4b-base):**
+```
+🚀 **Wujudkan Skor UTBK 2025 Impianmu dengan Strategi Tepat!**
+
+Jangan biarkan peluang masuk perguruan tinggi impianmu terlewat. Lembaga Bina Cendekia Mataram menghadirkan **Program Bimbingan Intensif UTBK 2025**, solusi terstruktur untuk menajamkan strategi dan meningkatkan performamu di hari H.
+
+✅ **Keunggulan Paket Ini:**
+*   **Garansi Mengulang Gratis:** Kami yakin dengan metode kami. Jika belum mencapai target, kamu dapat mengikuti ulang tanpa biaya tambahan.
+*   **Fleksibilitas Waktu:** Tersedia opsi **Kelas Malam** khusus bagi siswa yang bersekolah di jam pagi, sehingga kamu tetap fokus pada akademikmu tanpa harus putus sekolah.
+*   **Metodologi Teruji:** Materi dikurasi khusus berdasarkan pola soal dan tren UTBK terbaru.
+
+📅 **Info Jadwal & Biaya:**
+*   **Dimulai:** 4 Agustus 2025
+*   **Durasi:** 5 Bulan
+*   **Biaya:** Rp 2.750.000,- per kelas
+*   **Kuota:** Hanya 30 siswa per kelas (Dibatasi demi kualitas pembelajaran)
+
+Waktu adalah peluang yang tidak bisa ditunggu. Kuota terbatas dan akan segera penuh. Jangan sampai kelamaan saat pendaftaran dibuka!
+
+👉 **Daftar Sekarang** melalui **Link di Bio** sebelum kuota terisi penuh. Ayo, bersama Bina Cendekia Mataram, capai masa depan yang lebih cerah bersama!
+
+#PendidikanIndonesia #PersiapanUTBK #BinaCendekia
+```
+**TuturLM:**
+```
+Program Bimbingan Intensif UTBK 2025 dari Bina Cendekia Mataram. Mulai 4 Agustus 2025, 5 bulan, Rp2.750.000 per kelas. Kuota hanya 30 siswa. Garansi mengulang gratis jika belum mencapai target. Ada kelas malam untuk yang bersekolah jam pagi. Daftar lewat link di bio sebelum kuota penuh!
+
+#PendidikanIndonesia #PersiapanUTBK #BinaCendekia
+```
+
+### st-caption-041 (tulis, caption, ready 2): tone_flat, over_trim, odd_word
+**Kebutuhan:** Tolong buatkan caption Instagram untuk klinik gigi Senyum Ceria di Banjarmasin. Konten: program scaling gigi promo Rp150.000 (normal Rp300.000) selama Februari 2025. Target audiens dewasa muda 25-35 tahun. Nada: ramah tapi tetap informatif, sertakan 3 tips singkat merawat gigi sehari-hari. Sertakan ajaban kunjungi klinik di Jl. Cempaka No. 8 atau WhatsApp 0812-XXXX-XXXX untuk reservasi.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Fakta inti lengkap, tapi caption jadi kaku dan datar tanpa sapaan ramah/ajakan kuat, tips terpotong terlalu singkat, dan frasa 'habis stok selesai' janggal. | evidence: Berlaku Februari 2025, habis stok selesai; 3 tips jaga gigi tiap hari: sikat 2x sehari, flossing rutin, batasi makanan berminyak
+
+**Draft (qwen3.5-4b-base):**
+```
+✨ **Promo Spesial Scaling Gigi cuma Rp150.000!** ✨
+
+Dewasa muda Banjarmasin, apakah kamu sering merasa gigi terasa tidak nyaman atau ada plak yang sulit hilang? Jangan sampai kesehatan gigimu terlewat! 🦷💖
+
+Selamat datang di **Klinik Gigi Senyum Ceria**, tempatmu mendapatkan perawatan bersertifikat dengan harga bersahabat. Ambil kesempatan untuk membersihkan gigi dan melancarkan pernapasanmu dengan diskon khusus selama **Februari 2025**!
+
+🔥 **Promo Scaling Gigi:**
+📉 Harga Normal: Rp300.000
+📉 **Hanya Rp150.000 saja!** (Diskon 50%)
+📅 Berlaku hingga habis stok untuk bulan Februari 2025.
+
+Jangan tunggu sakit baru datang, mulailah jaga kesehatan mulutmu sekarang juga. 😊
+
+💡 **3 Tips Merawat Gigi Sehari-hari:**
+1️⃣ **Olah Senyum (Brushing):** Sikat gigi minimal 2x sehari dengan teknik yang benar, pastikan seluruh permukaan gigi tercapai.
+2️⃣ **Flossing Rutin:** Jangan lupa gunakan benang gigi untuk membersihkan sela-sela di mana sikat gigi tak bisa menjangkau.
+3️⃣ **Hindari Makanan Berminyak:** Kurangi konsumsi makanan dan minuman yang terlalu berminyak atau manis untuk mencegah noda dan kerusakan.
+
+📍 **Kunjungi Kami:**
+Klinik Gigi Senyum Ceria
+Jl. Cempaka No. 8, Banjarmasin
+
+📞 **Reservasi Slotmu Sekarang:**
+WhatsApp: 0812-XXXX-XXXX
+
+#KlinikGigiBanjarmasin #SenyumCeria #PromoScalingGigi #GigiSehatGulana #GigiMudaBanjarmasin #JagaKesehatanMulut
+```
+**TuturLM:**
+```
+Promo scaling gigi cuma Rp150.000 (normal Rp300.000)! Berlaku Februari 2025, habis stok selesai. 🦷
+
+3 tips jaga gigi tiap hari: sikat 2x sehari, flossing rutin, batasi makanan berminyak.
+
+Kunjungi Klinik Gigi Senyum Ceria, Jl. Cempaka No. 8, Banjarmasin. Reservasi via WhatsApp: 0812-XXXX-XXXX
+
+#KlinikGigiBanjarmasin #SenyumCeria #PromoScalingGigi #GigiSehatGulana #GigiMudaBanjarmasin
+```
+
+### st-caption-043 (tulis, caption, ready 2): over_trim, tone_flat, odd_word
+**Kebutuhan:** gw butuh caption tiktok buat nge-promo podcast gw 'Ngobrol Santai Sore' episode baru sama komedian Tamu Besar. episode ini bahas cerita horor di kos-kosan, durasi 47 menit, udah bisa denger di Spotify sama YouTube. bikin caption yang lucu dikit gitu, ada teaser 1 cerita paling serem dari episode nya (jangan spoiler full), terus arahin orang buat nontok/link di bio. tambahin 5 hashtag
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Teaser yang diminta jadi kalimat meta tanpa isi cerita sama sekali, humor-nya hilang, dan 'gampang nangis' janggal untuk konteks horor kos-kosan. | evidence: Ada satu cerita paling serem yang dijadiin teaser, tapi jangan dengerin fullnya kalau emang gampang nangis
+
+**Draft (qwen3.5-4b-base):**
+```
+Gak nyangka, denger cerita horor di kos-kosan bareng Tamu Besar langsung bikin hairan, padahal kita lagi santai ngopi! 😱☕ Dengerin episode 'Ngobrol Santai Sore' baru ini yang durasi 47 menit, seru banget dan bikin takut tapi nggak ngeri sampai mati (janji).
+
+Link buat dengerin full episode di bio ya! Jangan sampai kehabisan sebelum Tamu Besar ngajak kita ngobrol lagi. 🔥🎙️
+
+#NgobrolSantaiSore #HororKosKosan #PodcastIndonesia #KomediHoror #DengerinAja
+```
+**TuturLM:**
+```
+Baru aja episode Ngobrol Santai Sore bareng Tamu Besar! Bahas cerita horor di kos-kosan, 47 menit, udah ada di Spotify sama YouTube.
+
+Ada satu cerita paling serem yang dijadiin teaser, tapi jangan dengerin fullnya kalau emang gampang nangis 😱
+
+Link episode ada di bio ya!
+
+#NgobrolSantaiSore #HororKosKosan #PodcastIndonesia #KomediHoror #DengerinAja
+```
+
+### st-caption-044 (rapikan, caption, ready 2): tone_flat, over_trim, wrong_register
+**Kebutuhan:** Saya meminta bantuan untuk membuat caption Instagram edukatif bagi Bank BPR Sejahtera Jaya yang berlokasi di Pontianak. Topik: bunga deposito 5,75% per tahun untuk tenor 12 bulang dengan minimum setoran Rp5.000.000, promo berlaku hingga 31 Maret 2025. Sertakan pula penjelasan singkat mengenai perlindungan LPS untuk memberikan rasa aman kepada calon nasabah. CTA: kunjungi kantor cabang terdekat atau hubungi call center 14088.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Hasil terasa seperti pengumuman kaku, bukan caption Instagram: penjelasan edukatif LPS dipangkas jadi satu klaim tanpa syarat penjaminan, nuansa ajakan dan gaya khas media sosial hilang, sehingga masih perlu penulisan ulang sebelum dipakai. | evidence: Bunga deposito 5,75% per tahun, tenor 12 bulan, minimum setoran Rp5.000.000. Promo berlaku hingga 31 Maret 2025.
+
+**Draft (glm-5.3):**
+```
+# Caption Instagram - Bank BPR Sejahtera Jaya
+
+---
+
+💰 **PARKIRKAN DANA ANDA, BIARKAN BERBUNGA!** 💰
+
+Bingung mau menempatkan dana di mana? Yuk, kenalan dengan **Deposito Bank BPR Sejahtera Jaya!** 🌟
+
+✨ **Kenapa pilih Deposito kami?**
+
+📌 Bunga menarik **5,75% per tahun**
+📌 Tenor **12 bulan** — cocok untuk perencanaan keuangan jangka panjang
+📌 Minimum setoran hanya **Rp5.000.000**
+📌 Promo berlaku **hingga 31 Maret 2025** — jangan sampai terlewat! ⏰
+
+🛡️ **TAPI... AMAN NGGAK, SIH?**
+
+Pertanyaan bagus! Tenang, dana Anda **DIJAMIN LPS (Lembaga Penjamin Simpanan)** 🇮🇩
+
+Apa itu LPS? LPS adalah lembaga independen yang menjamin simpanan nasabah perbankan di Indonesia. Dana deposito Anda dijamin **hingga Rp2 miliar per nasabah per bank**, selama:
+
+✅ Dana ditempatkan di bank yang berstatus dijamin LPS
+✅ Bunga deposito tidak melebihi tingkat penjaminan yang ditetapkan LPS
+
+Jadi, Anda bisa menanamkan dana dengan **tenang dan aman** tanpa khawatir! 😊
+
+---
+
+📍 **Tertarik? Yuk wujudkan rencana keuangan terbaik Anda!**
+
+👉 Kunjungi kantor cabang **Bank BPR Sejahtera Jaya terdekat di Pontianak**
+📞 Atau hubungi **Call Center 14088** — tim kami siap membantu!
+
+*Syarat dan ketentuan berlaku.
+
+#BankBPRSejahteraJaya #Deposito #BungaDeposito #Pontianak #InvestasiAman #DijaminLPS #KeuanganCerdas #SesuaiUntukDicintai #SimpananAman #BPR #KalimantanBarat
+
+---
+
+💡 **Tips penggunaan:**
+- Anda bisa menambahkan **swipe photo/carousel** berisi infografis bunga deposito dan penjelasan LPS agar lebih edukatif
+- Ser
+```
+**TuturLM:**
+```
+Bunga deposito 5,75% per tahun, tenor 12 bulan, minimum setoran Rp5.000.000. Promo berlaku hingga 31 Maret 2025.
+
+Dana Anda Dijamin LPS hingga Rp2 miliar per nasabah per bank. Syarat dan ketentuan berlaku.
+
+Yuk, kunjungi kantor cabang Bank BPR Sejahtera Jaya terdekat di Pontianak atau hubungi call center 14088.
+
+#BankBPRSejahteraJaya #Deposito #Pontianak
+```
+
+### st-caption-045 (tulis, caption, ready 2): wrong_register, over_trim, tone_flat
+**Kebutuhan:** Bantu saya buat caption Instagram untuk akun resmi Puskesmas Kecamatan Tegalrejo, Yogyakarta. Konten: imbauan ke masyarakat untuk cek jadwal posyandu bulan April 2025 di balai desa masing-masing, layanan gratis meliputi imunisasi anak, penimbangan balita, dan konsultasi gizi. Nada tetap resmi namun hangat, gunakan bahasa yang mudah dipahami warga. Sertakan tagar #SehatBersamaPuskesmasTegalrejo dan info kontak pendaftaran ibu hamil: (0274) 555123.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Register terlalu santai ('pengen', 'ya') untuk akun resmi puskesmas yang diminta resmi-hangat, dan nuansa ajakan/kehangatan draf hilang sehingga caption terasa datar dan kurang lengkap. | evidence: Pengen cek jadwal Posyandu bulan April 2025? Langsung ke balai desa masing-masing ya.
+
+**Draft (qwen3.5-4b-base):**
+```
+Siap-siap bulan April 2025! 🚀 Waktu lagi untuk cek jadwal Posyandu di Balai Desa masing-masing ya, Kak-kak.
+
+Di sini, layanan kami benar-benar **gratis** dan didedikasikan untuk Anda:
+✅ Imunisasi anak
+✅ Penimbangan balita
+✅ Konsultasi gizi
+
+Jangan lewatkan kesempatan menjaga kesehatan keluarga tercinta bersama kami. Mari wujudkan generasi sehat yang kuat! 💪👶🏥
+
+📞 Untuk info khusus pendaftaran ibu hamil, silakan hubungi:
+**0274-555123**
+
+#SehatBersamaPuskesmasTegalrejo #Posyandu #KesehatanMasyarakat
+```
+**TuturLM:**
+```
+Pengen cek jadwal Posyandu bulan April 2025? Langsung ke balai desa masing-masing ya. Semua layanan gratis: imunisasi anak, penimbangan balita, dan konsultasi gizi. 🙏
+
+Info pendaftaran ibu hamil: 0274-555123
+
+#SehatBersamaPuskesmasTegalrejo
+```
+
+### st-social_post-002 (rapikan, social_post, ready 2): over_trim, tone_flat, incomplete
+**Kebutuhan:** hai, aku toko online RupiahRupiah lagi mau flash sale tanggal 20-22 September. diskon sampai 70%, gratis ongkir se-Sulawesi, kode voucher MURAH20 buat 1000 pembeli pertama. bikinin postingan buat X, santai aja kayak lagi ngobrol, pake emoji, kasih countdown di post terakhir
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Tiga postingan dipadatkan jadi satu teks pendek tanpa pemisah, nuansa santai/ngobrol dan emoji yang diminta banyak terpotong, dan countdown di post terakhir cuma jadi satu kalimat datar sehingga kurang layak langsung dipakai. | evidence: Countdown: 3 hari lagi, 20 September kita ketemu ya! 🛒
+
+**Draft (glm-5.3):**
+```
+Halo RupiahRupiah! 🔥 Siap, ini dia beberapa postingan buat X, santai dan ready to post:
+
+---
+
+**Post 1 (Teaser/H-nya)**
+
+Psst... ada yang mau nanya kenapa tanggal 20-22 September kalender kamu keliatan beda? 👀
+
+Ya iyalah, karena FLASH SALE RupiahRupiah bakal digelar! 🔥
+
+✅ Diskon up to 70%
+✅ Gratis ongkir se-Sulawesi 🚚
+✅ Voucher MURAH20 buat 1000 pembeli pertama ⚡
+
+Jangan sampe nyesel ya, tandain tanggalnya! 📅
+
+---
+
+**Post 2 (Highlight Voucher)**
+
+Bocoran penting! 🚨
+
+Kode voucher **MURAH20** cuma buat 1000 pembeli pertama ya bestie 😤
+
+Diskon 70% udah gede, gratis ongkir se-Sulawesi pula... terus pakai voucher lagi?? Iya, kita emang baik banget hari ini 🥹💖
+
+Siapkan jempol buat checkout tanggal 20 September! 🛒💨
+
+---
+
+**Post 3 (Countdown)**
+
+⏰ **COUNTDOWN DIMULAI!** ⏰
+
+3️⃣ hari lagi flash sale terbesar kita dibuka! 🎉
+
+📅 20-22 September
+🏷️ Diskon up to 70%
+🚚 Gratis ongkir se-Sulawesi
+🎟️ MURAH20 buat 1000 pembeli pertama
+
+Beli hemat, dompet senang, hati pun tenang 😎✨
+
+See you tanggal 20 ya! Jangan telat, barang gak nungguin kamu 🏃‍♀️💨
+
+---
+
+Mau aku bikinin versi lain juga? Misalnya yang lebih playful, lebih singkat buat retweet-friendly, atau versi buat hari-H pas flash sale mulai? 😊
+```
+**TuturLM:**
+```
+Hai! Flash sale RupiahRupiah tanggal 20-22 September! 🔥 Diskon sampai 70%, gratis ongkir se-Sulawesi.
+
+Yang paling penting: kode MURAH20 buat 1000 pembeli pertama. Jangan sampe kehabisan!
+
+Countdown:
+3 hari lagi, 20 September kita ketemu ya! 🛒
+```
+
+### st-social_post-004 (rapikan, social_post, ready 2): tone_flat, over_trim, story_to_summary
+**Kebutuhan:** Mohon dibuatkan postingan LinkedIn mengenai pembukaan resmi hotel kami, Grand Naydra Hotel Samarinda, pada 8 Agustus 2025. Fasilitas utama: 180 kamar, ballroom kapasitas 600 orang, dan rooftop restaurant. Tarif pembukaan mulai Rp850.000 per malam. Nada formal dan profesional, 2 paragraf, sertakan ajakan reservasi melalui email reservation@grandnaydra.id atau telepon (0541) 778-2210.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Hasil terasa seperti pengumuman kaku tanpa semangat perayaan; nuansa mewah, ajakan reservasi yang menggugah, dan kalimat pembuka yang membanggakan dari draf hilang menjadi ringkasan datar. | evidence: Grand Naydra Hotel Samarinda resmi dibuka pada 8 Agustus 2025. Hotel ini dilengkapi 180 kamar...
+
+**Draft (gpt-oss-120b):**
+```
+**Grand Naydra Hotel Samarinda – Grand Opening pada 8 Agustus 2025**  
+Kami dengan bangga mengumumkan pembukaan resmi Grand Naydra Hotel Samarinda, sebuah destinasi mewah yang menawarkan 180 kamar berstandar internasional, ballroom elegan dengan kapasitas hingga 600 tamu, serta rooftop restaurant yang menyajikan panorama kota yang menakjubkan. Dengan tarif pembukaan mulai dari Rp 850.000 per malam, kami mengundang Anda untuk merasakan kenyamanan, layanan prima, dan pengalaman kuliner eksklusif yang dirancang khusus untuk melayani kebutuhan bisnis maupun rekreasi Anda.
+
+Segera amankan reservasi Anda dan jadilah bagian dari momen istimewa ini. Hubungi tim reservasi kami melalui email **reservation@grandnaydra.id** atau telepon **(0541) 778‑2210**. Kami menantikan kehadiran Anda untuk merayakan awal yang baru dan menciptakan kenangan tak terlupakan di Grand Naydra Hotel Samarinda.
+```
+**TuturLM:**
+```
+Grand Naydra Hotel Samarinda resmi dibuka pada 8 Agustus 2025. Hotel ini dilengkapi 180 kamar, ballroom kapasitas 600 orang, dan rooftop restaurant dengan pemandangan kota Samarinda.
+
+Tarif pembukaan mulai Rp850.000 per malam. Reservasi dapat dilakukan melalui email reservation@grandnaydra.id atau telepon (0541) 778-2210.
+
+Kami menantikan kehadiran Anda di Grand Naydra Hotel Samarinda.
+```
+
+### st-social_post-006 (rapikan, social_post, ready 2): over_trim, tone_flat, added_claim
+**Kebutuhan:** Dimohonkan bantuan untuk menyusun postingan LinkedIn mengenai pembukaan pendaftaran Program Beasiswa Cendekia Nusantara angkatan keempat. Beasiswa penuh untuk 75 mahasiswa, bidang teknologi dan kesehatan, pendaftaran 1 September - 15 Oktober 2025 melalui beasiswacendekia.or.id. Nada resmi namun menginspirasi, maksimal 300 kata, ditutup dengan ajakan untuk membagikan informasi ini.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Nada inspiratif dan penutup ajakan yang diminta terpangkas jadi ringkasan datar, plus klaim keliru bahwa angkatan keempat (yang baru dibuka) sudah mengantarkan mahasiswa. | evidence: Angkatan keempat telah mengantarkan puluhan mahasiswa ke perguruan tinggi terbaik
+
+**Draft (glm-5.3):**
+```
+# 🎓 Beasiswa Cendekia Nusantara Angkatan Keempat Resmi Dibuka!
+
+Masa depan Indonesia ada di tangan generasi muda yang berani bermimpi dan berjuang untuk mewujudkannya. Kini, kesempatan untuk mewujudkan mimpi itu semakin terbuka lebar.
+
+Dengan bangga, kami mengumumkan pembukaan pendaftaran **Program Beasiswa Cendekia Nusantara Angkatan Keempat** — beasiswa penuh untuk **75 mahasiswa berbakat** dari seluruh Indonesia.
+
+**✨ Yang Kami Tawarkan:**
+Beasiswa penuh yang mencakup seluruh kebutuhan pendidikan, memberikan ruang bagi para calon cendekia untuk fokus mengejar cita-cita tanpa beban finansial.
+
+**📚 Bidang Studi yang Didukung:**
+- Teknologi
+- Kesehatan
+
+Dua bidang strategis yang menjadi pilar kemajuan bangsa, menanti para pemimpin masa depan untuk mengisi dan mengembangkannya.
+
+**🗓️ Periode Pendaftaran:**
+1 September – 15 Oktober 2025
+
+**📝 Cara Mendaftar:**
+Kunjungi **beasiswacendekia.or.id** dan lengkapi seluruh berkas persyaratan sebelum batas waktu pendaftaran.
+
+Setiap tahun, Program Beasiswa Cendekia Nusantara telah mengantarkan puluhan mahasiswa berprestasi menuju perjalanan akademik yang luar biasa. Mereka kini menempuh pendidikan di berbagai perguruan tinggi terkemuka, membuktikan bahwa bakat dan tekad—bukan latar belakang ekonomi—yang menentukan seberapa jauh seseorang dapat melangkah.
+
+Kepada seluruh putra-putri terbaik Indonesia: jangan biarkan keterbatasan menghalangi langkah Anda. Kesempatan emas ini hadir untuk Anda yang memiliki semangat belajar tinggi dan keing
+```
+**TuturLM:**
+```
+Beasiswa Cendekia Nusantara Angkatan Keempat resmi dibuka!
+
+Beasiswa penuh untuk 75 mahasiswa dari seluruh Indonesia, bidang teknologi dan kesehatan. Dengan biaya pendidikan yang menjadi beban, anak-anak berprestasi sering kali kehilangan kesempatan hanya karena kondisi ekonominya. Beasiswa ini ingin itu tidak terjadi lagi.
+
+Pendaftaran: 1 September – 15 Oktober 2025, lewat beasiswacendekia.or.id.
+
+Angkatan keempat telah mengantarkan puluhan mahasiswa ke perguruan tinggi terbaik. Alokasi terbatas, jangan sampai kehabisan.
+
+Bagi Anda yang punya teman atau adik kelas yang potensial, bantu sebarkan info ini. Satu klik Anda mungkin jadi langkah pertama seseorang meraih pendidikan yang layak.
+
+Share postingan ini, tag orang yang mungkin perlu tahu.
+
+#BeasiswaCendekiaNusantara
+```
+
+### st-social_post-014 (rapikan, social_post, ready 2): wrong_register, over_trim, grammar
+**Kebutuhan:** Mohon dibuatkan thread LinkedIn (6 post berantai) mengenai program skrining kesehatan jantung gratis yang diselenggarakan RS Bhakti Wilayah Kota Samarinda. Program ini berlangsung 10-14 September 2025, melayani skrining EKG dan cek tekanan darah untuk warga usia 40 tahun ke atas, kuota 300 orang. Pendaftaran melalui WhatsApp resmi rumah sakit di nomor 0812-xxxx-xxxx. Gunakan bahasa formal dan edukatif, sertakan ajakan untuk membagikan informasi ini kepada keluarga.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Kebutuhan meminta 6 post formal-edukatif, hasil hanya 5 post dengan gaya santai ("breakdown", "Yuk"), plus ejaan "beresiko" dan frasa janggal di post 5. | evidence: Saya breakdown detailnya di bawah. / Yuk, bagi info ini ke keluarga. / satu orang yang ikut skrining ini mungkin beresiko lebih besar / tag anggota keluarga yang usia mereka 40 tahun ke atas
+
+**Draft (glm-5.3):**
+```
+# Thread LinkedIn: Program Skrining Kesehatan Jantung Gratis RS Bhakti Wilayah Kota Samarinda
+
+---
+
+## 📌 Post 1/6 — Pembuka
+
+**Jantung Anda Bekerja 24 Jam Sehari. Kapan Terakhir Anda Memeriksanya?**
+
+Bapak dan Ibu sekalian,
+
+Setiap detik, jantung kita memompa darah ke seluruh tubuh tanpa henti. Namun, ironisnya, organ vital ini sering kali menjadi bagian tubuh yang paling jarang kita periksa.
+
+Kabar baiknya, **RS Bhakti Wilayah Kota Samarinda** menghadirkan **Program Skrining Kesehatan Jantung Gratis** — sebuah inisiatif nyata untuk meningkatkan kesadaran masyarakat akan pentingnya kesehatan kardiovaskular.
+
+👉 Saya akan membagikan informasi lengkapnya dalam 6 unggahan berantai ini. Mari kita simak bersama hingga akhir.
+
+#SkriningJantung #KesehatanJantung #RSSamarinda
+
+---
+
+## 📌 Post 2/6 — Detail Program
+
+**Informasi Penting: Skrining Kesehatan Jantung Gratis**
+
+Berikut rincian program yang perlu Anda ketahui:
+
+🗓️ **Tanggal:** 10–14 September 2025
+📍 **Lokasi:** RS Bhakti Wilayah Kota Samarinda
+👥 **Sasaran:** Warga usia **40 tahun ke atas**
+🩺 **Layanan:** Skrining **EKG (Elektrokardiografi)** dan **Pemeriksaan Tekanan Darah**
+🎫 **Kuota:** Terbatas — hanya **300 orang**
+📱 **Pendaftaran:** WhatsApp resmi rumah sakit di **0812-xxxx-xxxx**
+
+Dengan kuota yang terbatas, saya sangat menyarankan untuk segera mendaftarkan diri atau anggota keluarga Anda.
+
+Jangan lewatkan unggahan berikutnya — kita akan membahas mengapa skrining ini sangat penting. ⬇️
+
+#SkriningGratis #EKG #TekananDarah
+
+```
+**TuturLM:**
+```
+1/5
+Banyak dari kita yang merasa baik-baik saja, padahal jantung bisa bermasalah tanpa gejala.
+
+Kabar baiknya, RS Bhakti Wilayah Kota Samarinda mengadakan skrining kesehatan jantung gratis.
+
+Saya breakdown detailnya di bawah.
+
+2/5
+📅 10–14 September 2025
+📍 RS Bhakti Wilayah Kota Samarinda
+👥 Warga usia 40 tahun ke atas
+🩺 EKG dan cek tekanan darah
+🎫 Kuota 300 orang
+
+Pendaftaran lewat WhatsApp resmi RS di 0812-xxxx-xxxx. Kuota terbatas, jangan sampai kehabisan.
+
+3/5
+Mengapa usia 40 ke atas? Karena risiko penyakit kardiovaskular naik seiring usia. Hipertensi, misalnya, sering tanpa gejala — makanya namanya "silent killer".
+
+Deteksi dini itu yang paling penting.
+
+4/5
+EKG itu sederhana: merekam aktivitas listrik jantung lewat elektroda di kulit. Tidak sakit, tidak perlu jarum, cukup 5–10 menit.
+
+Ditambah cek tekanan darah, ini sudah cukup untuk melihat gambaran kondisi jantung kita.
+
+5/5
+Yuk, bagi info ini ke keluarga. Orang tua kita usia 40 ke atas, apakah sudah cek jantungnya?
+
+Satu orang yang ikut skrining ini mungkin beresiko lebih besar — dan satu deteksi dini bisa menyelamatkan nyawa.
+
+Skrining gratis. Manfaat seumur hidup.
+
+Bagikan thread ini, dan tag anggota keluarga yang usia mereka 40 tahun ke atas. 🏥
+```
+
+### st-social_post-017 (tulis, social_post, ready 2): over_trim, tone_flat, story_to_summary
+**Kebutuhan:** Mohon disusun draf postingan LinkedIn mengenai peluncuran program 'Tabungan Pendidikan Anak' oleh Bank Daerah Sejahtera Kediri. Program ini menawarkan bunga 4,25% per tahun, setoran awal Rp100.000, dan bebas biaya administrasi untuk nasabah yang membuka rekening hingga 31 Desember 2025. Sertakan data bahwa program ini ditujukan bagi orang tua dengan anak usia 0-17 tahun. Nada formal namun approachable, dan akhiri dengan ajakan mengunjungi cabang terdekat atau situs resmi bankdaerahsejahtera.co.id.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Postingan LinkedIn yang diminta formal-approachable dengan ajakan menjadi potongan tiga kalimat datar tanpa sapaan pembuka, narasi, maupun ajakan yang menggugah, sehingga terasa kurang dan tidak layak langsung dipakai. | evidence: Bunga 4,25% per tahun, setoran awal Rp100.000, dan bebas biaya administrasi selama dibuka rekening hingga 31 Desember 2025.
+
+**Draft (qwen3.5-4b-base):**
+```
+**Judul: Investasi Masa Depan Anak Anda Mulai Hari Ini! 🌱📚**
+
+Sebagai Bank Daerah Sejahtera Kediri, kami percaya bahwa setiap langkah kecil untuk masa depan adalah investasi yang sangat berharga. Oleh karena itu, kami dengan bangga meluncurkan program baru: **"Tabungan Pendidikan Anak"**.
+
+Program ini dirancang khusus untuk membantu orang tua dan wali dengan anak usia **0–17 tahun** dalam menabung secara disiplin menuju cita-cita pendidikan mereka. Dengan fitur yang ramah dan menguntungkan, Tabungan Pendidikan Anak ini menawarkan:
+
+✅ **Bunga Menarik:** 4,25% per tahun
+✅ **Setoran Awal Mudah:** Mulai dari Rp100.000 saja
+✅ **Bebas Biaya Administrasi:** 0% biaya untuk nasabah yang membuka rekening hingga **31 Desember 2025**
+
+Membuka rekening sejak dini mengajarkan anak kita kebiasaan baik, sementara kami memastikan tabungan mereka tumbuh dengan nilai yang kompetitif. Jangan lewatkan kesempatan ini untuk mempersiapkan masa depan anak-anak tercinta bersama kami.
+
+Mari wujudkan mimpi pendidikan bersama! 🎓💡
+
+📍 **Hubungi Kami:**
+Silakan kunjungi cabang terdekat kami atau buka rekening secara online melalui situs resmi kami:
+🌐 **bankdaerahsejahtera.co.id**
+
+*Bank Daerah Sejahtera Kediri – Terpercaya untuk Masa Depan Anda dan Anak Anda.*
+```
+**TuturLM:**
+```
+Tabungan Pendidikan Anak dari Bank Daerah Sejahtera Kediri.
+
+Untuk orang tua dengan anak usia 0–17 tahun. Bunga 4,25% per tahun, setoran awal Rp100.000, dan bebas biaya administrasi selama dibuka rekening hingga 31 Desember 2025.
+
+Mulai menabung sekarang di cabang terdekat atau bankdaerahsejahtera.co.id.
+```
+
+### st-social_post-023 (tulis, social_post, ready 2): over_trim, tone_flat, wrong_register
+**Kebutuhan:** Mohon bantuan membuat draft postingan LinkedIn untuk klinik kami, Klinik Sehat Bersama, yang berlokasi di Kota Denpasar. Konten: program Medical Check-Up Hemat selama bulan Juli 2025 dengan paket lengkap mulai dari Rp 350.000 (harga normal Rp 600.000), mencakup pemeriksaan darah, tekanan darah, EKG, dan konsultasi dokter. Kami ingin menyertakan pesan edukasi tentang pentingnya deteksi dini penyakit. Tutup dengan ajakan mendaftar melalui WhatsApp klinik atau datang langsung ke lokasi. Gunakan bahasa formal dan profesional, sekitar 200 kata.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Hasil terpotong jauh dari target 200 kata, kehilangan pesan edukasi deteksi dini yang lebih utuh, dan bahasa santai ('Cek', 'Daftar sekarang') tidak sesuai permintaan formal-profesional. | evidence: Cek kondisi kesehatan sejak dini adalah langkah paling efektif mencegah penyakit. Harga Rp 350.000 ini investasi kecil untuk ketenangan Anda dan keluarga.
+
+**Draft (qwen3.5-4b-base):**
+```
+**Judul: Jaga Kesehatan Anda Sejak Dini: Program Medical Check-Up Hemat di Klinik Sehat Bersama**
+
+Denpasar, 2025 – Di era modern ini, kesadaran akan pentingnya pencegahan penyakit menjadi hal yang krusial bagi setiap individu. Di Klinik Sehat Bersama, kami berkomitmen memberikan layanan kesehatan terbaik bagi masyarakat Denpasar dengan fokus pada deteksi dini berbagai kondisi kesehatan.
+
+Oleh karena itu, kami sangat berbangga menghadirkan program *Medical Check-Up* Hemat khusus bulan Juli 2025. Dengan harga terjangkau mulai Rp 350.000 (normalnya Rp 600.000), paket ini mencakup pemeriksaan darah komprehensif, pengukuran tekanan darah, elektrokardiografi (EKG), serta konsultasi langsung dengan dokter spesialis.
+
+Pemeriksaan menyeluruh ini dirancang untuk membantu Anda mengidentifikasi risiko penyakit sejak dini, sebelum munculnya gejala yang lebih serius. Investasi kecil terhadap kesehatan Anda hari ini dapat menjadi langkah preventif yang signifikan untuk masa depan. Kami percaya bahwa pencegahan jauh lebih efektif daripada pengobatan.
+
+Jangan lewatkan kesempatan emas ini untuk memeriksa kondisi kesehatan Anda bersama tim medis kami yang profesional dan berpengalaman.
+
+Silakan segera mendaftar melalui WhatsApp Klinik Sehat Bersama atau datang langsung ke lokasi kami. Mari wujudkan masyarakat Denpasar yang lebih sehat dan sejahtera.
+
+Klinik Sehat Bersama
+Denpasar, Bali.
+```
+**TuturLM:**
+```
+Medical Check-Up Hemat Juli 2025 di Klinik Sehat Bersama, Denpasar.
+
+Paket lengkap mulai Rp 350.000 (harga normal Rp 600.000), mencakup pemeriksaan darah, tekanan darah, EKG, dan konsultasi dokter.
+
+Cek kondisi kesehatan sejak dini adalah langkah paling efektif mencegah penyakit. Harga Rp 350.000 ini investasi kecil untuk ketenangan Anda dan keluarga.
+
+Daftar sekarang melalui WhatsApp Klinik Sehat Bersama atau datang langsung ke lokasi kami.
+
+Klinik Sehat Bersama, Denpasar, Bali.
+```
+
+### st-social_post-027 (tulis, social_post, ready 2): odd_word, over_trim, tone_flat
+**Kebutuhan:** Tolong buatkan thread 5 post untuk akun X Dinas Kominfo Pemerintah Kota Balikpapan tentang program Wi-Fi Publik Gratis yang baru diresmikan. Datanya: 45 titik akses baru di pasar, taman kota, dan terminal, diresmikan Wali Kota Hj. Sri Wahyuni pada 20 Juni 2025, total titik di kota sekarang 78, kecepatan rata-rata 50 Mbps. Ada hashtag #BalikpapanCerdas dan #WiFiGratisBalikpapan. Format: pengumuman resmi tapi tetap bisa dibaca masyarakat umum.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': ['total titik di kota sekarang 78']}
+
+**Judge:** "Dibimbing" salah pilihan kata (seharusnya "diresmikan"), post 2/5 terpotong terlalu ringkas tanpa hashtag dan nuansa pengumuman resmi yang ramah masyarakat jadi hilang. | evidence: dibimbing Wali Kota Balikpapan; 2/5 hanya satu kalimat tanpa ajakan dan tanpa hashtag
+
+**Draft (qwen3.5-4b-base):**
+```
+Berikut adalah draf thread 5 post untuk akun X Dinas Kominfo Pemkot Balikpapan:
+
+**1/5**
+📣 **PENGUMUMAN RESMI**
+
+Dinas Kominfo Pemerintah Kota Balikpapan dengan bangga menginformasikan bahwa program **Wi-Fi Publik Gratis** telah resmi diluncurkan hari ini!
+
+Resmi dibimbing oleh Wali Kota Balikpapan, Hj. Sri Wahyuni, pada Senin, 20 Juni 2025.
+
+Mari akses internet cepat dan gratis bersama kami. 📶✨
+
+#BalikpapanCerdas #WiFiGratisBalikpapan
+
+---
+
+**2/5**
+📍 **Lokasi Baru: 45 Titik Akses**
+
+Program ini telah menambah 45 titik akses Wi-Fi baru yang tersebar strategis di seluruh kota:
+✅ Area Pasar Tradisional (Aktivitas Belanja)
+✅ Taman Kota & Ruang Terbuka Hijau (Rekreasi)
+✅ Terminal Transportasi (Perjalanan)
+
+Intinya, akses internet kini lebih mudah di tempat-tempat umum yang sering kita kunjungi. 🏙️🌳🚌
+
+#BalikpapanCerdas
+
+---
+
+**3/5**
+⚡ **Performa Cepat & Stabil**
+
+Untuk memastikan kenyamanan masyarakat, kecepatan rata-rata jaringan kami telah mencapai **50 Mbps**.
+
+Cukup cepat untuk:
+📱 Scroll media sosial tanpa lag
+📹 Streaming video HD
+💻 Kerja dari tempat umum (Co-working)
+🎮 Bermain game online
+
+Nikmati konektivitas super cepat di Balikpapan. 🚀
+
+#WiFiGratisBalikpapan
+
+---
+
+**4/5**
+🤝 **Kolaborasi Menuju Kota Cerdas**
+
+Inisiatif ini merupakan wujud komitmen Pemkot Balikpapan untuk menjunjung tinggi pemerataan akses informasi dan teknologi bagi seluruh warga.
+
+Terima kasih kepada seluruh pihak yang terlibat dalam pembangunan infrastruktur ini. Mari terus berinovasi untuk kemajuan bers
+```
+**TuturLM:**
+```
+1/5
+PENGUMUMAN RESMI
+
+Dinas Kominfo Pemkot Balikpapan menginformasikan: Wi-Fi Publik Gratis kini bisa diakses warga. Resmi diluncurkan 20 Juni 2025, dibimbing Wali Kota Balikpapan, Hj. Sri Wahyuni.
+
+#BalikpapanCerdas #WiFiGratisBalikpapan
+
+2/5
+📍 45 titik akses baru, tersebar di pasar, taman kota, dan terminal.
+
+3/5
+⚡ Kecepatan rata-rata 50 Mbps. Cukup untuk scroll, streaming HD, dan kerja dari tempat umum.
+
+4/5
+Ini wujud komitmen Pemkot Balikpapan untuk pemerataan akses informasi. Terima kasih kepada semua pihak yang terlibat.
+
+#BalikpapanCerdas #KominfoBalikpapan
+
+5/5
+Cara akses:
+1. Buka aplikasi Balikpapan Cerdas (HP atau laptop).
+2. Klik Login Wi-Fi.
+3. Masukkan nomor HP (sama untuk semua perangkat).
+4. Selesai.
+
+Pantau perkembangan di akun kami. Sampai jumpa di setiap titik akses! 📶
+
+#WiFiGratisBalikpapan #BalikpapanCerdas
+```
+
+### st-social_post-029 (tulis, social_post, ready 2): over_trim, wrong_register, added_claim
+**Kebutuhan:** Halo, mohon bantu susun caption Instagram untuk brand fashion muslimah kami, Amanah Attire, dengan format caption panjang sekitar 150-200 kata. Konten: peluncuran Koleksi Raya 2026 bernama "Cahaya Serambi" yang terinspirasi arsitektur rumah aceh, terdiri dari 14 desain (gamis, kebaya modifikasi, tunik), harga mulai Rp 329.000 hingga Rp 749.000, pre-order dibuka 1-20 November 2025 melalui amanahattire.com dengan sistem pembayaran DP 50%. Tonjolkan kain katun Jepang premium danjahit tangan detail bordir. Bahasa elegan dan meyakinkan, selipkan ajakan checkout sebelum pre-order ditutup.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Hasil terpotong jauh dari permintaan 150-200 kata, nuansa elegan hilang karena kata 'nyesel' yang terlalu santai, dan ada klaim tambahan 'tidak bisa ditiru mesin' yang tidak ada di draf. | evidence: Jangan sampai nyesel ... kualitas yang tidak bisa ditiru mesin
+
+**Draft (qwen3.5-4b-base):**
+```
+Menjelang malam yang penuh keagungan, Amanah Attire hadir dengan koleksi Raya 2026 bertema "Cahaya Serambi". Terinspirasi dari keanggunan arsitektur rumah tradisional Aceh, serangkaian desain ini mengajak Anda untuk memadukan warisan budaya dengan gaya modern yang memukau. Kami menghadirkan 14 variasi elegan, mulai dari gamis, kebaya modifikasi, hingga tunik yang siap menyapa momen spesial Anda.
+
+Keunikan koleksi ini terletak pada pemilihan kain katun Jepang premium yang memberikan kenyamanan maksimal serta kerapian tanpa batas. Setiap detail bordir dan jahitan dikerjakan secara tangan oleh ahli, memastikan setiap potongan memancarkan kualitas tinggi dan sentuhan personal. Dengan harga mulai Rp 329.000 hingga Rp 749.000, Anda mendapatkan keanggunan mewah tanpa harus mengorbankan anggaran.
+
+Pre-order untuk koleksi istimewa ini kini dibuka sejak 1–20 November 2025. Untuk memastikan barang Anda siap, silakan melakukan pemesanan melalui amanahattire.com dengan sistem pembayaran DP 50%. Jangan biarkan keanggunan ini terlewat, segera checkout sebelum kuota pre-order ditutup dan koleksi langka ini kehabisan.
+```
+**TuturLM:**
+```
+Koleksi Raya 2026 "Cahaya Serambi" dari Amanah Attire hadir. Terinspirasi arsitektur rumah tradisional Aceh, 14 desain gamis, kebaya modifikasi, dan tunik dengan kain katun Jepang premium. Setiap detail bordir dan jahitan dikerjakan tangan, sehingga setiap potongan memancarkan kualitas yang tidak bisa ditiru mesin. Harga mulai Rp 329.000 hingga Rp 749.000—keanggunan yang tetap masuk budget.
+
+Pre-order dibuka 1–20 November 2025, pembayaran DP 50% via amanahattire.com. Jangan sampai nyesel, checkout sebelum pre-order ditutup dan koleksi langka ini habis.
+```
+
+### st-social_post-031 (tulis, social_post, ready 2): over_trim, tone_flat, odd_word
+**Kebutuhan:** Mohon dibuatkan caption LinkedIn untuk pengumuman resmi dari hotel kami. Hotel Tirta Manunggal di Balikpapan sedang merayakan grand opening cabang kedua pada 3 Maret 2026, dengan tarif pembukaan mulai Rp850.000 per malam untuk tipe Deluxe. Caption harus formal dan profesional, panjang sekitar 100-150 kata, memuat ajakan reservasi melalui website resmi www.tirtamanunggal.co.id dan menyertakan hashtag #TirtaManunggalBalikpapan.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Hasil terlalu pendek (jauh di bawah 100-150 kata), nada pengumuman resmi jadi datar tanpa kalimat pembuka yang membanggakan atau ajakan reservasi yang menggugah, frasa 'pelayanan yang kami kenal' janggal dan tidak ada di draf, serta hashtag tambahan dari draf dipangkas habis. | evidence: pelayanan yang kami kenal sejak cabang pertama
+
+**Draft (qwen3.5-4b-base):**
+```
+Kami dengan bangga mengumumkan resmi pembukaan cabang kedua Hotel Tirta Manunggal di Balikpapan, yang dijadwalkan berlangsung pada 3 Maret 2026. Sebagai langkah strategis untuk memperluas jangkauan layanan kami di Kalimantan Timur, cabang baru ini siap memenuhi kebutuhan akomodasi kelas atas Anda dengan fasilitas modern, lokasi strategis, dan pelayanan yang mengutamakan kenyamanan tamu. Untuk menyambut momentum spesial ini, kami menawarkan tarif pembukaan eksklusif mulai Rp850.000 per malam untuk tipe Deluxe. Ini adalah kesempatan langka bagi Anda untuk mengalami pengalaman menginap tak terlupakan di pusat pertumbuhan Balikpapan. Jangan lewatkan momen bersejarah ini. Segera lakukan reservasi Anda melalui website resmi kami, www.tirtamanunggal.co.id, untuk memastikan ketersediaan kamar terbaik sebelum tanggal peluncuran. Mari bersama-sama wujudkan kenyamanan dan kemewahan di setiap detiknya.
+
+#TirtaManunggalBalikpapan #GrandOpening2026 #HotelBalikpapan #AkomodasiKelasAtas #TravelKalimantanTimur
+```
+**TuturLM:**
+```
+Hotel Tirta Manunggal cabang kedua di Balikpapan resmi dibuka pada 3 Maret 2026. Kami menghadirkan fasilitas modern, lokasi strategis, dan pelayanan yang kami kenal sejak cabang pertama.
+
+Tarif pembukaan spesial mulai Rp850.000 per malam untuk tipe Deluxe.
+
+Reservasi bisa dilakukan melalui website resmi kami, www.tirtamanunggal.co.id, sebelum tanggal peluncuran.
+
+#TirtaManunggalBalikpapan
+```
+
+### st-social_post-033 (tulis, social_post, ready 2): tone_flat, over_trim, odd_word
+**Kebutuhan:** haii gw mau bikin postingan buat akun X les privat kami, namanya Bimbel Cerdasin Bogor. Konten nya tentang kelas intensif persiapan UTBK batch 3, mulai 20 Januari 2026, kuota cuma 15 orang per kelas, harga Rp1,2 juta untuk program 3 bulan. Tolong bikin caption nya singkat, fun, dan ada sedikit humor, terus akhiri dengan 'DM buat daftar sebelum kuota abis!'. Make it pop tapi jangan lebay banget ya.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Kebutuhan minta caption singkat, fun, dan berhumor, tapi hasil jadi datar seperti pengumuman; frasa 'pusing pisan' juga janggal dan nuansa humor draf hilang hampir semua. | evidence: UTBK Batch 3? Gak pusing pisan, cukup kelas ini aja. ... Cocok buat yang mau serius dan gak mau ribet.
+
+**Draft (qwen3.5-4b-base):**
+```
+Gak mau pusing ngerjain soal UTBK? 🤯
+
+Bimbel Cerdasin Bogor nyiapin kelas intensif khusus Batch 3, mulai 20 Jan 2026! Fokus banget buat kamu yang mau tembus skor tinggi tapi gak mau ribet sama teori panjang. 💪📚
+
+Hanya 15 kursi per kelas, jadi kita bisa atur jadwal bareng-bareng biar makin pas. Harga cuma Rp1,2 juta buat program 3 bulan—beneran hemat buat investasi masa depanmu! 😎
+
+Jangan tunda lagi, karena kuota terbatas banget ya. DM buat daftar sebelum kursi habis! 🚀🔥
+```
+**TuturLM:**
+```
+UTBK Batch 3? Gak pusing pisan, cukup kelas ini aja.
+
+Kelas intensif UTBK Batch 3 di Bimbel Cerdasin Bogor, mulai 20 Jan 2026. Kuota cuma 15 orang per kelas, harga Rp1,2 juta untuk 3 bulan. Cocok buat yang mau serius dan gak mau ribet.
+
+DM buat daftar sebelum kuota abis! 🚀
+```
+
+### st-social_post-034 (rapikan, social_post, ready 2): over_trim, wrong_register, tone_flat
+**Kebutuhan:** Tolong buatkan pengumuman di LinkedIn mengenai pembukaan lowatan... mohon dikoreksi: lowongan posisi Journalist Reporter di portal berama kami, KotaWarta.id yang berbasis di Pontianak. Rincian: pendaftaran dibuka 5-20 Januari 2026, minimal 2 tahun pengalaman, kirim portfolio ke karir@kotawarta.id. Nada yang diinginkan profesional namun tetap mengundang minat kandidat muda. Sertakan poin-poin kualifikasi dalam format bullet dan tutup dengan ajakan membagikan postingan ini.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': ['Pendidikan minimal S1 Jurnalistik, Ilmu Komunikasi, atau bidang terkait', 'Menguasai dasar-dasar jurnalisme, termasuk kode etik pers', 'Nilai plus: kemampuan fotografi/videografi dasar dan paham media sosial', 'Surat lamaran']}
+
+**Judge:** Register terlalu santai untuk LinkedIn profesional, kualifikasi dipangkas drastis (pendidikan, kode etik, domisili detail hilang), dan ajakan penutup kehilangan daya tarik. | evidence: jago menulis, berani ke lapangan, dan nggak takut tenggat kerja ... bagikan postingan ini ya
+
+**Draft (glm-5.3):**
+```
+Berikut draft pengumuman lowongan untuk LinkedIn Anda:
+
+---
+
+📢 **KotaWarta.id Membuka Lowongan: Journalist Reporter**
+
+Halo, #LinkedInFam! 👋
+
+Portal berita KotaWarta.id yang berbasis di Pontianak sedang mencari talenta muda berbakat untuk bergabung dengan tim redaksi kami sebagai **Journalist Reporter**.
+
+Apakah kamu penuh rasa penasaran, jago menulis, dan bersemangat menghadapi lapangan? Ini kesempatanmu untuk berkarya dan tumbuh bersama media digital yang dinamis! 🚀
+
+**Kualifikasi yang kami cari:**
+- ✅ Pendidikan minimal S1 Jurnalistik, Ilmu Komunikasi, atau bidang terkait
+- ✅ Pengalaman kerja minimal **2 tahun** di bidang jurnalistik/reportase
+- ✅ Kemampuan menulis berita yang tajam, akurat, dan menarik
+- ✅ Terbiasa bekerja dengan tenggat waktu (deadline-oriented)
+- ✅ Menguasai dasar-dasar jurnalisme, termasuk kode etik pers
+- ✅ Berdomisili atau bersedia berdomisili di Pontianak
+- ✅ Memiliki nilai plus: kemampuan fotografi/videografi dasar dan paham media sosial
+
+**Rincian Pendaftaran:**
+🗓️ Pendaftaran dibuka: **5 – 20 Januari 2026**
+📧 Kirim CV, portofolio, dan surat lamaran ke: **karir@kotawarta.id**
+
+Bergabunglah bersama kami dan jadilah suara yang menyampaikan informasi terpercaya bagi masyarakat!
+
+👉 **Tahukah kamu seseorang yang cocok untuk posisi ini? Bagikan postingan ini agar informasinya sampai ke calon kandidat berikutnya!** Repost sangat berarti bagi kami. 🙏
+
+#LowonganKerja #Karir #Jurnalis #Reporter #Pontianak #KotaWartaID #Hiring
+
+---
+
+**Catatan koreksi:**
+- Ka
+```
+**TuturLM:**
+```
+KotaWarta.id membuka lowongan Journalist Reporter. Portal berita kami yang berbasis di Pontianak sedang mencari orang yang jago menulis, berani ke lapangan, dan nggak takut tenggat kerja.
+
+Yang kami cari:
+- Pengalaman minimal 2 tahun di bidang jurnalistik/reportase
+- Kemampuan menulis berita yang tajam dan akurat
+- Terbiasa bekerja dengan deadline
+- Berdomisili Pontianak
+
+Pendaftaran dibuka 5–20 Januari 2026. Kirim CV dan portofolio ke karir@kotawarta.id.
+
+Kalau ada temanmu yang cocok, bagikan postingan ini ya.
+```
+
+### st-social_post-041 (tulis, social_post, ready 2): over_trim, odd_word, tone_flat
+**Kebutuhan:** Mohon bantuan untuk menyusun postingan LinkedIn dari Klinik Sehat Nusantara di Kota Malang. Kami membuka layanan konsultasi gizi untuk penderita diabetes dengan tarif promo Rp75.000 selama bulan Maret 2025. Layanan tersedia setiap Selasa dan Kamis, pukul 09.00-15.00 WIB, dengan dua ahli gizi bersertifikat. Nada profesional namun hangat, target audiens pasien dan keluarga pasien di LinkedIn, sertakan ajakan mendaftar melalui tautan bio klinik.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Hasil terlalu ringkas sehingga kehilangan nada hangat dan konteks edukatif yang diminta, serta kata 'Ditunggu' janggal; informasi inti masih benar tapi perlu pengembangan ulang. | evidence: Ditunggu dua ahli gizi bersertifikat kami
+
+**Draft (qwen3.5-4b-base):**
+```
+🚀 **Dapatkan Kontrol Gula Darah Lebih Baik dengan Konsultasi Gizi Spesialis Diabetes!**
+
+Di Klinik Sehat Nusantara Kota Malang, kami memahami bahwa mengelola diabetes bukan hanya soal obat, tapi lebih dari itu: tentang gaya hidup dan edukasi yang tepat. Oleh karena itu, kami sangat berbesar hati mengumumkan **Promo Konsultasi Gizi Khusus Penderita Diabetes** yang hanya berlaku untuk bulan **Maret 2025**! 🍎🩸
+
+Kami menghadirkan dua ahli gizi bersertifikat yang siap memberikan panduan personal agar Anda dan keluarga dapat hidup sehat, aktif, dan bebas dari komplikasi diabetes.
+
+✨ **Keunggulan Layanan Ini:**
+✅ **Tarif Promo Spesial:** Hanya Rp75.000/- (sangat terjangkau untuk investasi kesehatan Anda).
+✅ **Ahli Gizi Bersertifikat:** Mendapatkan penilaian komprehensif sesuai kondisi tubuh.
+✅ **Jadwal Fleksibel:** Tersedia setiap **Selasa & Kamis**, pukul **09.00 – 15.00 WIB**.
+✅ **Lokasi Nyaman:** Diraih langsung di Klinik Sehat Nusantara, Kota Malang.
+
+Jangan biarkan diabetes menjadi beban berat dalam hidup Anda. Mulai dari hari ini, dapatkan rekomendasi diet, manajemen menu, dan strategi kontrol gula yang sesuai dengan kebutuhan spesifik Anda bersama tim ahli kami.
+
+📅 **Promo Berlaku:** Bulan Maret 2025
+📍 **Lokasi:** Klinik Sehat Nusantara, Kota Malang
+
+👉 **Reservasi kursi konsultasi Anda sekarang juga!** Klik tautan di **Bio Profil** LinkedIn kami untuk pendaftaran mudah dan cepat.
+
+Mari bersama-sama mencapai kehidupan yang lebih sehat dan bahagia. Sehat untuk Anda, sehat untuk
+```
+**TuturLM:**
+```
+Penderita diabetes, bulan Maret ini ada kabar baik. Klinik Sehat Nusantara Kota Malang buka konsultasi gizi khusus diabetes, Rp75.000 saja.
+
+Setiap Selasa & Kamis, 09.00–15.00 WIB. Ditunggu dua ahli gizi bersertifikat kami yang siap bantu menyusun menu dan strategi kontrol gula sesuai kondisi Anda.
+
+Promo berlaku Maret 2025. Yuk, daftar lewat tautan bio profil LinkedIn kami.
+
+#KlinikSehatNusantara #DiabetesMalang #KonsultasiGizi #SehatMalang #KotaMalang
+```
+
+### st-ad_copy-014 (rapikan, ad_copy, ready 2): over_trim, odd_word, tone_flat
+**Kebutuhan:** Tolong buatkan copy promo untuk klinik yoga Kelas Tarik Napas di Bogor. Program baru kelas prenatal yoga untuk ibu hamil trimester 2-3, mulai 5 April 2025, harga paket 8 sesi Rp1.200.000. Instruktornya bersertifikat, kelas maksimal 8 orang. Buat untuk postingan Instagram, nada menenangkan dan suportif, arahkan audiens untuk daftar lewat WhatsApp ke nomor yang tertera di bio.
+
+**Hard facts:** {'added': ['Klinik Tarik Napas'], 'changed': [], 'missing': ['Tempat: Studio Yoga kami, Bogor (alamat lengkap di bio)', 'Kode/kata kunci pendaftaran: kirimkan "DAFTAR PRANATAL" ke nomor yang tertera', 'Kuota terbatas', 'Manfaat: menguatkan otot inti & persiapan persalinan', 'Manfaat: mengurangi stres & meningkatkan kualitas tidur', 'Manfaat: teknik pernapasan menenangkan untuk ibu & si kecil', 'Manfaat: komunitas supportif']}
+
+**Judge:** Fakta inti ada, tapi nuansa menenangkan-suportif dan daftar manfaat terpotong habis, dan frasa 'tempatku' terasa aneh sehingga masih perlu diedit. | evidence: tempatku! ... (manfaat kelas, nuansa menenangkan/suportif, dan ajakan lembut dari draf hilang; 'tempatku' janggal untuk promo klinik)
+
+**Draft (gpt-oss-120b):**
+```
+**🧘‍♀️ Kelas Prenatal Yoga – Tarik Napas 🌿**  
+*Untuk Ibu Hamil Trimester 2‑3 di Bogor*  
+
+✨ **Mulai 5 April 2025**  
+✨ **8 sesi – Rp1.200.000** (paket lengkap)  
+✨ **Instruktur bersertifikat** – aman, terarah, penuh empati  
+✨ **Maksimal 8 peserta** – suasana intim & personal  
+
+🌸 *Kenapa harus ikut?*  
+- Menguatkan otot‑otot inti & persiapan persalinan  
+- Mengurangi stres & meningkatkan kualitas tidur  
+- Teknik pernapasan yang menenangkan untuk ibu & si kecil  
+- Komunitas supportif yang saling menyemangati  
+
+🗓️ **Jadwal:** 2 kali seminggu, tiap sesi 60 menit  
+📍 **Tempat:** Studio Yoga kami, Bogor (alamat lengkap di bio)  
+
+📲 **Daftar sekarang!**  
+Klik link WhatsApp di bio atau kirimkan *“DAFTAR PRANATAL”* ke nomor yang tertera. Kuota terbatas, segera amankan tempatmu!
+
+---
+
+💚 *Berikan tubuh dan jiwa ruang untuk bersinar bersama si kecil.*  
+
+#PrenatalYoga #TarikNapas #YogaBunda #BogorYoga #IbuHamil #Trimester2 #Trimester3 #YogaSupport #KesehatanIbu #YogaIndonesia #MindfulPregnancy #YogaLife #KelasYogaBogor #WellnessJourney
+```
+**TuturLM:**
+```
+Ibu hamil trimester 2-3, ini buat kamu 🌿
+
+Kelas prenatal yoga baru di Klinik Tarik Napas, Bogor. Mulai 5 April 2025, 8 sesi Rp1.200.000. Instruktur bersertifikat, kelas cuma sampai 8 orang jadi tiap gerakan bisa kita pantau bareng.
+
+2 sesi seminggu, 60 menit. Daftar lewat WhatsApp di bio ya, tempatku!
+
+#PrenatalYoga #TarikNapas #YogaBunda #BogorYoga #IbuHamil #Trimester2 #Trimester3
+```
+
+### st-ad_copy-015 (tulis, ad_copy, ready 2): wrong_register, over_trim, tone_flat
+**Kebutuhan:** Kami meminta bantuan penulisan copy iklan untuk Lembaga Bimbingan Belajar Cendekia Ambon, khusus program persiapan UTBK gelombang kedua. Poin yang wajib disertakan: pendaftaran dini dibuka 1-20 Februari 2025 dengan potongan biaya Rp500.000, fasilitas tryout mingguan berbasis komputer, serta 2 kelas garansi jika nilai tidak meningkat. Salinan akan dipublikasikan melalui iklan Facebook dan brosur cetak. Gunakan gaya bahasa persuasif yang tetap menjaga kesan kredibilitas lembaga pendidikan.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Register terlalu santai ("nggak", "kami kasih") bertentangan dengan kebutuhan kesan kredibel, dan banyak elemen penting terpotong (nama lembaga lengkap, ajakan bertindak dengan lokasi/link, nuansa persuasif yang meyakinkan). | evidence: kalau nilaimu nggak naik, kami kasih 2 kelas tambahan
+
+**Draft (qwen3.5-4b-base):**
+```
+**Judul: Raih Mewujudkan Impianmu di UTBK Gelombang Kedua – Sekarang Juga!**
+
+Siap bersaing di UTBK Gelombang Kedua? Jangan biarkan persiapanmu tertinggal. Di **Lembaga Bimbingan Belajar Cendekia Ambon**, kami hadir membantu Anda mencapai skor maksimal dengan strategi terukur dan fasilitas lengkap.
+
+**Kenapa Memilih Kami?**
+*   **Dedikasi Penuh:** Teruji membantu ribuan siswa mencapai impian kuliah mereka.
+*   **Tryout Mingguan Berbasis Komputer:** Simulasi penuh mirip ujian nyata agar Anda siap mental dan teknis.
+*   **Garansi Hasil:** Kami percaya pada potensi Anda. Dapatkan **2 kelas tambahan gratis** jika nilai Anda tidak meningkat sesuai target.
+*   **Promo Eksklusif:** Pendaftaran dini dibuka dari **1 – 20 Februari 2025** dengan potongan biaya **Rp500.000**.
+
+Waktu adalah nilai terbesarnya dalam persiapan UTBK. Ambil kesempatan sekarang untuk mendapatkan prioritas belajar dan diskon spesial!
+
+📅 **Daftar Sekarang di: [Masukkan Link Pendaftaran]**
+📍 **Lokasi: Cendekia Ambon**
+
+*Transformasi diri dimulai dari langkah kecil hari ini. Ayo, ambil keputusan cerdas bersama Cendekia!*
+```
+**TuturLM:**
+```
+**Siapa yang mau ketinggalan UTBK Gelombang Kedua?**
+
+Pendaftaran dini 1–20 Februari 2025 di Cendekia Ambon, potongan biaya Rp500.000.
+
+Tryout mingguan berbasis komputer, plus garansi: kalau nilaimu nggak naik, kami kasih 2 kelas tambahan.
+
+Nggak ada alasan lagi nunggu. Daftar sekarang!
+```
+
+### st-ad_copy-035 (tulis, ad_copy, ready 2): over_trim, tone_flat, still_ai
+**Kebutuhan:** Sebagai tim pemasaran Bank Sentral Makmur, kami meminta dibuatkan naskah iklan layanan masyarakat untuk produk deposito berjangka dengan bunga 6,25% p.a. untuk tenor 12 bulan, minimum setoran Rp10 juta, periode penawaran 1 Agustus sampai 30 September 2025. Naskah akan digunakan pada media cetak koran dan radio. Nada yang diharapkan: profesional, kredibel, dan informatif. Mohon dimasukkan disclaimer 'Suku bunga dapat berubah, T&C berlaku' serta CTA kunjungi cabang terdekat.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Nada iklan yang profesional-kredibel dan ajakan persuasif dari draf hilang menjadi pengumuman fakta kering, dan penanda markdown (**) masih tertinggal padahal naskah untuk koran dan radio. | evidence: Bank Sentral Makmur menawarkan deposito berjangka dengan bunga 6,25% p.a. ... **DEPOSITO BANK SENTRAL MAKMUR: BUNGA 6,25% P.A., TENOR 12 BULAN**
+
+**Draft (qwen3.5-4b-base):**
+```
+**JUDUL: WAKTU CANGKUP SAHABAT ANDA MENJADI SAHABAT KAYU**
+
+**Isi Naskah:**
+
+Di tengah dinamika ekonomi yang tak pernah diam, menjaga aset Anda agar tetap bernilai adalah kunci keamanan finansial. Bank Sentral Makmur hadir menawarkan solusi deposito berjangka eksklusif dengan bunga **6,25% p.a.** untuk tenor **12 bulan**.
+
+Dengan investasi minimum **Rp10 juta** pada periode penawaran **1 Agustus hingga 30 September 2025**, Anda mengunci keuntungan tinggi selama satu tahun penuh. Deposito ini dirancang untuk kebutuhan jangka panjang, memberikan ketenangan pikiran dengan bunga tetap dan risiko minimal.
+
+Keuntungan Anda tidak hanya berupa bunga, tetapi juga pertumbuhan aset yang terukur dan aman di bawah naungan Bank Sentral Makmur. Jadikan hari ini langkah awal menuju masa depan keuangan yang lebih kokoh.
+
+*Disclaimer: Suku bunga dapat berubah, T&C berlaku.*
+
+**Kunjungi cabang terdekat kami hari ini untuk konsultasi lebih lanjut.**
+```
+**TuturLM:**
+```
+**DEPOSITO BANK SENTRAL MAKMUR: BUNGA 6,25% P.A., TENOR 12 BULAN**
+
+Bank Sentral Makmur menawarkan deposito berjangka dengan bunga 6,25% p.a. untuk tenor 12 bulan. Setoran minimum Rp10 juta. Penawaran berlaku 1 Agustus sampai 30 September 2025.
+
+Suku bunga dapat berubah, T&C berlaku.
+
+Informasi lengkap, kunjungi cabang terdekat.
+```
+
+### st-ad_copy-039 (tulis, ad_copy, ready 2): tone_flat, added_claim, over_trim
+**Kebutuhan:** hey, tolong bikinin copy promo buat marketplace lokal 'PasarKlik' event tanggal kembar 9.9 tanggal 9 September 2025. diskon sampai 70% + gratis ongkir tanpa minimum belanja cuma jam 00.00-23.59 hari itu aja. mau dipake buat push notification dan banner di app, jadi harus pendek ngebut dan bikin orang FOMO. kasih 5 variasi yang beda-beda gaya mulai dari yang playful sampe yang urgent banget
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Fakta sudah benar dan pendek, tapi lima variasi tidak beda gaya (semua datar), FOMO lemah, dan 'diskon sampai 70%' diubah jadi klaim mutlak 'diskon 70%'. | evidence: 1. 'diskon 70% di PasarKlik' (hilang 'sampai', klaim jadi absolut); kelima variasi nyaris identik gayanya, tidak ada yang playful atau urgent
+
+**Draft (qwen3.5-4b-base):**
+```
+🔥 **9 SEPTEMBER 2025! PASARKLIK GAGAS!** 🔥
+
+Diskon **HARIAN 70%** semua barang!
+✅ Ongkir GRATIS
+✅ Belanja Ajaib, Tak Ada Minimum!
+⏰ **Hanya Jam 00.00 - 23.59**
+
+Jangan sampai kehabisan! Klik sekarang sebelum stok habis! 🛒🚀
+```
+**TuturLM:**
+```
+1. 9 September 2025, diskon 70% di PasarKlik! Ongkir gratis, tanpa minimum belanja. Cuma jam 00.00-23.59, jangan sampai kelewat! 🛍️
+
+2. Hari kembar 9.9, diskon 70% semua barang di PasarKlik! Ongkir gratis, tanpa minimum belanja. Hanya 9 September 2025, jam 00.00-23.59. Buruan!
+
+3. 9 September 2025: diskon 70% semua barang, gratis ongkir, tanpa minimum belanja. Cuma jam 00.00-23.59 di PasarKlik. Jangan sampe kehabisan!
+
+4. Diskon 70% semua barang, gratis ongkir, tanpa minimum belanja! Hanya 9 September 2025, jam 00.00-23.59. PasarKlik, jangan sampe kelewat!
+
+5. 9 September 2025, diskon 70% semua barang! Ongkir gratis, tanpa minimum belanja. Cuma jam 00.00-23.59. Buruan ke PasarKlik!
+```
+
+### st-ad_copy-041 (tulis, ad_copy, ready 2): wrong_register, tone_flat, over_trim
+**Kebutuhan:** Mohon dibuatkan copy iklan untuk Klinik Gigi Ceria Medan, perempuan usia 25-40 tahun. Konten: promo scaling gigi hanya Rp150.000 (normal Rp350.000) selama bulan Ramadan 2025, senin-sabtu pukul 09.00-18.00. Nada profesional namun ramah, tonjolkan kebersihan dan keamanan alat steril. Sertakan ajakan untuk reservasi melalui WhatsApp 0812-XXXX-1234.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Register santai/slang ('nggak', 'cuma') tidak sesuai kebutuhan nada profesional-ramah, dan nuansa kebersihan-keamanan serta ajakan hangat draf terpotong habis jadi terasa datar. | evidence: Ramadan 2025 nggak boleh gigi kotor!
+
+**Draft (qwen3.5-4b-base):**
+```
+**Judul: Ramadankan Senyum Bersih dengan Diskon Spesial!**
+
+Assalamualaikum, Ibu-ibu muda yang cantik! 🌙
+
+Siap menghadapi bulan suci Ramadan 2025 dengan wajah yang memukau? Jangan biarkan noda atau plak gigi mengganggu momen spesial bersama keluarga dan teman-teman. Di **Klinik Gigi Ceria Medan**, kami menghadirkan solusi perawatan yang aman, higienis, dan terjangkau untuk Anda.
+
+🦷 **Promo Scaling Gigi Ramadan 2025**
+Nikmati perawatan *scaling* (pembersihan karang gigi) dengan harga spesial hanya **Rp150.000** (Normal: Rp350.000)! 🎉
+
+Mengapa memilih kami?
+✅ **Keamanan Terjamin:** Kami hanya menggunakan alat steril satu kali pakai (single-use) untuk memastikan higienitas maksimal dan bebas risiko infeksi.
+✅ **Profesional & Nyaman:** Tim dokter kami berpengalaman dengan teknik yang lembut, sehingga prosesnya tidak menyakitkan.
+✅ **Fokus pada Anda:** Kami paham kebutuhan ibu muda, jadi perawatan dilakukan dengan penuh perhatian dan kenyamanan.
+
+💡 *Scaling gigi sangat penting untuk mencegah penyakit gusi, menjaga napas segar, dan memastikan penampilan terbaik saat beribadah maupun bersantap bersama.*
+
+Jangan sampai ketinggalan penawaran terbatas ini! Cukup datang atau reservasi jadwal Anda sekarang.
+
+📅 **Jam Operasional:** Senin - Sabtu, 09.00 - 18.00 WIB
+📍 **Lokasi:** Klinik Gigi Ceria Medan
+
+📲 **Reservasi Jadwal Anda Sekarang:**
+Hubungi kami langsung via WhatsApp di **0812-XXXX-1234**
+
+Mari raih senyum berseri dan sehat bersama Kami! 😊✨
+
+*Klinik Gigi Ceria Medan – Senyum Ceria,
+```
+**TuturLM:**
+```
+Ibu-ibu Medan, Ramadan 2025 nggak boleh gigi kotor!
+
+Promo scaling gigi cuma Rp150.000 (normal Rp350.000), di Klinik Gigi Ceria Medan. Alat steril satu kali pakai, aman dan nyaman.
+
+Sekarang saja, reservasi lewat WhatsApp 0812-XXXX-1234. Senin–Sabtu, 09.00–18.00.
+
+Klinik Gigi Ceria Medan – Senyum Ceria, Gigi Sehat.
+```
+
+### st-ad_copy-042 (rapikan, ad_copy, ready 2): odd_word, added_claim, tone_flat
+**Kebutuhan:** Hai, saya butuh tagline dan 3 headline promo untuk Bimbel Cendekia Pontianak. Poin yang harus muncul: program intensif UTBK 2025, kelas dimulai 14 Juli 2025, biaya Rp1.200.000 per bulan dengan garansi gratis mengulang jika skor UTBK tidak naik minimal 15%. Target: orang tua siswa kelas 12 SMA. Nadanya meyakinkan dan membangun kepercayaan. Ini untuk banner Facebook Ads.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Headline 3 memuat frasa janggal yang tidak masuk akal dan tidak ada di draf, ajakan 'Daftar Sekarang' di Headline 2 tidak didukung kebutuhan, dan keseluruhan nada kurang meyakinkan untuk membangun kepercayaan orang tua. | evidence: Jangan Sampai Pagi-Pagi Saja Anak Habis
+
+**Draft (gpt-oss-120b):**
+```
+**Tagline**  
+**“Cendekia Pontianak – Jaminan Naik 15 % Skor UTBK, Kelas Mulai 14 Juli 2025!”**  
+
+---
+
+### 3 Headline Promo untuk Facebook Ads  
+
+1. **Program Intensif UTBK 2025 – Kelas Dimulai 14 Juli, Hanya Rp1.200.000/bulan!**  
+2. **Garansi Gratis Ulang Kelas Jika Skor UTBK Tidak Naik Minimal 15 % – Investasi Pendidikan Tanpa Risiko!**  
+3. **Berikan Anak Anda Keunggulan di UTBK 2025! Daftar Sekarang, Tempat Terbatas, Harga Rp1.200.000/bulan!**
+```
+**TuturLM:**
+```
+Tagline: Skor UTBK Anak Naik Minimal 15% — Garansi Ulang Kelas Gratis!
+
+Headline 1: Intensif UTBK 2025 di Cendekia Pontianak. Kelas Mulai 14 Juli 2025. Rp1.200.000/bulan.
+
+Headline 2: Garansi: Jika Skor UTBK Anak Tidak Naik Minimal 15%, Kelas Ulang Gratis. Daftar Sekarang.
+
+Headline 3: Jangan Sampai Pagi-Pagi Saja Anak Habis. Daftar Program Intensif UTBK 2025 Cendekia Pontianak — Rp1.200.000/bulan.
+```
+
+### st-product_desc-017 (tulis, product_desc, ready 2): over_trim, tone_flat, wrong_register
+**Kebutuhan:** Mohon disusun deskripsi produk tabungan Bank Sentra Raya untuk halaman website resmi. Produk: Tabungan Simpel Raya, setoran awal Rp 50.000, biaya administrasi Rp 5.000 per bulan, bunga 2,75% per tahun, gratis biaya transfer antarbank melalui aplikasi hingga 31 Desember 2025. Gaya penulisan harus formal, profesional, dan sesuai kaidah perbankan, diakhiri dengan kalimat 'Buka rekening Anda sekarang di cabang terdekat'.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Hasil terlalu terpangkas menjadi daftar fakta pendek, kehilangan gaya formal-profesional khas deskripsi produk perbankan yang diminta, dan kalimat penutup wajib diberi titik tambahan sehingga tidak persis sesuai kebutuhan. | evidence: Setoran awal cukup Rp 50.000, dengan biaya administrasi Rp 5.000 per bulan. ... Gratis biaya transfer antarbank melalui aplikasi seluler hingga 31 Desember 2025.
+
+**Draft (qwen3.5-4b-base):**
+```
+**Tabungan Simpel Raya**
+
+Bank Sentra Raya menghadirkan solusi pengelolaan dana yang efisien, aman, dan terjangkau melalui produk Tabungan Simpel Raya. Didesain untuk memenuhi kebutuhan nasabah sehari-hari, produk ini menawarkan kemudahan akses dengan syarat setoran awal hanya Rp 50.000. Selain itu, Tabungan Simpel Raya memberikan imbal hasil yang kompetitif dengan suku bunga 2,75% per tahun, yang dihitung dan ditambahkan secara otomatis setiap kali ada penarikan.
+
+Untuk menjaga kepraktisan transaksi, Bank Sentra Raya memberikan fasilitas gratis biaya transfer antarbank melalui aplikasi seluler hingga akhir Desember 2025, memungkinkan nasabah mengelola keuangan dengan biaya tambahan yang minimal. Dengan biaya administrasi sebesar Rp 5.000 per bulan, Tabungan Simpel Raya tetap menjadi pilihan optimal bagi individu yang menginginkan fleksibilitas tanpa beban biaya yang berlebihan. Nikmati pelayanan perbankan yang profesional dan terintegrasi dalam satu akun yang mudah digunakan.
+
+Buka rekening Anda sekarang di cabang terdekat
+```
+**TuturLM:**
+```
+**Tabungan Simpel Raya**
+
+Tabungan Simpel Raya dari Bank Sentra Raya memudahkan pengelolaan dana sehari-hari Anda. Setoran awal cukup Rp 50.000, dengan biaya administrasi Rp 5.000 per bulan. Anda mendapatkan bunga 2,75% per tahun yang ditambahkan otomatis setiap kali penarikan.
+
+Gratis biaya transfer antarbank melalui aplikasi seluler hingga 31 Desember 2025.
+
+Buka rekening Anda sekarang di cabang terdekat.
+```
+
+### st-product_desc-022 (rapikan, product_desc, ready 2): over_trim, tone_flat, wrong_register
+**Kebutuhan:** Mohon dibuatkan deskripsi penginapan untuk listing Airbnb milik kami, yaitu vila bernama 'Vila Puncak Sejuk' di Kota Batu, Jawa Timur. Kapasitas 6 orang, 3 kamar, kolam privat, dan pemandangan gunung. Harga mulai Rp 950.000/malam untuk weekday. Deskripsi ditujukan untuk wisatawan keluarga dengan gaya bahasa formal namun mengundang. Sertakan ajakan untuk reservasi melalui tautan booking langsung.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Hasil terlalu dipangkas jadi ringkasan datar; nada formal-mengundang untuk wisatawan keluarga hilang dan bergeser jadi santai, tanpa ajakan reservasi yang hangat. | evidence: Anak-anak bisa bermain sepuasnya, orang tua tinggal menikmati udara pegunungan yang sejuk.
+
+**Draft (glm-5.3):**
+```
+# Vila Puncak Sejuk — Retreat Keluarga Eksklusif di Ketinggian Kota Batu
+
+**Selamat datang di Vila Puncak Sejuk**
+
+Terletak di kawasan pegunungan yang sejuk di Kota Batu, Jawa Timur, Vila Puncak Sejuk menghadirkan pengalaman menginap yang menenangkan bagi Anda dan keluarga tercinta. Jauh dari hiruk-pikuk kota, vila kami menawarkan suasana asri dengan panorama pegunungan yang memukau — tempat sempurna untuk menciptakan kenangan keluarga yang tak terlupakan.
+
+---
+
+**Fasilitas Utama**
+
+- **3 Kamar Tidur Nyaman** — Dirancang dengan sentuhan interior hangat dan tempat tidur berkualitas untuk menjamin kenyamanan istirahat seluruh anggota keluarga.
+- **Kapasitas hingga 6 Orang** — Ideal untuk keluarga besar maupun rombongan kecil yang menginginkan kebersamaan dalam satu atap.
+- **Kolam Renang Privat** — Nikmati berenang dan bermain air kapan pun Anda mau, sepenuhnya milik Anda selama masa menginap, tanpa perlu berbagi dengan tamu lain.
+- **Pemandangan Gunung yang Menakjubkan** — Sambut pagi Anda dengan segarnya udara pegunungan dan pemandangan hijau yang menenangkan jiwa.
+
+---
+
+**Mengapa Memilih Vila Puncak Sejuk?**
+
+Vila kami dirancang khusus dengan memprioritaskan kenyamanan keluarga. Anak-anak dapat bermain dengan leluasa di area privat, sementara orang tua bersantai menikmati suasana teduh. Lokasi kami juga strategis untuk menjangkau berbagai destinasi wisata keluarga populer di Kota Batu, seperti Jatim Park, Museum Angkut, dan kebun stroberi di sekitarnya.
+
+---
+
+**Informasi Har
+```
+**TuturLM:**
+```
+**Vila Puncak Sejuk — Kota Batu**
+
+Vila 3 kamar di Kota Batu, Jawa Timur, cocok untuk keluarga besar. Kapasitas hingga 6 orang, dengan kolam renang privat dan pemandangan gunung langsung dari area vila. Anak-anak bisa bermain sepuasnya, orang tua tinggal menikmati udara pegunungan yang sejuk.
+
+Mulai Rp 950.000/malam untuk weekday (hari kerja).
+
+Reservasi melalui tautan booking langsung: [Pesan Sekarang]
+
+Untuk pertanyaan ketersediaan tanggal atau fasilitas tambahan, silakan hubungi kami.
+```
+
+### st-product_desc-028 (rapikan, product_desc, ready 2): tone_flat, over_trim, added_claim
+**Kebutuhan:** tolong buatin deskripsi produk untuk menu frozen food kami, dimsum ayam udang merek 'Pinita Kitchen'. Isi 20 pcs per pack, harga Rp 65.000, tanpa MSG dan tanpa pengawet, dikirim frozen dengan ice gel. Untuk diunggah ke katalog WhatsApp Business dan juga poster promosi. Nada ramah dan homey karena target ibu-ibu yang cari stok lauk. CTA: order via chat dengan format nama + alamat.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': []}
+
+**Judge:** Hasil jadi terlalu datar dan singkat untuk poster promosi—nuansa ramah/homey, ajakan emosional, dan konteks ibu-ibu hilang, plus klaim 'stok lauk seminggu' tidak ada di draf. | evidence: cukup buat stok lauk seminggu
+
+**Draft (gpt-oss-120b):**
+```
+**Pinita Kitchen – Dimsum Ayam & Udang (Frozen)**  
+
+🍤🥟 *Rasanya seperti buatan rumah, siap hangat di meja makan!*  
+
+- **20 pcs per pack** – cukup untuk keluarga atau stok lauk harian  
+- **Harga: Rp 65.000** (bebas MSG & pengawet)  
+- **Bahan pilihan:** daging ayam segar + udang premium, dibalut adonan lembut  
+- **Tanpa MSG & pengawet** – aman untuk semua usia, cocok untuk ibu‑ibu yang peduli kesehatan keluarga  
+- **Dikirim beku dengan ice gel** – tetap segar sampai Anda siap menggoreng atau mengukus  
+
+✨ *Nikmati kelezatan dimsum yang praktis, tanpa harus repot ke pasar tiap hari. Cocok untuk menu sahur, buka puasa, atau makan siang keluarga.*  
+
+---
+
+📲 **Cara Order:**  
+Chat kami dengan format: **Nama + Alamat**  
+Contoh: *“Rina, Jl. Merdeka No.12, Bandung”*  
+
+Kami akan konfirmasi pembayaran dan jadwal pengiriman secepatnya.  
+
+*Stok terbatas, yuk pesan sekarang dan jadikan meja makan Anda selalu penuh kelezatan!*
+```
+**TuturLM:**
+```
+Dimsum Ayam Udang Pinita Kitchen — frozen, siap masak. Isi 20 pcs per pack, cukup buat stok lauk seminggu. Harga Rp 65.000, bebas MSG dan pengawet. Dikirim beku pakai ice gel supaya tetap segar sampai rumah.
+
+Yuk order via chat, tulis nama + alamat. Contoh: Rina, Jl. Merdeka No. 12, Bandung.
+```
+
+### st-product_desc-044 (rapikan, product_desc, ready 2): added_claim, wrong_register, over_trim
+**Kebutuhan:** Saya memerlukan deskripsi produk untuk aplikasi mobile banking Bank Sentosa Raya, yaitu fitur 'TabunganKu Pendidikan' dengan bunga 4,25% p.a., setoran awal Rp 100.000, dan fitor autopay SPP sekolah. Deskripsi akan dipublikasikan di halaman resmi bank dan materi brosur, sehingga gunakan bahasa formal, jelas, dan sesuai kaidah periklanan keuangan yang etis. Sertakan imbauan 'simpan dana sejak dini untuk masa depan pendidikan anak' serta CTA unduh aplikasi di App Store dan Play Store.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': ['link App Store https://apps.apple.com/id/app/bank-sentosa-raya', 'link Google Play Store https://play.google.com/store/apps/details?id=com.banksentosa.raya']}
+
+**Judge:** Klaim 'bunga tetap' dan 'tak akan pernah habis' menambah janji berlebihan yang tidak etis untuk iklan keuangan, nada terlalu santai untuk materi resmi bank, dan disclaimer/syarat penting dari draf hilang. | evidence: Bunga tetap 4,25% p.a. ... Dana pendidikan anak Anda tak akan pernah habis karena ditabung sejak kecil
+
+**Draft (gpt-oss-120b):**
+```
+**TabunganKu Pendidikan – Solusi Menabung untuk Masa Depan Anak Anda**  
+
+Bank Sentosa Raya mempersembahkan *TabunganKu Pendidikan*, produk tabungan khusus yang dirancang untuk membantu orang tua menyiapkan dana pendidikan sejak dini melalui aplikasi Mobile Banking kami yang aman dan mudah.
+
+---
+
+### Fitur Utama  
+
+| Fitur | Keterangan |
+|-------|------------|
+| **Bunga Kompetitif** | Tingkat bunga **4,25 % per tahun (p.a.)** *​* yang dihitung secara berkala dan dibayarkan ke saldo tabungan. |
+| **Setoran Awal Ringan** | Mulai menabung hanya dengan **Rp 100.000** sebagai setoran pertama. |
+| **Autopay SPP Sekolah** | Aktifkan **fitur autopay** untuk pembayaran SPP secara otomatis tiap bulan, sehingga Anda tidak pernah ketinggalan kewajiban pembayaran. |
+| **Akses 24 jam via Mobile Banking** | Kelola tabungan, pantau saldo, dan aktifkan autopay langsung dari aplikasi **Bank Sentosa Raya** di smartphone Anda. |
+| **Keamanan Terjamin** | Transaksi dilindungi enkripsi berstandar tinggi serta otentikasi biometrik. |
+| **Laporan Berkala** | Dapatkan laporan bulanan via email atau notifikasi aplikasi untuk memantau pertumbuhan dana pendidikan. |
+
+\*​*Bunga bersifat tetap selama periode promosi dan dapat berubah sesuai kebijakan Bank serta ketentuan yang berlaku.*
+
+---
+
+### Manfaat bagi Anda  
+
+- **Menyiapkan dana pendidikan sejak dini** sehingga beban biaya kuliah atau sekolah tidak menjadi beban mendadak.  
+- **Kemudahan pembayaran** melalui autopay SPP mengurangi risiko keterlamba
+```
+**TuturLM:**
+```
+**TabunganKu Pendidikan**
+
+Siapa yang tidak ingin anak seusianya mendapat pendidikan yang baik? TabunganKu Pendidikan dari Bank Sentosa Raya membantu Anda menyiapkan dana pendidikan sejak dini.
+
+- Bunga tetap 4,25% p.a.
+- Setoran awal hanya Rp 100.000
+- Aktifkan autopay SPP sekolah lewat aplikasi Mobile Banking, jadi tidak pernah keterlambatan
+
+Dana pendidikan anak Anda tak akan pernah habis karena ditabung sejak kecil. Simpan dana sejak dini untuk masa depan pendidikan anak.
+
+Unduh aplikasi Mobile Banking Bank Sentosa Raya di App Store dan Play Store.
+```
+
+### st-product_desc-045 (tulis, product_desc, ready 2): tone_flat, over_trim, added_claim
+**Kebutuhan:** Buatkan deskripsi layanan untuk banner website resmi Pemerintah Kota Batu: layanan 'KTP-el Kilat' di Dinas Dukcapil Kota Batu. Proses selesai dalam 5 hari kerja (normalnya 10 hari), gratis biaya administrasi, bisa daftar online lewat portal batupemerintah.go.id mulai 1 Maret 2025. Nadanya harus jelas, mudah dipahami masyarakat umum, dan mengajak warga memanfaatkan layanan digital.
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': ['Dinas Dukcapil Kota Batu', 'Pemerintah Kota Batu']}
+
+**Judge:** Hasil terlalu datar seperti spesifikasi tanpa nada mengajak yang diminta, dan menambah klaim 'tidak perlu antre ke kantor' yang tidak ada di draf/kebutuhan. | evidence: Warga Kota Batu, sekarang tidak perlu antre ke kantor, cukup daftar dari rumah.
+
+**Draft (qwen3.5-4b-base):**
+```
+**KTP-el Kilat: Solusi Cepat & Gratis untuk Warga Kota Batu!**
+
+Jangan lagi menunggu lama, kini Dinas Dukcapil Kota Batu menghadirkan layanan **KTP-el Kilat** yang selesai hanya dalam **5 hari kerja** (normalnya 10 hari). Kami berkomitmen membantu masyarakat dengan proses yang lebih cepat, transparan, dan **gratis biaya administrasi**.
+
+Mulai **1 Maret 2025**, Anda bisa langsung mendaftar online dengan mudah melalui **Portal batupemerintah.go.id**. Manfaatkan kemudahan layanan digital ini bersama Pemerintah Kota Batu!
+```
+**TuturLM:**
+```
+KTP-el Kilat: Selesai dalam 5 hari kerja, gratis biaya administrasi. Normalnya 10 hari. Daftar online lewat portal batupemerintah.go.id mulai 1 Maret 2025. Warga Kota Batu, sekarang tidak perlu antre ke kantor, cukup daftar dari rumah.
+```
+
+### st-broadcast-007 (tulis, broadcast, ready 2): tone_flat, over_trim, wrong_register
+**Kebutuhan:** bro bikinin caption broadcast buat jaringan bioskop indie kita namanya Bioskop Layar Pandawa di Bengkulu. minggu ini ada festival film dokumenter, tiket cuma 25 ribu per tayang, jadwal tayang tiap hari jam 7 malem sampe minggu depan. suruh mereka follow ig kita @layarpandawa biar gak ketinggalan jadwal. kasih vibe komunitas cinta film gitu, jangan terkesan marketing corporate
+
+**Hard facts:** {'added': [], 'changed': [], 'missing': ['minggu depan (batas akhir jadwal tayang)']}
+
+**Judge:** Hasil jadi terlalu pendek dan datar seperti pengumuman, kehilangan vibe komunitas cinta film dan ajakan hangat yang diminta bro. | evidence: Festival dokumenter di Bioskop Layar Pandawa, Bengkulu. Tiap hari jam 7 malem, 25 ribu per tayang.
+
+**Draft (qwen3.5-4b-base):**
+```
+Bioskop Layar Pandawa, Bengkulu: Minggu ini kita ngadainFestival Dokumenter, tapi bukan cuma nonton film, tapi ngerasain cerita nyata dari komunitas. Tiket cuma 25rb per tayang, jam 7 malam setiap hari sampe minggu depan. Jangan cuma lewat, mari kita gabung dalam diskusi dan rasa cinta film yang sama.
+
+Jangan ketinggalan jadwal tayang berikutnya, langsung follow IG kita @layarpandawa. Yuk, rasakan suasananya bareng! 🎬🍿🇮🇩
+```
+**TuturLM:**
+```
+Festival dokumenter di Bioskop Layar Pandawa, Bengkulu. Tiap hari jam 7 malem, 25 ribu per tayang. Follow IG @layarpandawa biar gak ketinggalan jadwal 🎬
+```
