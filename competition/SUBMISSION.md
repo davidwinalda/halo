@@ -15,6 +15,7 @@
 - Data: https://huggingface.co/datasets/davidwinalda/TuturData
 - Benchmark: https://huggingface.co/datasets/davidwinalda/TuturBench
 - Demo (Tutur Studio): https://tutur-studio.lovable.app
+- Demo front-end source (Lovable project, synced to GitHub): https://github.com/davidwinalda/tutur-studio
 - Post on X: https://x.com/davwinx/status/2132211464169787416
 
 ## What changed and why
